@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.env
+data/
+outputs/predictions/*.jsonl
+outputs/traces/*.jsonl
+outputs/heatmaps/*
+!outputs/**/.gitkeep
+outputs/vlm_cache.jsonl
+*.ckpt
+*.pt
+weights/

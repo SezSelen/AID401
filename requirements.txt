@@ -1,0 +1,13 @@
+numpy
+pandas
+pillow
+opencv-python-headless
+pyyaml
+scikit-learn
+matplotlib
+tqdm
+torch
+transformers>=4.49
+accelerate
+anomalib
+gradio

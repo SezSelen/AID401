@@ -1,0 +1,33 @@
+# Owner: A
+seed: 42
+ablation_seeds: [42, 43, 44]
+
+paths:
+  data_root: /content/drive/MyDrive/AID401/data   # Drive, read-only for everyone
+  mmad_json: mmad/mmad.json
+  mmad_images: mmad
+  visa_root: visa
+  outputs: outputs
+  results: results
+
+subset:
+  source: VisA            # only VisA questions from MMAD (licence: CC BY 4.0)
+  size: 1000
+  val_fraction: 0.2       # validation used for gate calibration (B, week 4)
+
+vlm:
+  name: Qwen/Qwen2.5-VL-3B-Instruct   # fits a Colab T4 in fp16; switch to 7B on a bigger GPU
+  temperature: 0.0
+  max_new_tokens: 64
+  cache: outputs/vlm_cache.jsonl
+
+agent:
+  budget: 3               # max steps
+  agree_needed: 2
+
+tools:
+  anomaly_backbone: wide_resnet50_2
+  top_k_regions: 3
+  zoom_scale: 2.0
+  heatmap_threshold: 0.5  # calibrated by B in 06_gate_calibration
+  gate_threshold: 0.5
