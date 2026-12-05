@@ -1,2 +1,112 @@
 % Owner: B
 \section{Tools}
+\label{sec:tools}
+
+The agent has three visual tools besides the VLM: an anomaly heatmap, a region extractor with zoom,
+and a normal-reference lookup. They are deliberately simple and deterministic, so that every
+decision the agent makes about \emph{trusting} them can be traced back to a fixed tool output.
+
+\subsection{Anomaly heatmap (PatchCore)}
+We use PatchCore~\cite{roth2022patchcore} in a compact re-implementation (about 150 lines, PyTorch),
+fitted separately for each category. Features come from an ImageNet-pretrained WideResNet-50
+(layers 2 and 3, each smoothed with a $3\times3$ average pool and concatenated at the layer-2
+resolution, 1536 dimensions). Images are resized to $320\times320$ without cropping so that the
+heatmap covers the whole part. The memory bank is built only from \texttt{train/good} images
+(300 per category, fixed seed 42); we keep a random 25\% of the patches of each image and reduce
+them to 10{,}000 patches with greedy $k$-center coreset selection on a 128-dimensional random
+projection. The anomaly score of a test patch is its Euclidean distance to the nearest memory
+patch; the patch map is upsampled to the original image size and smoothed with a Gaussian
+($\sigma = 4$ px at $320$ px, scaled with image size).
+
+\paragraph{Normalisation.} Raw distances are not comparable across categories. For each category we
+take 50 further \texttt{train/good} images that are \emph{not} in the memory bank and compute the
+99th percentile $q$ of their pixel scores. Heatmaps are mapped to $[0,1]$ as
+$\min(1, s / 2q)$, so a value of $0.5$ corresponds to the upper end of normal variation. The image
+score is the maximum of the normalised heatmap. No test image is used at any point of fitting or
+normalisation. All heatmaps are computed once and cached, so the agent never runs PatchCore online.
+
+\subsection{Regions, zoom and normal reference}
+\textbf{Regions.} Pixels above the heatmap threshold $\tau_h$ form a binary mask; its 8-connected
+components (ignoring components smaller than 0.05\% of the image) are ranked by their peak value
+and the top $k=3$ bounding boxes are returned in original pixel coordinates. If no pixel exceeds
+$\tau_h$, the tool returns no region.\\
+\textbf{Zoom.} A region is cropped with 15\% context padding (at least 64 px per side) and
+enlarged $2\times$ (bicubic).\\
+\textbf{Normal reference.} MMAD lists, for every test image, visually similar \texttt{train/good}
+templates; we take the first one, resize it to the query size and crop the same box. Because VisA
+parts are roughly aligned, the two crops show the same area of a normal and of the inspected
+part. This pair is exactly what the gate shows the VLM.
+
+\subsection{Tool quality on its own}
+Table~\ref{tab:patchcore} reports the heatmap tool without any VLM on all test images of the three
+categories. PatchCore is reliable on \textit{pcb1} and \textit{cashew}, but weak on
+\textit{capsules}: many small, translucent objects per image and tiny defects, a known hard case
+for patch-level memory methods. Pixel AUROC stays high for capsules because most pixels are easy
+background; the image-level score and the top region are what the agent relies on.
+
+\begin{table}[h]
+\centering
+\caption{PatchCore as a stand-alone tool on the test images (no VLM). Mask hit: the top-ranked
+region overlaps the ground-truth defect (threshold 0.5, before calibration).}
+\label{tab:patchcore}
+\begin{tabular}{lrrrr}
+\hline
+Category & $n$ & Image AUROC & Pixel AUROC & Mask hit (top-1) \\
+\hline
+pcb1     & 200 & 0.967 & 0.996 & 0.96 \\
+cashew   & 150 & 0.980 & 0.985 & 0.91 \\
+capsules & 160 & 0.738 & 0.980 & 0.47 \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Threshold calibration}
+The heatmap threshold $\tau_h$ was chosen on the 50-question validation split, which is
+image-disjoint from the test split, by sweeping $\tau_h \in [0.40, 0.90]$. We select by
+\emph{localisation F1}, the harmonic mean of the share of defective images whose defect is covered
+by a proposed box (recall) and the share of proposed boxes that cover a defect (precision).
+Two pitfalls shaped this criterion. First, image-level F1 is unsuitable: most validation images are
+defective (localisation questions are only asked about defective parts), so it rewards flagging
+everything and always selects the lowest threshold. Second, at low thresholds neighbouring regions
+merge into boxes that cover most of the image and ``hit'' every defect; such boxes are useless as
+zoom targets. We therefore count a box as a hit only if it covers at most 15\% of the image.
+With this rule the sweep has a single clear peak at $\tau_h = 0.60$: localisation F1 0.79,
+defects found 0.68, box precision 0.94 and no proposed box on any normal validation image
+(image-level F1 0.81).
+% \begin{figure}[h]\centering
+% \includegraphics[width=0.6\linewidth]{../results/figures/heatmap_threshold_sweep.png}
+% \caption{Validation sweep of the heatmap threshold.}\end{figure}
+
+% TODO (B): gate threshold tau_g (06_gate_calibration_B, Part 2) once the agent runs end to end.
+
+\subsection{When is the heatmap wrong?}
+\label{sec:tools-errors}
+Table~\ref{tab:errorB} classifies every test image at the calibrated threshold. The dominant
+failure is \emph{silence}, not false alarms: the tool almost never proposes a region on a normal
+part (0--8\%), but it misses 73\% of the defective capsules and 23\% of the defective cashews.
+Misses depend on defect size. Splitting defective images into size terciles by their mask area,
+the tool finds none of the small and medium capsule defects (median 0.04\% and 0.15\% of the
+image) and 64\% of the large ones; on pcb1 the hit rate rises from 71\% (small) to 92\% (medium)
+and 97\% (large), while cashew is roughly size-independent (67--74\%).
+
+\begin{table}[h]
+\centering
+\caption{Outcome of the heatmap tool on the test images at $\tau_h = 0.60$. False alarm: share of
+normal images with a proposed region. The other columns are shares of defective images.}
+\label{tab:errorB}
+\begin{tabular}{lrrrr}
+\hline
+Category & False alarm & Missed & Wrong location & Correct location \\
+\hline
+pcb1     & 0.080 & 0.07 & 0.03 & 0.90 \\
+cashew   & 0.000 & 0.23 & 0.07 & 0.70 \\
+capsules & 0.017 & 0.73 & 0.00 & 0.27 \\
+\hline
+\end{tabular}
+\end{table}
+
+\paragraph{Implication for the agent.} A gate can reject a wrong region, but it cannot recover a
+defect the tool never proposed. Treating ``no region'' as ``normal'' would therefore turn most
+defective capsules into confident errors. The tool's output is informative when it fires on
+pcb1 and cashew and nearly uninformative on capsules, which is precisely the situation where the
+agent must decide how far to trust it (Section~\ref{sec:method}).
