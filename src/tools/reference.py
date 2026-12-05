@@ -16,7 +16,8 @@ def get_normal_ref(cls, item=None, seed=42):
     if item and item.get("ref_path") and os.path.exists(item["ref_path"]):
         return Image.open(item["ref_path"]).convert("RGB")
     root = load_config()["paths"]["data_root"]
-    goods = sorted(glob.glob(os.path.join(root, "mmad", "VisA", cls, "train", "good", "*")))
+    from src.tools.anomaly import images
+    goods = images(os.path.join(root, "mmad", "VisA", cls, "train", "good", "*"))
     if not goods:
         return None
     return Image.open(random.Random(seed).choice(goods)).convert("RGB")

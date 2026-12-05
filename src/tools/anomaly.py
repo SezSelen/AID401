@@ -29,6 +29,14 @@ _MODELS = {}              # cls -> dict(bank, norm)
 _EXTRACTOR = None
 
 
+IMG_EXT = (".jpg", ".jpeg", ".png", ".bmp")
+
+
+def images(pattern):
+    """Sorted image files matching a glob pattern (MMAD folders also contain .txt captions)."""
+    return sorted(p for p in glob.glob(pattern) if p.lower().endswith(IMG_EXT))
+
+
 # ---------------------------------------------------------------- paths
 def _aid_root():
     """Drive folder AID401 (parent of data/)."""
@@ -142,7 +150,7 @@ def _normalise(m, norm):
 
 def fit(cls, seed=42, batch=16):
     import torch
-    train = sorted(glob.glob(os.path.join(_cat_dir(cls), "train", "good", "*")))
+    train = images(os.path.join(_cat_dir(cls), "train", "good", "*"))
     assert train, f"No training images for {cls} in {_cat_dir(cls)}"
     rng = random.Random(seed)
     rng.shuffle(train)
@@ -206,7 +214,7 @@ def get_heatmap(image_path, cls):
 
 def precompute(cls, batch=16, split="test"):
     """Caches heatmaps for all images of a split; skips cached ones, so it can resume after a disconnect."""
-    paths = sorted(glob.glob(os.path.join(_cat_dir(cls), split, "*", "*")))
+    paths = images(os.path.join(_cat_dir(cls), split, "*", "*"))
     todo = [p for p in paths if not os.path.exists(_cache_path(p, cls))]
     m = _model(cls)
     for i in range(0, len(todo), batch):
