@@ -11,3 +11,4 @@ outputs/vlm_cache.jsonl
 *.ckpt
 *.pt
 weights/
+.DS_Store
