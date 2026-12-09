@@ -1,2 +1,55 @@
 % Owner: C
-\section{Intro}
+\section{Introduction}
+\label{sec:intro}
+
+Visual inspection is one of the oldest industrial uses of computer vision: a camera looks at every
+manufactured part and the system decides whether the part is defective and, if so, where the defect
+is. Dedicated anomaly detectors such as PatchCore~\cite{roth2022patchcore} are trained only on
+defect-free parts and produce a pixel-level anomaly heatmap. They are strong at \emph{finding
+something unusual}, but they cannot explain what they found, they do not answer questions, and
+their scores are hard to interpret across products. Vision-language models (VLMs) have the
+opposite profile: they answer free-form questions about an image, but they are not trained for
+fine-grained industrial defects and often miss small anomalies.
+
+A natural idea is to give the VLM the detector as a \emph{tool}. The MMAD
+benchmark~\cite{jiang2025mmad}, which evaluates multimodal models on multiple-choice questions about
+industrial anomaly images, tested exactly this, and the plain version of the idea did not work:
+handing an anomaly map to the model did not reliably improve its answers and lowered accuracy on
+several subtasks. A heatmap that is passed on unconditionally carries its errors straight into the
+answer: false alarms on normal structure, regions that miss the real defect, and silence on small
+defects.
+
+This project therefore asks a narrower question: \emph{when should an agent trust its tool?} We
+build a \emph{trust-gated industrial inspector}. A VLM (Qwen3-VL-4B~\cite{qwen3vl}) answers MMAD
+questions about parts from the VisA dataset~\cite{zou2022visa}. It may call a PatchCore heatmap,
+but it never accepts a heatmap region blindly. For each candidate region the agent zooms in,
+retrieves the same region of a defect-free reference part, and asks the VLM whether the zoomed
+region really shows a defect that the reference does not. Only regions that pass this check (the
+\emph{gate}) are used in the final answer. The agent repeats this perceive--act--check cycle over
+the most suspicious regions and stops according to an explicit rule
+(Section~\ref{sec:method}).
+
+\paragraph{Related work.} Memory-bank methods such as PatchCore~\cite{roth2022patchcore} are a
+standard, training-free baseline for unsupervised industrial anomaly detection; we use one as the
+agent's tool, fitted only on normal training images. Multimodal models for anomaly detection range
+from models fine-tuned for the task, such as AnomalyGPT~\cite{gu2024anomalygpt}, to general VLMs
+evaluated zero-shot on MMAD~\cite{jiang2025mmad}. Tool-using agents that interleave reasoning and
+actions, such as ReAct~\cite{yao2023react}, usually assume that tool outputs are correct. Our focus is
+the opposite case: a tool that is useful but unreliable, and a lightweight visual check that decides
+whether to believe it.
+
+\paragraph{Contributions.}
+\begin{itemize}
+  \item An agent with an explicit loop (perceive, act, check, stop) that uses an anomaly heatmap as
+        a tool and verifies every proposed region by a zoomed comparison with a normal reference
+        before trusting it.
+  \item A clear stopping rule: stop when the heatmap sees nothing, when two consecutive checks
+        confirm a defect, or after a fixed budget of three checked regions.
+  \item A controlled comparison on a labelled MMAD/VisA subset (three categories, about 300
+        questions; anomaly discrimination and defect localization) against a single-pass VLM
+        baseline, and ablations of the design choices: heatmap never / always / gated, step budget
+        1 vs.\ 3, and with or without the normal reference.
+\end{itemize}
+
+The rest of the report describes the agent (Section~\ref{sec:method}), the data, the tools
+(Section~\ref{sec:tools}), the evaluation and the demo.

@@ -1,4 +1,11 @@
-"""Prompt templates for the trust-gated industrial inspector (Role C)."""
+"""Owner: C · Prompt templates for the trust-gated industrial inspector.
+
+Item-level entry points (used by scripts/run_eval.py and src/agent.py):
+    baseline(item)                 -> single-pass MCQ prompt (one image)
+    zoom_check(item, has_ref=True) -> YES/NO gate prompt; images: [full, zoomed crop, (ref crop)]
+    final_answer(item, verified)   -> MCQ prompt + one-line tool note after the gate
+The build_* functions below are the lower-level builders they wrap.
+"""
 
 from __future__ import annotations
 
@@ -158,3 +165,58 @@ def parse_box_from_text(
     if x2 <= x1 or y2 <= y1:
         return None
     return [x1, y1, x2, y2]
+
+
+# --------------------------------------------------------------------------- item-level API
+def baseline(item: dict) -> str:
+    """Single-pass baseline prompt for one Item (image passed separately)."""
+    return build_single_pass_prompt(item["question"], item.get("options"))
+
+
+def zoom_check(item: dict, has_ref: bool = True) -> str:
+    """Trust-gate prompt. Image order: 1) full image, 2) zoomed candidate crop,
+    3) same region of a normal reference (only if has_ref). Expected answer: YES or NO."""
+    part = f"a {item['cls']}" if item.get("cls") else "an industrial part"
+    if has_ref:
+        images = ("Image 1: the full image of the inspected part.\n"
+                  "Image 2: a zoomed crop of one region of that part, flagged by an anomaly detector.\n"
+                  "Image 3: the same region of a defect-free reference part.\n")
+        task = ("Compare Image 2 with Image 3. Does Image 2 show a real defect (e.g. crack, scratch, "
+                "hole, missing piece, contamination, deformation, discoloration) that is NOT present "
+                "in the reference? Normal structure, small alignment differences and lighting "
+                "reflections are NOT defects.")
+    else:
+        images = ("Image 1: the full image of the inspected part.\n"
+                  "Image 2: a zoomed crop of one region of that part, flagged by an anomaly detector.\n")
+        task = ("Does Image 2 show a real defect (e.g. crack, scratch, hole, missing piece, "
+                "contamination, deformation, discoloration)? Normal structure and lighting "
+                "reflections are NOT defects.")
+    return (f"You are an industrial visual quality inspector examining {part}.\n{images}{task}\n"
+            "Answer with exactly one word: YES or NO.")
+
+
+def describe_box(box: Sequence[int], image_size: tuple[int, int]) -> str:
+    """Box -> words, e.g. 'top-left area (x 10-25%, y 5-40% of the image)'.
+    The VLM sees a downscaled image, so relative words are safer than raw pixels."""
+    w, h = image_size
+    x1, y1, x2, y2 = box
+    cx, cy = (x1 + x2) / 2 / w, (y1 + y2) / 2 / h
+    col = "left" if cx < 1 / 3 else "right" if cx > 2 / 3 else "center"
+    row = "top" if cy < 1 / 3 else "bottom" if cy > 2 / 3 else "middle"
+    where = "center" if (row, col) == ("middle", "center") else f"{row}-{col}"
+    pct = lambda a, n: int(round(100 * a / n))
+    return (f"{where} area (x {pct(x1, w)}-{pct(x2, w)}%, y {pct(y1, h)}-{pct(y2, h)}% "
+            "of the image, measured from the top-left corner)")
+
+
+def final_answer(item: dict, verified_box: Optional[Sequence[int]] = None,
+                 image_size: Optional[tuple[int, int]] = None) -> str:
+    """MCQ prompt after the gate: tells the VLM whether (and where) a region was verified."""
+    if verified_box is not None:
+        where = (describe_box(verified_box, image_size) if image_size
+                 else "region [{}, {}, {}, {}] (pixels)".format(*(int(v) for v in verified_box)))
+        note = f"Tool note: a zoomed comparison with a normal reference confirmed a defect in the {where}."
+    else:
+        note = ("Tool note: the anomaly detector and a zoomed comparison with a normal reference "
+                "found no verified defect region.")
+    return baseline(item).replace("\nAnswer with", f"\n{note}\nAnswer with", 1)
