@@ -33,10 +33,10 @@ tools:
   anomaly_backbone: wide_resnet50_2
   top_k_regions: 3
   zoom_scale: 2.0
-  heatmap_threshold: 0.6  # B, 06_gate_calibration: best localisation F1 on val (50 q)
-  gate_threshold: 0.5     # placeholder until B's 06_gate_calibration
+  heatmap_threshold: 0.5  # placeholder until B's 06_gate_calibration
+  gate_threshold: 1.01    # > heatmap_threshold so every region is VLM-checked; replace with B's calibrated value
 
 eval:
-  methods: [blind, single_pass, heatmap_never, heatmap_always, agent]
+  methods: [blind, single_pass, agent]   # heatmap never/always/gated = agent --heatmap
   save_every: 50
   mask_hit_rule: any_overlap

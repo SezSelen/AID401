@@ -1,96 +1,193 @@
-"""Owner: A · Week 2
-  python scripts/run_eval.py --method single_pass --split test
-  python scripts/run_eval.py --method agent --split val --limit 50
-  FAKE=1 python scripts/run_eval.py --method agent        # no GPU / no data
-Writes outputs/predictions/{method}.jsonl and appends to results/results_A.csv.
-Prediction contract: {id, method, pred, correct, n_vlm_calls, chosen_box, seed}
+"""Run one evaluation method on the val/test subset and record the results.
+
+Owner: A (Data + Evaluation).
+
+Examples:
+    python scripts/run_eval.py --method single_pass --split test
+    python scripts/run_eval.py --method agent --heatmap gated --budget 3 --split val --limit 50
+    FAKE=1 python scripts/run_eval.py --method agent --limit 5      # no GPU, no data
+
+Writes:
+    outputs/predictions/<run_name>.jsonl   one Prediction row per question (contract)
+    results/results_A.csv                  one row per subtask + "all" (contract)
+
+Interfaces used from other owners (as in the repo):
+    C  src/vlm.py      ask(images, prompt) -> str, parse_letter(text, letters, options)
+    C  src/prompts.py  baseline(item) -> single-pass MCQ prompt (one image)
+    C  src/agent.py    run(item, cfg, use_ref, budget, heatmap) -> {pred, n_vlm_calls, chosen_box, steps}
 """
+
+from __future__ import annotations
+
 import argparse
-import csv
 import json
-import os
+import random
+import re
 import sys
+from pathlib import Path
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from PIL import Image
+import numpy as np
 
-from src import prompts
-from src.common import ROOT, load_config, set_seed
-from src.data import get_split
-from src.metrics import mask_hit, mcq_acc
-from src.vlm import ask, parse_letter
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))   # repo root
 
-CSV_COLS = ["method", "subtask", "n", "acc", "f1", "auroc", "mask_hit", "avg_vlm_calls", "seed"]
+from src.data import get_subset, is_fake, load_config, load_image   # noqa: E402
+from src.metrics import append_results, summarize                  # noqa: E402
 
-
-def m_single_pass(item, cfg):
-    img = Image.open(item["image"]).convert("RGB")
-    return {"pred": parse_letter(ask([img], prompts.baseline(item)), tuple(item["options"])),
-            "n_vlm_calls": 1, "chosen_box": None}
+SINGLE_PASS_METHODS = ("blind", "single_pass")
 
 
-def m_blind(item, cfg):  # text only, no image: measures language prior
-    return {"pred": parse_letter(ask([], prompts.baseline(item)), tuple(item["options"])),
-            "n_vlm_calls": 1, "chosen_box": None}
+# --------------------------------------------------------------------------- helpers
+
+def set_seed(seed: int) -> None:
+    random.seed(seed)
+    np.random.seed(seed)
+    try:
+        import torch
+        torch.manual_seed(seed)
+    except ImportError:
+        pass
 
 
-def m_heatmap_always(item, cfg):
-    # TODO (A, week 2): overlay B's heatmap on the image and ask once (MMAD-style tool use)
-    raise NotImplementedError
+def run_name(args) -> str:
+    """Unique output name, so ablation runs never overwrite each other."""
+    if args.method != "agent":
+        return args.method
+    name = f"agent_{args.heatmap}_b{args.budget}" + ("_noref" if args.no_ref else "")
+    return name + (f"_s{args.seed}" if args.seed != 42 else "")
 
 
-def m_agent(item, cfg):
-    from src.agent import run
-    return run(item, cfg)
+def to_letter(raw, options: dict) -> str | None:
+    """Safety check on top of C's parser: return a valid option letter or None."""
+    if raw is None:
+        return None
+    text = str(raw).strip()
+    if text[:1].upper() in options and (len(text) == 1 or not text[1].isalpha()):
+        return text[0].upper()
+    # Standalone capital letters that are valid options; the last one is usually the answer.
+    found = [c for c in re.findall(r"\b([A-Z])\b", text) if c in options]
+    return found[-1] if found else None
 
 
-METHODS = {"single_pass": m_single_pass, "blind": m_blind,
-           "heatmap_always": m_heatmap_always, "agent": m_agent}
-# "heatmap_never" == single_pass
+# --------------------------------------------------------------------------- predictors
+
+def make_fake_predictor(args, cfg):
+    """No GPU, no data: seeded random answers, a box near the centre for box methods."""
+    rng = random.Random(args.seed)
+
+    def predict(item):
+        letters = sorted(item["options"])
+        right = rng.random() < 0.6
+        pred = item["answer"] if right else rng.choice(letters)
+        box = [32, 32, 80, 80] if args.method == "agent" and args.heatmap != "never" else None
+        calls = 1 if args.method in SINGLE_PASS_METHODS else rng.randint(1, args.budget)
+        return {"pred": pred, "n_vlm_calls": calls, "chosen_box": box}
+    return predict
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--method", choices=list(METHODS), required=True)
-    ap.add_argument("--split", default="test", choices=["val", "test"])
-    ap.add_argument("--limit", type=int)
-    ap.add_argument("--seed", type=int)
-    a = ap.parse_args()
+def make_predictor(args, cfg):
+    if is_fake():
+        return make_fake_predictor(args, cfg)
 
-    cfg = load_config()
-    seed = a.seed or cfg["seed"]
-    set_seed(seed)
-    items = get_split(a.split, cfg)[: a.limit]
+    from src.vlm import parse_letter
 
-    out = os.path.join(ROOT, "outputs", "predictions", f"{a.method}.jsonl")
-    preds = []
-    with open(out, "w") as f:
-        for it in items:
-            r = METHODS[a.method](it, cfg)
-            p = {"id": it["id"], "method": a.method, "pred": r["pred"], "correct": r["pred"] == it["answer"],
-                 "n_vlm_calls": r["n_vlm_calls"], "chosen_box": r["chosen_box"], "seed": seed,
-                 "subtask": it["subtask"], "mask_hit": mask_hit(r["chosen_box"], it["mask_path"])}
-            preds.append(p)
-            f.write(json.dumps(p) + "\n")
+    def letter(raw, item):
+        opts = item["options"]
+        return parse_letter(raw, tuple(opts), opts) if raw is not None else None
 
-    rows = []
-    for st in sorted({p["subtask"] for p in preds}) + ["ALL"]:
-        ps = preds if st == "ALL" else [p for p in preds if p["subtask"] == st]
-        hits = [p["mask_hit"] for p in ps if p["mask_hit"] is not None]
-        rows.append({"method": a.method, "subtask": st, "n": len(ps), "acc": round(mcq_acc(ps), 4),
-                     "f1": "", "auroc": "",
-                     "mask_hit": round(sum(hits) / len(hits), 4) if hits else "",
-                     "avg_vlm_calls": round(sum(p["n_vlm_calls"] for p in ps) / len(ps), 2), "seed": seed})
+    if args.method == "agent":
+        from src.agent import run as run_agent
 
-    res = os.path.join(ROOT, "results", "results_A.csv")
-    new = not os.path.exists(res)
-    with open(res, "a", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=CSV_COLS)
-        if new:
-            w.writeheader()
-        w.writerows(rows)
-    for r in rows:
-        print(r)
+        def predict(item):
+            out = run_agent(item, cfg, use_ref=not args.no_ref, budget=args.budget,
+                            heatmap=args.heatmap)
+            return {"pred": out["pred"], "n_vlm_calls": out["n_vlm_calls"],
+                    "chosen_box": out.get("chosen_box"), "score": out.get("score")}
+        return predict
+
+    from src.prompts import baseline
+    from src.vlm import ask
+
+    def predict(item):
+        # blind: question text only. single_pass: the test image only (C's prompt is one-image).
+        images = [] if args.method == "blind" else [load_image(item["image"])]
+        raw = ask(images, baseline(item))
+        return {"pred": letter(raw, item), "n_vlm_calls": 1, "chosen_box": None}
+    return predict
+
+
+# --------------------------------------------------------------------------- main loop
+
+def read_jsonl(path: Path) -> list[dict]:
+    if not path.exists():
+        return []
+    with open(path) as f:
+        return [json.loads(line) for line in f if line.strip()]
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    p.add_argument("--method", required=True)
+    p.add_argument("--split", default="test", choices=["test", "val"])
+    p.add_argument("--limit", type=int, default=None)
+    p.add_argument("--seed", type=int, default=None, help="default: config seed (42)")
+    p.add_argument("--heatmap", default="gated", choices=["never", "always", "gated"])
+    p.add_argument("--budget", type=int, default=None, help="agent max steps (default: config)")
+    p.add_argument("--no-ref", action="store_true", help="agent without the normal reference")
+    p.add_argument("--config", default="configs/config.yaml")
+    args = p.parse_args(argv)
+
+    cfg = load_config(args.config)
+    if args.method not in cfg["eval"]["methods"]:
+        p.error(f"--method must be one of {cfg['eval']['methods']}")
+    args.seed = cfg["seed"] if args.seed is None else args.seed
+    args.budget = cfg["agent"]["budget"] if args.budget is None else args.budget
+    set_seed(args.seed)
+
+    items = get_subset(cfg, args.split)[: args.limit]
+    by_id = {it["id"]: it for it in items}
+    name = run_name(args) + ("" if args.split == "test" else f"_{args.split}")
+    # FAKE runs go to outputs/fake/ so they never mix with real predictions or results.
+    out_root = Path(cfg["paths"]["outputs"]) / ("fake" if is_fake() else "")
+    res_root = out_root if is_fake() else Path(cfg["paths"]["results"])
+    pred_path = out_root / "predictions" / f"{name}.jsonl"
+    pred_path.parent.mkdir(parents=True, exist_ok=True)
+
+    done = {r["id"] for r in read_jsonl(pred_path)}
+    todo = [it for it in items if it["id"] not in done]
+    print(f"[run_eval] {name}: {len(items)} items, {len(done)} already done, {len(todo)} to run")
+
+    predict = make_predictor(args, cfg)
+    save_every = cfg["eval"]["save_every"]
+    buffer = []
+
+    def flush():
+        with open(pred_path, "a") as f:
+            for row in buffer:
+                f.write(json.dumps(row) + "\n")
+        buffer.clear()
+
+    for i, item in enumerate(todo, 1):
+        out = predict(item)
+        pred = to_letter(out["pred"], item["options"])
+        row = {"id": item["id"], "method": name, "pred": pred,
+               "correct": pred == item["answer"], "n_vlm_calls": int(out["n_vlm_calls"]),
+               "chosen_box": out.get("chosen_box"), "seed": args.seed}
+        if out.get("score") is not None:
+            row["score"] = float(out["score"])
+        buffer.append(row)
+        if i % save_every == 0:
+            flush()
+            print(f"[run_eval] {i}/{len(todo)} saved")
+    flush()
+
+    rows = [r for r in read_jsonl(pred_path) if r["id"] in by_id]
+    summary = summarize(rows, by_id, name, args.seed, cfg["eval"]["mask_hit_rule"])
+    if args.split == "test":
+        append_results(summary, res_root / "results_A.csv")
+    for r in summary:
+        print(f"  {r['subtask']:22s} n={r['n']:4d} acc={r['acc']:.3f} "
+              f"f1={r['f1']:.3f} auroc={r['auroc']:.3f} mask_hit={r['mask_hit']:.3f} "
+              f"calls={r['avg_vlm_calls']:.2f}")
 
 
 if __name__ == "__main__":
