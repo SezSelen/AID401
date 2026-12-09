@@ -1,2 +1,131 @@
 % Owner: C
 \section{Method}
+\label{sec:method}
+
+\subsection{Task}
+Each test item is an MMAD multiple-choice question about one VisA image $I$ of category $c$, with
+options labelled by letters and one correct letter. We use two subtasks: \emph{anomaly
+discrimination} (is the part defective?) and \emph{defect localization} (where is the defect?).
+Every method returns one option letter. Methods that localize also return a box
+$[x_1, y_1, x_2, y_2]$ in pixel coordinates of the original image, which is scored against the
+ground-truth defect mask.
+
+\subsection{Components}
+\textbf{VLM.} Qwen3-VL-4B-Instruct~\cite{qwen3vl}, run locally with greedy decoding (temperature 0)
+and seed 42, so that every answer is deterministic. Images are downscaled to at most
+$768\times768$ pixels before they are passed to the model. All VLM responses are cached on disk,
+keyed by the model, the prompt and a hash of the image pixels, so reruns and ablations that share
+calls cost nothing. The option letter is parsed from the response case-sensitively (so the article
+``a'' is never read as option A); if no letter is found, a response that starts with an option's
+text (e.g.\ ``Yes'') is mapped to that option.
+
+\textbf{Tools} (Section~\ref{sec:tools}). (i) A PatchCore heatmap $H \in [0,1]^{h\times w}$ with
+image score $s = \max H$; (ii) the top-$k$ ($k=3$) connected regions of $H \ge \tau_h$ as boxes
+$r_1, \dots, r_k$, ranked by their peak $p_i = \max_{r_i} H$; (iii) a zoom operator $Z(I, r)$ that
+crops a region with context and enlarges it $2\times$; (iv) a normal reference image $R$ of the
+same category (the first similar defect-free template listed by MMAD), resized to the size of $I$,
+so that $Z(R, r)$ shows the same part area without a defect.
+
+\subsection{Agent loop}
+Figure~\ref{fig:loop} summarises the loop; Figure~\ref{fig:alg} gives it in pseudo-code.
+
+\begin{figure}[h]
+\centering
+\fbox{\parbox{0.17\linewidth}{\centering\textbf{Perceive}\\[2pt]\small heatmap $H$,\\ score $s$}}
+$\rightarrow$
+\fbox{\parbox{0.20\linewidth}{\centering\textbf{Act}\\[2pt]\small next region $r_i$,\\ zoom $Z(I,r_i)$, $Z(R,r_i)$}}
+$\rightarrow$
+\fbox{\parbox{0.21\linewidth}{\centering\textbf{Check (gate)}\\[2pt]\small VLM: real defect\\ not in reference?}}
+$\rightarrow$
+\fbox{\parbox{0.17\linewidth}{\centering\textbf{Stop?}\\[2pt]\small no $\Rightarrow$ next region\\ yes $\Rightarrow$ answer}}
+\caption{The trust-gated loop. The heatmap only \emph{proposes} regions; a region is used in the
+answer only after the zoomed comparison with a normal reference confirms it.}
+\label{fig:loop}
+\end{figure}
+
+\paragraph{Perceive.} The agent computes the heatmap $H$ and the image score $s$. If
+$s < \tau_h$, the tool sees nothing and the search ends at once (stop rule S1).
+
+\paragraph{Act.} Otherwise the agent visits the candidate regions $r_1, r_2, \dots$ in order of
+their peak value. For region $r_i$ it builds three images: the full image $I$ (for context), the
+zoomed crop $Z(I, r_i)$, and the matching reference crop $Z(R, r_i)$.
+
+\paragraph{Check (the gate).} A region is accepted if
+\[
+  \textit{accept}(r_i) \;=\; \big[\,p_i \ge \tau_g\,\big] \;\lor\;
+  \big[\,\mathrm{VLM}\big(I,\, Z(I,r_i),\, Z(R,r_i)\big) = \textrm{YES}\,\big].
+\]
+The VLM is asked a single yes/no question: does the zoomed region show a real defect (crack,
+scratch, hole, missing piece, contamination, deformation, discoloration) that is \emph{not} present
+in the reference? The prompt states that normal structure, small alignment differences and lighting
+reflections are not defects, because these are the typical heatmap false alarms. Any answer that is
+not clearly ``yes'' counts as a rejection, so the heatmap is trusted only on positive evidence. The
+first term lets very confident tool outputs skip the check; $\tau_g$ is calibrated on the validation
+split (Section~\ref{sec:tools}), and $\tau_g > 1$ means that every region is checked by the VLM.
+
+\paragraph{Stop.} The search ends at the first of three events:
+\begin{itemize}
+  \item[S1] the image score is below the heatmap threshold, $s < \tau_h$ (or no region remains);
+  \item[S2] two consecutive regions are accepted (a rejection resets the count);
+  \item[S3] the step budget is used up: at most $B = 3$ regions are checked.
+\end{itemize}
+The first accepted region becomes the agent's box $b^\ast$; if no region is accepted, there is no box.
+
+\paragraph{Answer.} One final VLM call answers the original multiple-choice question on the full
+image. The prompt is identical to the single-pass baseline plus one tool note: either ``a zoomed
+comparison with a normal reference confirmed a defect in the \emph{top-left area} (x 10--25\%,
+y 5--40\% of the image)'', or that no verified defect region was found. The location is given in
+words and image percentages rather than pixels, because the VLM sees a downscaled image and
+localization options are phrased in words. The VLM still sees the image itself, so it can overrule
+the tool note when the evidence in the image is clear.
+
+\begin{figure}[h]
+\centering
+\fbox{\begin{minipage}{0.9\linewidth}\small
+\begin{tabbing}
+xx\=xx\=xx\=\kill
+\textbf{Input:} item (image $I$, category $c$, question, options); thresholds $\tau_h, \tau_g$; budget $B$\\
+$H, s \leftarrow \textsc{Heatmap}(I, c)$;\quad $b^\ast \leftarrow \emptyset$;\quad $\textit{streak} \leftarrow 0$\\
+\textbf{if} $s \ge \tau_h$ \textbf{then}\\
+\>\textbf{for} $r_i$ \textbf{in} $\textsc{TopK}(H, k, \tau_h)[1..B]$ \textbf{do}\\
+\>\>$\textit{ok} \leftarrow p_i \ge \tau_g$ \textbf{or} $\textsc{VLM}(I, Z(I,r_i), Z(R,r_i), \textit{zoom-check}) = \textrm{YES}$\\
+\>\>\textbf{if} \textit{ok} \textbf{then} $b^\ast \leftarrow b^\ast$ \textbf{or} $r_i$;\ \ $\textit{streak} \leftarrow \textit{streak}+1$ \textbf{else} $\textit{streak} \leftarrow 0$\\
+\>\>log step $(i, \textit{action}, r_i, p_i, \textit{VLM answer}, \textit{gate decision})$\\
+\>\>\textbf{if} $\textit{streak} = 2$ \textbf{then break}\\
+$\textit{letter} \leftarrow \textsc{VLM}(I, \textit{question} + \textit{note}(b^\ast))$\\
+\textbf{return} \textit{letter}, $b^\ast$, number of VLM calls
+\end{tabbing}
+\end{minipage}}
+\caption{The agent in pseudo-code (main configuration: heatmap \emph{gated}, $B=3$, with reference).}
+\label{fig:alg}
+\end{figure}
+
+\paragraph{Cost.} A question costs between one VLM call (S1: the heatmap sees nothing) and $B+1 = 4$
+calls (three checks plus the answer). We report the average number of calls next to accuracy.
+
+\paragraph{Traceability.} Every step is logged to a trace file per question: the action, the box,
+the region peak, the raw VLM answer and the gate decision, plus the stop reason and the final answer.
+The qualitative error gallery is built directly from these traces.
+
+\subsection{Baselines and ablations}
+All methods use the same VLM, decoding settings and test questions.
+\begin{itemize}
+  \item \textbf{Single-pass} (= heatmap \emph{never} baseline): one VLM call with the image and the
+        question; no tools.
+  \item \textbf{Blind}: the question without the image, measuring how much the language prior alone
+        answers.
+  \item \textbf{Heatmap always}: the heatmap is given to the VLM without any check, in the style of
+        the MMAD tool experiment.
+\end{itemize}
+The ablations change exactly one setting of the main agent (gated, $B=3$, with reference):
+\emph{always} accepts the top heatmap region without a check (no gate); \emph{never} does not use
+the heatmap and zoom-checks the four image quadrants instead (budget raised to four), testing whether
+zooming alone is enough; $B=1$ checks a single region, testing whether looking again helps; and
+\emph{no reference} runs the check on the zoomed crop alone, testing whether the comparison with a
+normal part matters.
+
+\subsection{Reproducibility}
+Seed 42 everywhere, greedy decoding, and fixed thresholds chosen on a 50-question validation split
+that shares no image with the test split. PatchCore is fitted only on \texttt{train/good} images.
+Heatmaps and VLM responses are cached on disk, and predictions are written after every question, so an
+interrupted run resumes without recomputation. All prompts are part of the code repository.

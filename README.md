@@ -1,23 +1,43 @@
 # AID401 · Trust-gated industrial inspector (VisA / MMAD)
 
-A VLM decides whether a part is defective and where. It calls a PatchCore heatmap as a tool but only
-accepts a heatmap region when a zoomed check against a normal reference confirms it.
+A VLM (Qwen3-VL-4B) answers MMAD multiple-choice questions about industrial parts from VisA:
+*is the part defective, and where?* It can call a PatchCore anomaly heatmap as a tool, but it never
+trusts the heatmap blindly: each suspicious region is zoomed, compared with the same region of a
+defect-free reference part, and used only if this re-check confirms a defect.
 
-> README owner: C (merges). Each owner adds one paragraph for their files in week 6.
+```
+Perceive  heatmap H, score s ──(s < τ_h)──► stop: nothing to check
+Act       next top-k region r → zoom(image, r) + zoom(reference, r)
+Check     gate: peak(r) ≥ τ_g  OR  VLM says YES (real defect, not in the reference)
+Stop      2 consecutive accepted regions  |  budget of 3 regions  |  S1 above
+Answer    one VLM call on the full image + note "defect verified in <area>" / "none verified"
+```
+
+Scope: 3 VisA categories (pcb1, capsules, cashew), ~300 test questions + 50 validation questions
+(image-disjoint), subtasks *Anomaly Detection* and *Defect Localization*.
+
+> README owner: C (merges). Each owner keeps one paragraph for their files below.
 
 ## Where things live
 | What | Where |
 |---|---|
 | Code | GitHub (this repo), branch + PR |
-| Data (MMAD, VisA) | Drive `AID401/data/` — read-only |
-| PatchCore weights, heatmap cache | Drive `AID401/weights/`, `outputs/heatmaps/` |
+| Data (MMAD, VisA) | Drive `AID401/data/` (read-only) |
+| PatchCore memory banks | Drive `AID401/weights/visa/<cls>.pt` |
+| Heatmap cache | Drive `AID401/heatmaps/<cls>/` |
+| VLM response cache | Drive `AID401/vlm_cache/` (override with `$VLM_CACHE_DIR`) |
+| Subsets | `outputs/subset_{val,test}.json` (rebuilt deterministically, seed 42) |
+| Predictions | `outputs/predictions/<method>.jsonl` (C's notebooks: Drive `AID401/outputs_C/`) |
+| Agent traces | `outputs/traces/<run_tag>/<item id>.json`, e.g. `gated_b3/` |
+| Results | `results/results_{A,B,C}.csv` → `results/results_all.csv`, figures in `results/figures/` |
+| Report | `report/main.tex`, sections in `report/sections/` |
 
 ## Owners
 | Owner | Files |
 |---|---|
-| A · Data + Evaluation | `configs/config.yaml`, `src/data.py`, `src/metrics.py`, `scripts/run_eval.py`, notebooks `*_A`, `results/results_all.csv` |
-| B · CV tools + Demo | `src/tools/*`, `demo/app.py`, notebooks `*_B`, `report/main.tex` |
-| C · VLM + Agent | `src/vlm.py`, `src/prompts.py`, `src/agent.py`, notebooks `*_C`, `README.md` |
+| A · Data + Evaluation | `configs/config.yaml`, `src/data.py`, `src/metrics.py`, `scripts/run_eval.py`, notebooks `*_A`, `results/results_A.csv`, `results/results_all.csv`, `data.tex`, `evaluation.tex` |
+| B · CV tools + Demo | `src/tools/*`, `demo/app.py`, notebooks `*_B`, `results/results_B.csv`, `tools.tex`, `demo.tex`, `report/main.tex` |
+| C · VLM + Agent | `src/vlm.py`, `src/prompts.py`, `src/agent.py`, notebooks `*_C`, `results/results_C.csv`, `intro.tex`, `method.tex`, `README.md` |
 
 Only the owner edits a file. To try a change in someone else's file, copy it into your own notebook.
 `src/common.py` changes need agreement from all three.
@@ -29,19 +49,62 @@ Box:        pixel [x1, y1, x2, y2], original image coordinates
 VLM:        ask(images: list[PIL], prompt: str) -> str
 Prediction: {id, method, pred, correct, n_vlm_calls, chosen_box, seed}
 CSV:        method | subtask | n | acc | f1 | auroc | mask_hit | avg_vlm_calls | seed
-Seed:       42 (ablations 42, 43, 44)
+Seed:       42 (ablations 42, 43, 44); greedy decoding = temperature 0
 ```
 
-## Run
+## Run (Colab, GPU; every notebook starts with the same setup cell)
+| Step | Notebook / command | Owner |
+|---|---|---|
+| 0 | `00_setup_ALL` – Drive, repo, requirements, FAKE smoke test | all |
+| 1 | `01_data_check_A` – build val/test subsets, overlap check | A |
+| 2 | `02_patchcore_B` – fit PatchCore on train/good, cache heatmaps | B |
+| 3 | `03_vlm_smoke_C` – Qwen loads, 20 answers, cache works | C |
+| 4 | `04_baselines_A` – single-pass, blind, heatmap always | A |
+| 5 | `05_agent_dev_C` – agent on val (20 → 50), then the full test run (resumable) | C |
+| 6 | `06_gate_calibration_B` – heatmap + gate thresholds on val → `config.yaml` | B |
+| 7 | `07_ablations_A` – never / always / gated, budget 1 vs 3, reference on/off | A |
+| 8 | `08_oracle_C` – ground-truth mask as the tool (upper bound, optional) | C |
+| 9 | `09_error_analysis_{A,B,C}` – numbers / heatmap failures / trace gallery | all |
+| – | `python demo/app.py` – Gradio demo | B |
+
 ```bash
 python scripts/run_eval.py --method single_pass --split test
 python scripts/run_eval.py --method agent --split val --limit 50
 FAKE=1 python scripts/run_eval.py --method agent --limit 5   # no GPU, no data
 ```
 
+Agent from Python:
+```python
+from src import agent
+r = agent.run(item, heatmap="gated", budget=3, use_ref=True)   # heatmap: gated | always | never
+r["pred"], r["n_vlm_calls"], r["chosen_box"], r["steps"]
+```
+
+## Components
+**Data + evaluation (A).** _A: one paragraph on `data.py` (MMAD → VisA items, stratified
+image-disjoint val/test split), `metrics.py` (MCQ accuracy, image-level F1/AUROC, mask hit),
+`run_eval.py` and the baseline/ablation notebooks._
+
+**CV tools + demo (B).** _B: one paragraph on `tools/anomaly.py` (own PatchCore, fitted on
+train/good only, normalised heatmaps, Drive cache), `regions.py`, `reference.py`, threshold
+calibration and the Gradio demo._
+
+**VLM + agent (C).** `src/vlm.py` wraps Qwen3-VL-4B-Instruct behind `ask(images, prompt) -> str`
+with greedy decoding (temperature 0), seed 42, images capped at 768×768 px and a disk cache keyed
+by model, prompt and image pixels, so reruns and shared ablation calls are free; `parse_letter`
+extracts the option letter case-sensitively and `parse_yes_no` reads the gate answer.
+`src/prompts.py` holds every prompt: `baseline(item)` (single-pass), `zoom_check(item, has_ref)`
+(YES/NO gate on full image + zoomed crop + reference crop) and `final_answer(item, box, size)`
+(baseline plus a tool note that describes the verified region in words and image percentages).
+`src/agent.py` implements the loop above, the gate (`peak ≥ gate_threshold` or VLM YES; an unclear
+answer counts as NO) and the three stopping rules, plus the ablation modes `always` (no gate) and
+`never` (zoom-check the 4 image quadrants instead of heatmap regions); every question writes one
+trace file with each step's action, box, peak, VLM answer and gate decision. `FAKE=1` runs the
+whole agent without a GPU.
+
 ## Rules
-- PatchCore is fitted only on VisA train/normal images.
-- temperature=0, prompts in `src/prompts.py`, heatmaps cached.
+- PatchCore is fitted only on VisA train/normal images; thresholds are chosen on the validation split only.
+- Greedy decoding (temperature 0), prompts in `src/prompts.py`, heatmaps and VLM answers cached on Drive.
+- Predictions are written after every question, so an interrupted Colab run resumes where it stopped.
 - Main baseline uses an open model (Qwen); MMAD questions were generated with GPT-4V.
 - Licence: VisA CC BY 4.0. MVTec (if added) non-commercial.
-- Every evening, 3 lines in the group: today / tomorrow / where I'm stuck.

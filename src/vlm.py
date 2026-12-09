@@ -1,224 +1,239 @@
 """
-VLM wrapper for Qwen3-VL-4B with deterministic settings and disk caching.
+Owner: C · VLM wrapper for Qwen3-VL-4B (deterministic, disk-cached).
+
+Contract:  ask(images: list[PIL.Image], prompt: str) -> str
+Helpers:   parse_letter(text, letters, options=None) -> "A".."E" or ""
+           parse_yes_no(text) -> True / False / None
+
+- Greedy decoding (do_sample=False) == temperature 0, so outputs are deterministic.
+- Every response is cached on disk (one small JSON per call). On Colab the cache goes to
+  Drive (<AID401>/vlm_cache), so a disconnect loses nothing; override with $VLM_CACHE_DIR.
+- Images are downscaled to at most MAX_PIXELS before inference (speed; VisA images are large).
+- FAKE=1 returns a fixed answer without loading the model (develop without a GPU).
 """
 
 from __future__ import annotations
 
 import hashlib
-import io
 import json
 import os
 import re
 from pathlib import Path
 from typing import Iterable, Optional
 
-import torch
-from PIL import Image # Python Imaging Library (PIL)
-from transformers import AutoProcessor, Qwen3VLForConditionalGeneration
+from PIL import Image
+
+from src.common import ROOT, fake_mode, load_config
 
 DEFAULT_MODEL_ID = "Qwen/Qwen3-VL-4B-Instruct"
-DEFAULT_CACHE_DIR = "outputs/vlm_cache"
 DEFAULT_SEED = 42
+DEFAULT_MAX_NEW_TOKENS = 64
+MAX_PIXELS = 768 * 768          # ~576 visual tokens per image for Qwen3-VL
+FAKE_RESPONSE = "A. YES"
 
 
+# --------------------------------------------------------------------------- setup helpers
 def set_seed(seed: int = DEFAULT_SEED) -> None:
-    """Set random seeds for reproducibility."""
+    import torch
     os.environ["PYTHONHASHSEED"] = str(seed)
     torch.manual_seed(seed)
     if torch.cuda.is_available():
         torch.cuda.manual_seed_all(seed)
 
 
-def _image_digest(image: Image.Image) -> str:
-    """Compute a deterministic SHA-256 digest of a PIL image's pixels and size."""
-    rgb_img = image.convert("RGB")
-    buf = io.BytesIO()
-    rgb_img.save(buf, format="PNG")
-    return hashlib.sha256(buf.getvalue()).hexdigest()
+def _cfg() -> dict:
+    try:
+        return load_config()
+    except Exception:            # config missing / unreadable -> use defaults
+        return {}
 
 
-def _cache_key(
-    model_id: str,
-    prompt: str,
-    images: list[Image.Image],
-    seed: int,
-    max_new_tokens: int,
-) -> str:
-    """Build a unique cache key from model, prompt, image contents, and generation params."""
+def default_cache_dir() -> Path:
+    """$VLM_CACHE_DIR > Drive folder next to data/ (Colab) > repo outputs/vlm_cache."""
+    if os.getenv("VLM_CACHE_DIR"):
+        return Path(os.environ["VLM_CACHE_DIR"])
+    data_root = _cfg().get("paths", {}).get("data_root", "")
+    aid_root = os.path.dirname(str(data_root).rstrip("/"))
+    if aid_root and os.path.isdir(aid_root):
+        return Path(aid_root) / "vlm_cache"
+    return Path(ROOT) / "outputs" / "vlm_cache"
+
+
+def _downscale(img: Image.Image, max_pixels: int = MAX_PIXELS) -> Image.Image:
+    img = img.convert("RGB")
+    w, h = img.size
+    if w * h <= max_pixels:
+        return img
+    s = (max_pixels / (w * h)) ** 0.5
+    return img.resize((max(int(w * s), 1), max(int(h * s), 1)), Image.BICUBIC)
+
+
+def _image_digest(img: Image.Image) -> str:
+    """Fast deterministic hash of raw pixels (no PNG re-encoding)."""
+    h = hashlib.sha256(f"{img.mode}{img.size}".encode())
+    h.update(img.tobytes())
+    return h.hexdigest()
+
+
+def _cache_key(model_id, prompt, images, seed, max_new_tokens, max_pixels) -> str:
     payload = {
-        "model_id": model_id,
-        "prompt": prompt,
-        "image_digests": [_image_digest(img) for img in images],
-        "temperature": 0.0,
-        "do_sample": False,
-        "seed": seed,
-        "max_new_tokens": max_new_tokens,
+        "model_id": model_id, "prompt": prompt,
+        "image_digests": [_image_digest(im) for im in images],
+        "decoding": "greedy", "seed": seed,
+        "max_new_tokens": max_new_tokens, "max_pixels": max_pixels,
     }
-    encoded = json.dumps(payload, sort_keys=True, ensure_ascii=False).encode("utf-8")
-    return hashlib.sha256(encoded).hexdigest()
+    return hashlib.sha256(json.dumps(payload, sort_keys=True).encode("utf-8")).hexdigest()
 
 
+# --------------------------------------------------------------------------- client
 class VLMClient:
     """Deterministic Qwen3-VL wrapper exposing `ask(images, prompt) -> str`."""
 
-    def __init__(
-        self,
-        model_id: str = DEFAULT_MODEL_ID,
-        cache_dir: str | Path = DEFAULT_CACHE_DIR,
-        seed: int = DEFAULT_SEED,
-        max_new_tokens: int = 256,
-        use_cache: bool = True,
-        dtype: Optional[torch.dtype] = None,
-    ) -> None:
-        self.model_id = model_id
-        self.cache_dir = Path(cache_dir)
+    def __init__(self, model_id: Optional[str] = None, cache_dir=None, seed: int = DEFAULT_SEED,
+                 max_new_tokens: Optional[int] = None, max_pixels: int = MAX_PIXELS,
+                 use_cache: bool = True, dtype=None) -> None:
+        vcfg = _cfg().get("vlm", {})
+        self.model_id = model_id or vcfg.get("name", DEFAULT_MODEL_ID)
+        self.max_new_tokens = max_new_tokens or vcfg.get("max_new_tokens", DEFAULT_MAX_NEW_TOKENS)
+        self.max_pixels = max_pixels
         self.seed = seed
-        self.max_new_tokens = max_new_tokens
         self.use_cache = use_cache
-
-        set_seed(self.seed)
+        self.cache_dir = Path(cache_dir) if cache_dir else default_cache_dir()
+        self.n_generated = 0      # real model calls (cache misses), for logging
         if self.use_cache:
             self.cache_dir.mkdir(parents=True, exist_ok=True)
 
-        if dtype is None:
-            dtype = torch.bfloat16 if torch.cuda.is_available() else torch.float32
+        self.fake = fake_mode()
+        if self.fake:
+            self.model = self.processor = None
+            return
 
+        import torch
+        from transformers import AutoProcessor, Qwen3VLForConditionalGeneration
+
+        set_seed(seed)
+        if dtype is None:
+            if torch.cuda.is_available():   # T4 has no native bf16 -> fp16 there
+                dtype = torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float16
+            else:
+                dtype = torch.float32
         self.processor = AutoProcessor.from_pretrained(self.model_id)
         self.model = Qwen3VLForConditionalGeneration.from_pretrained(
-            self.model_id,
-            torch_dtype=dtype,
+            self.model_id, torch_dtype=dtype,
             device_map="auto" if torch.cuda.is_available() else None,
-        )
-        if not torch.cuda.is_available():
-            self.model.to("cpu")
-        self.model.eval()
+        ).eval()
 
+    # -- cache
     def _cache_path(self, key: str) -> Path:
-        return self.cache_dir / f"{key}.json"
+        return self.cache_dir / key[:2] / f"{key}.json"
 
     def _read_cache(self, key: str) -> Optional[str]:
-        if not self.use_cache:
-            return None
-        path = self._cache_path(key)
-        if not path.exists():
+        p = self._cache_path(key)
+        if not (self.use_cache and p.exists()):
             return None
         try:
-            data = json.loads(path.read_text(encoding="utf-8"))
-            return data.get("response")
+            return json.loads(p.read_text(encoding="utf-8")).get("response")
         except (OSError, json.JSONDecodeError):
             return None
 
-    def _write_cache(self, key: str, response: str) -> None:
+    def _write_cache(self, key: str, prompt: str, response: str) -> None:
         if not self.use_cache:
             return
-        path = self._cache_path(key)
-        tmp_path = path.with_suffix(".json.tmp")
-        payload = {"key": key, "response": response}
-        tmp_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
-        os.replace(tmp_path, path)
+        p = self._cache_path(key)
+        p.parent.mkdir(parents=True, exist_ok=True)
+        tmp = p.with_suffix(".tmp")
+        tmp.write_text(json.dumps({"model_id": self.model_id, "prompt": prompt, "response": response},
+                                  ensure_ascii=False, indent=1), encoding="utf-8")
+        os.replace(tmp, p)        # atomic: a disconnect never leaves a half-written file
 
+    # -- inference
     def ask(self, images: list[Image.Image], prompt: str) -> str:
-        """Run deterministic VLM inference (`temperature=0`) with disk caching."""
-        pil_images = [img.convert("RGB") for img in images]
-        key = _cache_key(
-            model_id=self.model_id,
-            prompt=prompt,
-            images=pil_images,
-            seed=self.seed,
-            max_new_tokens=self.max_new_tokens,
-        )
+        if self.fake:
+            return FAKE_RESPONSE
+        imgs = [_downscale(im, self.max_pixels) for im in images]
+        key = _cache_key(self.model_id, prompt, imgs, self.seed, self.max_new_tokens, self.max_pixels)
         cached = self._read_cache(key)
         if cached is not None:
             return cached
 
+        import torch
         set_seed(self.seed)
-        content: list[dict] = [{"type": "image", "image": img} for img in pil_images]
-        content.append({"type": "text", "text": prompt})
-        messages = [{"role": "user", "content": content}]
-
-        text_input = self.processor.apply_chat_template(
-            messages,
-            tokenize=False,
-            add_generation_prompt=True,
-        )
-        inputs = self.processor(
-            text=[text_input],
-            images=pil_images if pil_images else None,
-            padding=True,
-            return_tensors="pt",
-        )
+        content = [{"type": "image", "image": im} for im in imgs] + [{"type": "text", "text": prompt}]
+        text = self.processor.apply_chat_template(
+            [{"role": "user", "content": content}], tokenize=False, add_generation_prompt=True)
+        inputs = self.processor(text=[text], images=imgs or None, padding=True, return_tensors="pt")
         inputs = {k: v.to(self.model.device) if hasattr(v, "to") else v for k, v in inputs.items()}
 
         with torch.inference_mode():
-            generated_ids = self.model.generate(
-                **inputs,
-                max_new_tokens=self.max_new_tokens,
-                do_sample=False,
-                temperature=0.0,
-                top_p=1.0,
-            )
+            out = self.model.generate(**inputs, max_new_tokens=self.max_new_tokens, do_sample=False)
+        new_tokens = out[0][inputs["input_ids"].shape[1]:]
+        response = self.processor.decode(new_tokens, skip_special_tokens=True).strip()
 
-        input_ids = inputs["input_ids"]
-        trimmed_ids = [
-            out_ids[len(in_ids) :] for in_ids, out_ids in zip(input_ids, generated_ids)
-        ]
-        output_text = self.processor.batch_decode(
-            trimmed_ids,
-            skip_special_tokens=True,
-            clean_up_tokenization_spaces=False,
-        )[0].strip()
-
-        self._write_cache(key, output_text)
-        return output_text
+        self.n_generated += 1
+        self._write_cache(key, prompt, response)
+        return response
 
 
-_DEFAULT_CLIENT: Optional[VLMClient] = None
+_CLIENT: Optional[VLMClient] = None
 
 
 def get_vlm_client(**kwargs) -> VLMClient:
-    """Return a singleton `VLMClient` instance configured with default or passed kwargs."""
-    global _DEFAULT_CLIENT
-    if _DEFAULT_CLIENT is None or kwargs:
-        client = VLMClient(**kwargs)
-        if _DEFAULT_CLIENT is None and not kwargs:
-            _DEFAULT_CLIENT = client
-        return client
-    return _DEFAULT_CLIENT
+    """Shared client: the model is loaded once per process (kwargs only apply on first call)."""
+    global _CLIENT
+    if _CLIENT is None:
+        _CLIENT = VLMClient(**kwargs)
+    return _CLIENT
 
 
 def ask(images: list[Image.Image], prompt: str) -> str:
-    """Module-level contract function: `ask(images: list[PIL.Image], prompt: str) -> str`."""
+    """Contract function: ask(images: list[PIL.Image], prompt: str) -> str."""
     return get_vlm_client().ask(images, prompt)
 
 
-def parse_answer_letter(
-    text: str,
-    valid_letters: Iterable[str] = ("A", "B", "C", "D", "E"),
-) -> str:
-    """Extract a multiple-choice answer letter from model output, or '' if none found."""
-    allowed = [letter.upper() for letter in valid_letters]
-    if not text or not allowed:
+# --------------------------------------------------------------------------- parsing
+def parse_letter(text: str, letters: Iterable[str] = ("A", "B", "C", "D", "E"),
+                 options: Optional[dict] = None) -> str:
+    """Extract the chosen option letter, or '' if none is found.
+
+    Letters are matched case-sensitively, so the English article "a" is never read as option A.
+    Order: (1) letter at the very start ("B", "(B)", "B. Yes", "B: ..."),
+           (2) explicit "Answer: B" / "answer is (B)",
+           (3) a letter alone on a line or written as "(B)" / "B)",
+           (4) the response starts with an option's text (e.g. "Yes, ..." -> letter of "Yes").
+    """
+    if not text:
         return ""
+    allowed = [str(l).strip().upper() for l in letters if str(l).strip()]
+    if not allowed:
+        return ""
+    L = "|".join(re.escape(l) for l in allowed)
+    t = text.strip()
 
-    pattern_group = "|".join(re.escape(letter) for letter in allowed)
-    cleaned = text.strip()
-
-    # 1. Explicit answer phrasing like "Answer: B" or "Final answer is (C)"
-    explicit_matches = re.findall(
-        rf"(?:answer|option|choice)\s*(?:is|:)?\s*\(?({pattern_group})\)?\b",
-        cleaned,
-        flags=re.IGNORECASE,
-    )
-    if explicit_matches:
-        return explicit_matches[-1].upper()
-
-    # 2. Standalone letter at start or end of text / lines (e.g., "A", "(B)", "D.")
-    standalone_matches = re.findall(
-        rf"(?:^|\n|\s)[\(\[]?({pattern_group})[\)\]\.,:]?(?:$|\n|\s)",
-        cleaned,
-        flags=re.IGNORECASE,
-    )
-    if standalone_matches:
-        return standalone_matches[-1].upper()
-
+    m = re.match(rf"^[\(\[\*]*({L})(?:[\)\]\.\:,\*]|\s*$|\s*\n)", t)
+    if m:
+        return m.group(1)
+    m = re.findall(rf"(?i:answer)(?:\s+is)?\s*[:\-]?\s*[\(\[\*]*({L})(?![A-Za-z])", t)
+    if m:
+        return m[-1]
+    m = re.findall(rf"(?m)^\s*\**({L})\**\s*$|[\(\[]({L})[\)\]]", t)
+    if m:
+        a, b = m[0]
+        return a or b
+    if options:
+        low = t.lower()
+        for letter, opt in options.items():
+            opt = str(opt).strip().lower().rstrip(".")
+            if letter in allowed and opt and low.startswith(opt):
+                return letter
     return ""
+
+
+def parse_answer_letter(text: str, valid_letters: Iterable[str] = ("A", "B", "C", "D", "E")) -> str:
+    """Backwards-compatible name used in notebook 03."""
+    return parse_letter(text, valid_letters)
+
+
+def parse_yes_no(text: str) -> Optional[bool]:
+    """First YES/NO word in the response -> True/False; None if neither appears."""
+    m = re.search(r"\b(yes|no)\b", text or "", flags=re.IGNORECASE)
+    return None if m is None else m.group(1).lower() == "yes"
