@@ -33,7 +33,7 @@ tools:
   anomaly_backbone: wide_resnet50_2
   top_k_regions: 3
   zoom_scale: 2.0
-  heatmap_threshold: 0.5  # placeholder until B's 06_gate_calibration
+  heatmap_threshold: 0.6  # B, 06_gate_calibration Part 1: best localisation F1 on val (50 q)
   gate_threshold: 1.01    # > heatmap_threshold so every region is VLM-checked; replace with B's calibrated value
 
 eval:

@@ -1,1 +1,4 @@
 method,subtask,n,acc,f1,auroc,mask_hit,avg_vlm_calls,seed
+patchcore_tool,image_level_pcb1,200,,,0.9671,0.96,0,42
+patchcore_tool,image_level_capsules,160,,,0.7378,0.47,0,42
+patchcore_tool,image_level_cashew,150,,,0.9802,0.91,0,42
