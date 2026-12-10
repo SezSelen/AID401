@@ -1,2 +1,36 @@
 % Owner: B
 \section{Demo}
+\label{sec:demo}
+
+The demo (\texttt{demo/app.py}, Gradio) runs the system on any question of the test subset and makes
+every decision of the agent visible. It is launched from Colab with \texttt{python demo/app.py},
+which prints a public link; the agent needs a GPU for the VLM, while the tool part runs on a CPU
+because all heatmaps are cached.
+
+\paragraph{What is shown.}
+\begin{enumerate}
+  \item \textbf{Input.} The chosen MMAD question with its options, the correct letter and whether
+        the part is actually defective.
+  \item \textbf{Tool.} The PatchCore heatmap over the image with the numbered candidate regions.
+        A slider changes the heatmap threshold live, so the audience can see how the number of
+        proposed regions grows and shrinks around the calibrated value $\tau_h = 0.60$.
+  \item \textbf{What the gate sees.} For each region, the zoomed crop of the part next to the same
+        crop of the normal reference, i.e.\ exactly the evidence the VLM re-check receives.
+  \item \textbf{Agent.} One click runs the trust-gated agent (Section~\ref{sec:method}) and lists
+        its steps: the heatmap score, each checked region with its peak, whether it was trusted
+        directly or re-checked by the VLM (with the raw VLM answer), the gate decision, the stop
+        reason, the final answer and the number of VLM calls.
+\end{enumerate}
+
+\paragraph{Scenarios used in the presentation.} We show three cases that cover the behaviour
+discussed in Sections~\ref{sec:tools-errors} and~\ref{sec:evaluation}: (i) a defective
+\textit{pcb1} where the heatmap is right and the gate confirms the region; (ii) a case where the
+heatmap proposes a wrong region and the VLM re-check rejects it, which is the situation the gate is
+designed for; and (iii) a defective \textit{capsules} image where the heatmap stays silent, showing
+the limit of the approach: the agent cannot verify a region the tool never proposes and falls back
+to the VLM's answer on the full image.
+
+% \begin{figure}[h]\centering
+% \includegraphics[width=0.95\linewidth]{../results/figures/demo_screenshot.png}
+% \caption{Demo: heatmap with candidate regions (top), zoomed crops against the normal reference
+% and the agent's gate decisions (bottom).}\label{fig:demo}\end{figure}

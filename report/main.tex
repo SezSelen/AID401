@@ -2,6 +2,12 @@
 \documentclass{article}
 \usepackage{graphicx}
 \usepackage[margin=2.5cm]{geometry}
+% Missing tables/figures (before the final runs) show a placeholder instead of stopping the build.
+\newcommand{\missingbox}[1]{\fbox{\parbox{0.45\linewidth}{\centering\small\ttfamily missing: \detokenize{#1}}}}
+\let\oldincludegraphics\includegraphics
+\renewcommand{\includegraphics}[2][]{\IfFileExists{#2}{\oldincludegraphics[#1]{#2}}{\missingbox{#2}}}
+\let\oldinput\input
+\renewcommand{\input}[1]{\IfFileExists{#1}{\oldinput{#1}}{\IfFileExists{#1.tex}{\oldinput{#1}}{\par\missingbox{#1}\par}}}
 \begin{document}
 \input{sections/intro}
 \input{sections/method}

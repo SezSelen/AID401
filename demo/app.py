@@ -5,10 +5,10 @@ What it shows (tool part, works now):
   2. PatchCore heatmap over the image, candidate regions as numbered boxes
   3. per region: zoomed crop of the part next to the same crop of a normal reference
      (exactly what the agent's gate shows the VLM)
-Agent part (filled in once C's src/agent.py is ready):
-  4. step-by-step gate decisions, final answer, number of VLM calls
+Agent part (C's src/agent.py, needs a GPU for the VLM):
+  4. step-by-step gate decisions with the checked crops, final answer, number of VLM calls
 
-Run in Colab (GPU not needed for the tool part, heatmaps are cached on Drive):
+Run in Colab (T4 GPU for the agent button; the tool part alone runs on CPU):
     !python demo/app.py          # prints a public *.gradio.live link
 """
 import os
@@ -76,17 +76,43 @@ def inspect(label, threshold):
     return img, over, gallery, _question_md(it), tool
 
 
+GATE_TXT = {"accept": "✅ accepted", "reject": "❌ rejected"}
+
+
 def run_agent(label):
-    """Placeholder until C's agent is ready: shows a clear message instead of crashing."""
+    """Runs C's trust-gated agent on the selected question and shows every step."""
     it = BY_LABEL[label]
     try:
         from src.agent import run
-        r = run(it, CFG)
+        r = run(it, CFG, heatmap="gated")
     except Exception as e:  # noqa: BLE001 - demo must not crash on stage
-        return f"Agent not available yet ({type(e).__name__}: {e})."
+        return f"Agent not available ({type(e).__name__}: {e}).", []
+    img = Image.open(it["image"]).convert("RGB")
+    ref = get_normal_ref(it["cls"], it)
+    lines, gallery = [], []
+    for st in r["steps"]:
+        act = st.get("action")
+        if act == "heatmap":
+            lines.append(f"**Perceive** · heatmap score {st['score']:.2f}, {len(st['boxes'])} candidate region(s)")
+        elif act == "final_answer":
+            continue
+        elif "box" in st:
+            how = {"trust_tool": "peak ≥ gate threshold → trusted without VLM",
+                   "accept_without_check": "no gate (ablation)"}.get(act, "VLM zoom re-check")
+            vlm = (st.get("vlm_answer") or "").strip().replace("\n", " ")
+            vlm = f" · VLM: *{vlm[:80]}*" if vlm else ""
+            lines.append(f"**Check region {st['step']}** · peak {st['peak']} · {how}{vlm} → {GATE_TXT[st['gate']]}")
+            gallery.append((crop_zoom(img, st["box"], TOOLS["zoom_scale"]),
+                            f"Region {st['step']}: {GATE_TXT[st['gate']]}"))
+            rc = ref_crop(ref, st["box"], img.size, TOOLS["zoom_scale"])
+            if rc is not None:
+                gallery.append((rc, f"Region {st['step']}: normal reference"))
+    if len(lines) == 1:
+        lines.append("**Stop** · no region above the heatmap threshold → VLM answers from the full image")
     verdict = "✅ correct" if r["pred"] == it["answer"] else "❌ wrong"
-    return (f"**Agent answer:** {r['pred']} ({verdict}) · VLM calls: {r['n_vlm_calls']} · "
-            f"accepted box: {r['chosen_box']}")
+    lines.append(f"**Answer** · {r['pred']} (correct: {it['answer']}, {verdict}) · "
+                 f"{r['n_vlm_calls']} VLM call(s) · accepted box: {r['chosen_box']}")
+    return "\n\n".join(lines), gallery
 
 
 with gr.Blocks(title="AID401 · Trust-gated industrial inspector") as demo:
@@ -103,14 +129,15 @@ with gr.Blocks(title="AID401 · Trust-gated industrial inspector") as demo:
     regions = gr.Gallery(label="What the gate shows the VLM: zoomed part vs. normal reference",
                          columns=4, height="auto")
     gr.Markdown("## Agent")
-    agent_btn = gr.Button("Run agent on this question")
+    agent_btn = gr.Button("Run agent on this question", variant="primary")
     agent_md = gr.Markdown()
+    agent_gallery = gr.Gallery(label="Regions the agent checked (gate decision)", columns=4, height="auto")
 
     outs = [orig, heat, regions, question, tool_md]
     pick.change(inspect, [pick, thr], outs)
     thr.change(inspect, [pick, thr], outs)
     demo.load(inspect, [pick, thr], outs)
-    agent_btn.click(run_agent, pick, agent_md)
+    agent_btn.click(run_agent, pick, [agent_md, agent_gallery])
 
 if __name__ == "__main__":
     demo.launch(share=True)
