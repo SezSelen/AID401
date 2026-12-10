@@ -73,9 +73,11 @@ zoom targets. We therefore count a box as a hit only if it covers at most 15\% o
 With this rule the sweep has a single clear peak at $\tau_h = 0.60$: localisation F1 0.79,
 defects found 0.68, box precision 0.94 and no proposed box on any normal validation image
 (image-level F1 0.81).
-% \begin{figure}[h]\centering
-% \includegraphics[width=0.6\linewidth]{../results/figures/heatmap_threshold_sweep.png}
-% \caption{Validation sweep of the heatmap threshold.}\end{figure}
+\begin{figure}[h]\centering
+\includegraphics[width=0.6\linewidth]{../results/figures/heatmap_threshold_sweep.png}
+\caption{Validation sweep of the heatmap threshold (box hits count only for boxes covering at most
+15\% of the image). The dashed line marks the selected $\tau_h = 0.60$.}
+\label{fig:sweep}\end{figure}
 
 The gate threshold $\tau_g$ (Section~\ref{sec:method}) was calibrated afterwards on the same split
 by running the full agent with $\tau_h = 0.60$ and $\tau_g \in \{0.70, 0.80, 0.90, 1.01\}$, where
@@ -112,6 +114,11 @@ Misses depend on defect size. Splitting defective images into size terciles by t
 the tool finds none of the small and medium capsule defects (median 0.04\% and 0.15\% of the
 image) and 64\% of the large ones; on pcb1 the hit rate rises from 71\% (small) to 92\% (medium)
 and 97\% (large), while cashew is roughly size-independent (67--74\%).
+The remaining errors are of two kinds. The few false alarms on normal \textit{pcb1} images fall on
+stains on the background next to the board: the tool finds a real local anomaly that the
+dataset labels as normal because it is not on the part. Most ``wrong location'' cases are cashews
+with shape defects, where the heatmap covers the whole nut and the box exceeds the 15\% size limit;
+the region is right but too coarse to be a useful zoom target.
 
 \begin{table}[h]
 \centering
