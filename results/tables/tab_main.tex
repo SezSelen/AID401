@@ -1,0 +1,15 @@
+\begin{table}[t]
+  \centering
+  \small
+  \begin{tabular}{lcccccc}
+    \toprule
+    Method & AD acc & DL acc & All acc & AD AUROC$^\dagger$ & Mask hit & VLM calls \\
+    \midrule
+    Blind (text only) & 0.393 & 0.313 & 0.353 & 0.500 & -- & 1.00 \\
+    Single-pass VLM & 0.567 & 0.667 & 0.617 & 0.643 & -- & 1.00 \\
+    Agent, heatmap never & 0.680 & 0.507 & 0.593 & 0.721 & 0.369 & 4.78 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Main results on the test subset. AD = anomaly discrimination, DL = defect localization. $^\dagger$AUROC from hard yes/no predictions equals balanced accuracy.}
+  \label{tab:main}
+\end{table}

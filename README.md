@@ -85,9 +85,22 @@ r["pred"], r["n_vlm_calls"], r["chosen_box"], r["steps"]
 image-disjoint val/test split), `metrics.py` (MCQ accuracy, image-level F1/AUROC, mask hit),
 `run_eval.py` and the baseline/ablation notebooks._
 
-**CV tools + demo (B).** _B: one paragraph on `tools/anomaly.py` (own PatchCore, fitted on
-train/good only, normalised heatmaps, Drive cache), `regions.py`, `reference.py`, threshold
-calibration and the Gradio demo._
+**CV tools + demo (B).** `src/tools/anomaly.py` is a compact PatchCore (WideResNet-50 layers 2+3,
+greedy coreset of 10k patches, nearest-neighbour distance) fitted per category on `train/good` only;
+heatmaps are normalised with held-out normal images so 0.5 marks the edge of normal variation, and
+all test heatmaps are cached on Drive (`AID401/heatmaps/`, memory banks in `AID401/weights/visa/`),
+so `get_heatmap(image_path, cls)` never runs PatchCore during evaluation. `src/tools/regions.py`
+turns a heatmap into the top-k boxes (connected components above `heatmap_threshold`, ranked by
+peak) and provides `crop_zoom` and `overlay`; `src/tools/reference.py` returns the MMAD
+similar-normal template and crops the same box from it. Both thresholds were calibrated on the
+50-question validation split in `notebooks/06_gate_calibration_B.ipynb`: `heatmap_threshold = 0.6`
+(best localisation F1, a box counts as a hit only if it covers at most 15% of the image) and
+`gate_threshold = 0.7` (accuracy tied at 0.80 for 0.7–1.01, fewest VLM calls).
+`notebooks/02_patchcore_B.ipynb` fits the tool and reports its stand-alone quality,
+`notebooks/09_error_analysis_B.ipynb` shows when the heatmap is wrong (mostly missed small capsule
+defects). The Gradio demo (`python demo/app.py`, prints a public link; GPU needed only for the
+agent button) shows the question, the heatmap with candidate regions, the zoomed part next to the
+normal reference, and every agent step with its gate decision.
 
 **VLM + agent (C).** `src/vlm.py` wraps Qwen3-VL-4B-Instruct behind `ask(images, prompt) -> str`
 with greedy decoding (temperature 0), seed 42, images capped at 768×768 px and a disk cache keyed

@@ -32,8 +32,16 @@ the setting in which MMAD reported lower accuracy, is evaluated as the agent wit
 \input{../results/tables/tab_main.tex}
 
 Table~\ref{tab:main} summarises the main results.
-\textbf{TODO (after the runs):} one or two sentences on (i) blind vs.\ chance, (ii) single-pass vs.\ the
-gated agent per subtask, (iii) the cost in VLM calls.
+The blind baseline, which sees only the question, reaches 35.3\% overall: 39.3\% on anomaly detection,
+below chance (50\%), and 31.3\% on defect localization, only slightly above chance (25\%; always
+choosing the most frequent letter gives 50.7\% and 26.7\% on our test set). The questions alone
+therefore do not reveal the answer.
+Single-pass inference with the test image reaches 61.7\% overall (56.7\% detection, 66.7\%
+localization). The agent without heatmap (\texttt{heatmap=never}, budget 3) reaches 59.3\% overall:
+it improves anomaly detection by 11.3 points (68.0\%; AUROC 0.72 vs.\ 0.64) but loses 16.0 points on
+defect localization (50.7\%), at an average cost of 4.8 VLM calls per question instead of one.
+\textbf{TODO (after the gated runs):} gated agent per subtask, and whether it keeps the detection gain
+while recovering localization.
 
 \begin{figure}[t]
   \centering
@@ -71,9 +79,21 @@ VisA category, defect size (Section~\ref{sec:data}) and error type.
 \input{../results/tables/tab_error_size.tex}
 \input{../results/tables/tab_error_type.tex}
 
-\textbf{TODO (after the runs):} (i) whether the gain over single-pass is largest on small defects
-(Table~\ref{tab:error_size}); (ii) whether the gate mainly reduces false alarms and at what cost in
-misses (Table~\ref{tab:error_type}); (iii) the category with the smallest gain. Questions that the agent
+Restricted to defective images (Table~\ref{tab:error_size}), single-pass accuracy is flat across
+defect sizes (51.3\%, 53.2\% and 52.3\% for small, medium and large), while the agent without heatmap
+gains on small defects (55.3\%, $+4.0$ points) and loses on large ones (46.5\%, $-5.8$ points).
+One plausible explanation is that zooming in helps to see small defects but removes the global
+context needed for large ones; the same loss of context would explain the agent's drop on
+localization questions, which ask where the defect lies in the whole image.
+The error types (Table~\ref{tab:error_type}) show that single-pass is strongly biased towards
+answering ``no defect'': on the 150 anomaly detection questions it misses 65 of 91 defective images
+(miss rate 71.4\%) and raises no false alarm. The agent lowers the miss rate to 47.3\% (43 misses) at
+the cost of 5 false alarms on 59 normal images (8.5\%), a favourable trade-off for inspection, where a
+missed defect is usually the more expensive error.
+Per category, accuracy lies between 56\% and 67\% for both methods with overlapping 95\% bootstrap
+CIs ($n=100$ each), so no category stands out.
+\textbf{TODO (after the gated runs):} whether the gate reduces false alarms relative to
+\texttt{heatmap=always}, and at what cost in misses. Questions that the agent
 fixed or broke relative to single-pass are listed in \texttt{outputs/error\_cases\_A.csv} and are
 inspected qualitatively through their traces in Section~\ref{sec:method}.
 

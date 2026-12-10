@@ -73,21 +73,52 @@ zoom targets. We therefore count a box as a hit only if it covers at most 15\% o
 With this rule the sweep has a single clear peak at $\tau_h = 0.60$: localisation F1 0.79,
 defects found 0.68, box precision 0.94 and no proposed box on any normal validation image
 (image-level F1 0.81).
-% \begin{figure}[h]\centering
-% \includegraphics[width=0.6\linewidth]{../results/figures/heatmap_threshold_sweep.png}
-% \caption{Validation sweep of the heatmap threshold.}\end{figure}
+\begin{figure}[h]\centering
+\includegraphics[width=0.6\linewidth]{../results/figures/heatmap_threshold_sweep.png}
+\caption{Validation sweep of the heatmap threshold (box hits count only for boxes covering at most
+15\% of the image). The dashed line marks the selected $\tau_h = 0.60$.}
+\label{fig:sweep}\end{figure}
 
-% TODO (B): gate threshold tau_g (06_gate_calibration_B, Part 2) once the agent runs end to end.
+The gate threshold $\tau_g$ (Section~\ref{sec:method}) was calibrated afterwards on the same split
+by running the full agent with $\tau_h = 0.60$ and $\tau_g \in \{0.70, 0.80, 0.90, 1.01\}$, where
+$1.01$ sends every region to the VLM (Table~\ref{tab:gate}). Accuracy was identical (0.80) for all
+values: on regions whose heatmap peak is at least 0.70 the VLM re-check never overturned the tool.
+Following the rule fixed before the sweep (best accuracy, ties broken by fewer VLM calls) we use
+$\tau_g = 0.70$, which skips the re-check for 15 of 33 proposed regions and lowers the cost from 1.66
+to 1.36 VLM calls per question. With 50 questions on 33 images the validation split cannot separate
+the four settings, so the effect of the gate on accuracy is measured on the test split through the
+ablations in Section~\ref{sec:evaluation}.
+
+\begin{table}[h]
+\centering
+\caption{Gate-threshold sweep on the validation split (50 questions, $\tau_h = 0.60$).}
+\label{tab:gate}
+\begin{tabular}{lrrrr}
+\hline
+$\tau_g$ & Accuracy & VLM calls / question & Regions trusted & Regions VLM-checked \\
+\hline
+0.70 & 0.80 & 1.36 & 15 & 18 \\
+0.80 & 0.80 & 1.60 & 3  & 30 \\
+0.90 & 0.80 & 1.66 & 0  & 33 \\
+1.01 & 0.80 & 1.66 & 0  & 33 \\
+\hline
+\end{tabular}
+\end{table}
 
 \subsection{When is the heatmap wrong?}
 \label{sec:tools-errors}
-Table~\ref{tab:errorB} classifies every test image at the calibrated threshold. The dominant
+Table~\ref{tab:errorB} classifies every test image at the calibrated threshold (examples in Figure~\ref{fig:errorgallery}, score distributions in Figure~\ref{fig:scorehist}). The dominant
 failure is \emph{silence}, not false alarms: the tool almost never proposes a region on a normal
 part (0--8\%), but it misses 73\% of the defective capsules and 23\% of the defective cashews.
 Misses depend on defect size. Splitting defective images into size terciles by their mask area,
 the tool finds none of the small and medium capsule defects (median 0.04\% and 0.15\% of the
 image) and 64\% of the large ones; on pcb1 the hit rate rises from 71\% (small) to 92\% (medium)
 and 97\% (large), while cashew is roughly size-independent (67--74\%).
+The remaining errors are of two kinds. The few false alarms on normal \textit{pcb1} images fall on
+stains on the background next to the board: the tool finds a real local anomaly that the
+dataset labels as normal because it is not on the part. Most ``wrong location'' cases are cashews
+with shape defects, where the heatmap covers the whole nut and the box exceeds the 15\% size limit;
+the region is right but too coarse to be a useful zoom target.
 
 \begin{table}[h]
 \centering
@@ -104,6 +135,21 @@ capsules & 0.017 & 0.73 & 0.00 & 0.27 \\
 \hline
 \end{tabular}
 \end{table}
+
+\begin{figure}[h]\centering
+\includegraphics[width=\linewidth]{../results/figures/error_B_score_hist.png}
+\caption{Image score of normal and defective test images per category; the dashed line is
+$\tau_h = 0.60$. The distributions are well separated for pcb1 and cashew but overlap for capsules.}
+\label{fig:scorehist}\end{figure}
+
+\begin{figure}[h]\centering
+\includegraphics[width=\linewidth]{../results/figures/error_B_false.png}\\[4pt]
+\includegraphics[width=\linewidth]{../results/figures/error_B_missed.png}\\[4pt]
+\includegraphics[width=\linewidth]{../results/figures/error_B_wrong.png}
+\caption{Typical heatmap failures at $\tau_h = 0.60$. Top: false alarms on normal pcb1 images
+(stains on the background). Middle: missed capsule defects (no region proposed). Bottom: ``wrong
+location'', mostly boxes covering a whole deformed cashew.}
+\label{fig:errorgallery}\end{figure}
 
 \paragraph{Implication for the agent.} A gate can reject a wrong region, but it cannot recover a
 defect the tool never proposed. Treating ``no region'' as ``normal'' would therefore turn most

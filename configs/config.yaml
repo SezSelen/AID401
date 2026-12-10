@@ -34,7 +34,7 @@ tools:
   top_k_regions: 3
   zoom_scale: 2.0
   heatmap_threshold: 0.6  # B, 06_gate_calibration Part 1: best localisation F1 on val (50 q)
-  gate_threshold: 1.01    # > heatmap_threshold so every region is VLM-checked; replace with B's calibrated value
+  gate_threshold: 0.7     # B, 06_gate_calibration Part 2: same val acc (0.80) for 0.7-1.01, fewest VLM calls
 
 eval:
   methods: [blind, single_pass, agent]   # heatmap never/always/gated = agent --heatmap
