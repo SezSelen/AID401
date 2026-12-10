@@ -107,7 +107,7 @@ $\tau_g$ & Accuracy & VLM calls / question & Regions trusted & Regions VLM-check
 
 \subsection{When is the heatmap wrong?}
 \label{sec:tools-errors}
-Table~\ref{tab:errorB} classifies every test image at the calibrated threshold. The dominant
+Table~\ref{tab:errorB} classifies every test image at the calibrated threshold (examples in Figure~\ref{fig:errorgallery}, score distributions in Figure~\ref{fig:scorehist}). The dominant
 failure is \emph{silence}, not false alarms: the tool almost never proposes a region on a normal
 part (0--8\%), but it misses 73\% of the defective capsules and 23\% of the defective cashews.
 Misses depend on defect size. Splitting defective images into size terciles by their mask area,
@@ -135,6 +135,21 @@ capsules & 0.017 & 0.73 & 0.00 & 0.27 \\
 \hline
 \end{tabular}
 \end{table}
+
+\begin{figure}[h]\centering
+\includegraphics[width=\linewidth]{../results/figures/error_B_score_hist.png}
+\caption{Image score of normal and defective test images per category; the dashed line is
+$\tau_h = 0.60$. The distributions are well separated for pcb1 and cashew but overlap for capsules.}
+\label{fig:scorehist}\end{figure}
+
+\begin{figure}[h]\centering
+\includegraphics[width=\linewidth]{../results/figures/error_B_false.png}\\[4pt]
+\includegraphics[width=\linewidth]{../results/figures/error_B_missed.png}\\[4pt]
+\includegraphics[width=\linewidth]{../results/figures/error_B_wrong.png}
+\caption{Typical heatmap failures at $\tau_h = 0.60$. Top: false alarms on normal pcb1 images
+(stains on the background). Middle: missed capsule defects (no region proposed). Bottom: ``wrong
+location'', mostly boxes covering a whole deformed cashew.}
+\label{fig:errorgallery}\end{figure}
 
 \paragraph{Implication for the agent.} A gate can reject a wrong region, but it cannot recover a
 defect the tool never proposed. Treating ``no region'' as ``normal'' would therefore turn most
