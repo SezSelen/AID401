@@ -1,0 +1,14 @@
+\begin{table}[t]
+  \centering
+  \small
+  \begin{tabular}{lccc}
+    \toprule
+    Method & False alarm rate & Miss rate & FP / FN \\
+    \midrule
+    Single-pass VLM & 0.000 & 0.714 & 0 / 65 \\
+    Agent, heatmap never & 0.085 & 0.473 & 5 / 43 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Error type on anomaly discrimination: false alarms (normal called defective) and misses (defective called normal).}
+  \label{tab:error_type}
+\end{table}

@@ -1,0 +1,3 @@
+method,TP,FN,FP,TN,false_alarm_rate,miss_rate
+single_pass,26,65,0,59,0.0,0.7142857142857143
+agent_never_b3,48,43,5,54,0.0847457627118644,0.4725274725274725

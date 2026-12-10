@@ -1,0 +1,43 @@
+stat,cls,subtask,split,value
+questions_raw,capsules,Anomaly Detection,all,160.0
+questions_raw,capsules,Defect Localization,all,100.0
+questions_raw,cashew,Anomaly Detection,all,150.0
+questions_raw,cashew,Defect Localization,all,100.0
+questions_raw,pcb1,Anomaly Detection,all,198.0
+questions_raw,pcb1,Defect Localization,all,100.0
+images_raw_normal,capsules,all,all,60.0
+images_raw_defective,capsules,all,all,100.0
+images_raw_normal,cashew,all,all,50.0
+images_raw_defective,cashew,all,all,100.0
+images_raw_normal,pcb1,all,all,98.0
+images_raw_defective,pcb1,all,all,100.0
+questions,capsules,Anomaly Detection,val,9.0
+questions,capsules,Defect Localization,val,9.0
+questions,cashew,Anomaly Detection,val,8.0
+questions,cashew,Defect Localization,val,8.0
+questions,pcb1,Anomaly Detection,val,8.0
+questions,pcb1,Defect Localization,val,8.0
+majority_letter_acc,all,Anomaly Detection,val,0.6
+random_acc,all,Anomaly Detection,val,0.5
+majority_letter_acc,all,Defect Localization,val,0.4
+random_acc,all,Defect Localization,val,0.25
+missing_files,all,all,val,0.0
+questions,capsules,Anomaly Detection,test,50.0
+questions,capsules,Defect Localization,test,50.0
+questions,cashew,Anomaly Detection,test,50.0
+questions,cashew,Defect Localization,test,50.0
+questions,pcb1,Anomaly Detection,test,50.0
+questions,pcb1,Defect Localization,test,50.0
+majority_letter_acc,all,Anomaly Detection,test,0.5067
+random_acc,all,Anomaly Detection,test,0.5
+majority_letter_acc,all,Defect Localization,test,0.2667
+random_acc,all,Defect Localization,test,0.25
+missing_files,all,all,test,0.0
+val_test_shared_images,all,all,all,0.0
+train_eval_overlap_md5,all,all,all,0.0
+train_files,all,all,all,0.0
+ref_images,all,all,all,177.0
+ref_in_train,all,all,all,0.0
+defect_size_small_max,all,all,all,0.00108
+defect_size_medium_max,all,all,all,0.00228
+defect_size_large_max,all,all,all,0.31957
