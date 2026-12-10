@@ -77,7 +77,31 @@ defects found 0.68, box precision 0.94 and no proposed box on any normal validat
 % \includegraphics[width=0.6\linewidth]{../results/figures/heatmap_threshold_sweep.png}
 % \caption{Validation sweep of the heatmap threshold.}\end{figure}
 
-% TODO (B): gate threshold tau_g (06_gate_calibration_B, Part 2) once the agent runs end to end.
+The gate threshold $\tau_g$ (Section~\ref{sec:method}) was calibrated afterwards on the same split
+by running the full agent with $\tau_h = 0.60$ and $\tau_g \in \{0.70, 0.80, 0.90, 1.01\}$, where
+$1.01$ sends every region to the VLM (Table~\ref{tab:gate}). Accuracy was identical (0.80) for all
+values: on regions whose heatmap peak is at least 0.70 the VLM re-check never overturned the tool.
+Following the rule fixed before the sweep (best accuracy, ties broken by fewer VLM calls) we use
+$\tau_g = 0.70$, which skips the re-check for 15 of 33 proposed regions and lowers the cost from 1.66
+to 1.36 VLM calls per question. With 50 questions on 33 images the validation split cannot separate
+the four settings, so the effect of the gate on accuracy is measured on the test split through the
+ablations in Section~\ref{sec:evaluation}.
+
+\begin{table}[h]
+\centering
+\caption{Gate-threshold sweep on the validation split (50 questions, $\tau_h = 0.60$).}
+\label{tab:gate}
+\begin{tabular}{lrrrr}
+\hline
+$\tau_g$ & Accuracy & VLM calls / question & Regions trusted & Regions VLM-checked \\
+\hline
+0.70 & 0.80 & 1.36 & 15 & 18 \\
+0.80 & 0.80 & 1.60 & 3  & 30 \\
+0.90 & 0.80 & 1.66 & 0  & 33 \\
+1.01 & 0.80 & 1.66 & 0  & 33 \\
+\hline
+\end{tabular}
+\end{table}
 
 \subsection{When is the heatmap wrong?}
 \label{sec:tools-errors}
