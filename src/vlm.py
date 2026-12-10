@@ -105,6 +105,7 @@ class VLMClient:
         self.use_cache = use_cache
         self.cache_dir = Path(cache_dir) if cache_dir else default_cache_dir()
         self.n_generated = 0      # real model calls (cache misses), for logging
+        self._mem: dict[str, str] = {}   # in-process copy: Drive can lag before a new file is visible
         if self.use_cache:
             self.cache_dir.mkdir(parents=True, exist_ok=True)
 
@@ -138,17 +139,23 @@ class VLMClient:
         return self.cache_dir / key[:2] / f"{key}.json"
 
     def _read_cache(self, key: str) -> Optional[str]:
+        if key in self._mem:
+            return self._mem[key]
         p = self._cache_path(key)
         if not (self.use_cache and p.exists()):
             return None
         try:
-            return json.loads(p.read_text(encoding="utf-8")).get("response")
+            resp = json.loads(p.read_text(encoding="utf-8")).get("response")
+            if resp is not None:
+                self._mem[key] = resp
+            return resp
         except (OSError, json.JSONDecodeError):
             return None
 
     def _write_cache(self, key: str, prompt: str, response: str) -> None:
         if not self.use_cache:
             return
+        self._mem[key] = response
         p = self._cache_path(key)
         p.parent.mkdir(parents=True, exist_ok=True)
         tmp = p.with_suffix(".tmp")
