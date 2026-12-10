@@ -52,10 +52,15 @@ def default_cache_dir() -> Path:
     """$VLM_CACHE_DIR > Drive folder next to data/ (Colab) > repo outputs/vlm_cache."""
     if os.getenv("VLM_CACHE_DIR"):
         return Path(os.environ["VLM_CACHE_DIR"])
-    data_root = _cfg().get("paths", {}).get("data_root", "")
-    aid_root = os.path.dirname(str(data_root).rstrip("/"))
-    if aid_root and os.path.isdir(aid_root):
-        return Path(aid_root) / "vlm_cache"
+    data_root = os.getenv("DATA_ROOT") or _cfg().get("paths", {}).get("data_root", "")
+    candidates = [os.path.dirname(str(data_root).rstrip("/")), "/content/drive/MyDrive/AID401"]
+    for aid_root in candidates:
+        if aid_root and os.path.isdir(aid_root):
+            return Path(aid_root) / "vlm_cache"
+    if os.path.isdir("/content"):      # on Colab but Drive not found: cache dies with the runtime
+        import warnings
+        warnings.warn(f"VLM cache is NOT on Drive (checked {candidates}); answers are lost when the "
+                      "runtime ends. Mount Drive or set $VLM_CACHE_DIR.")
     return Path(ROOT) / "outputs" / "vlm_cache"
 
 
@@ -75,9 +80,9 @@ def _image_digest(img: Image.Image) -> str:
     return h.hexdigest()
 
 
-def _cache_key(model_id, prompt, images, seed, max_new_tokens, max_pixels) -> str:
+def _cache_key(model_id, prompt, images, seed, max_new_tokens, max_pixels, dtype="") -> str:
     payload = {
-        "model_id": model_id, "prompt": prompt,
+        "model_id": model_id, "prompt": prompt, "dtype": dtype,
         "image_digests": [_image_digest(im) for im in images],
         "decoding": "greedy", "seed": seed,
         "max_new_tokens": max_new_tokens, "max_pixels": max_pixels,
@@ -104,6 +109,7 @@ class VLMClient:
             self.cache_dir.mkdir(parents=True, exist_ok=True)
 
         self.fake = fake_mode()
+        self.dtype_name = "fake"
         if self.fake:
             self.model = self.processor = None
             return
@@ -113,10 +119,14 @@ class VLMClient:
 
         set_seed(seed)
         if dtype is None:
-            if torch.cuda.is_available():   # T4 has no native bf16 -> fp16 there
-                dtype = torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float16
+            if torch.cuda.is_available():
+                # Native bf16 needs compute capability >= 8 (A100, L4, ...). On a T4 (7.5)
+                # torch.cuda.is_bf16_supported() is True via slow emulation -> use fp16 there.
+                major, _ = torch.cuda.get_device_capability()
+                dtype = torch.bfloat16 if major >= 8 else torch.float16
             else:
                 dtype = torch.float32
+        self.dtype_name = str(dtype).replace("torch.", "")   # fp16 vs bf16 answers can differ
         self.processor = AutoProcessor.from_pretrained(self.model_id)
         self.model = Qwen3VLForConditionalGeneration.from_pretrained(
             self.model_id, torch_dtype=dtype,
@@ -151,7 +161,8 @@ class VLMClient:
         if self.fake:
             return FAKE_RESPONSE
         imgs = [_downscale(im, self.max_pixels) for im in images]
-        key = _cache_key(self.model_id, prompt, imgs, self.seed, self.max_new_tokens, self.max_pixels)
+        key = _cache_key(self.model_id, prompt, imgs, self.seed, self.max_new_tokens, self.max_pixels,
+                         self.dtype_name)
         cached = self._read_cache(key)
         if cached is not None:
             return cached
