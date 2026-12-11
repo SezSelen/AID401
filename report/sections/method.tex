@@ -129,3 +129,76 @@ Seed 42 everywhere, greedy decoding, and fixed thresholds chosen on a 50-questio
 that shares no image with the test split. PatchCore is fitted only on \texttt{train/good} images.
 Heatmaps and VLM responses are cached on disk, and predictions are written after every question, so an
 interrupted run resumes without recomputation. All prompts are part of the code repository.
+
+\subsection{How the gate behaves on the test set}
+\label{sec:gate-analysis}
+The accuracy of all methods is compared in Section~\ref{sec:evaluation}; here we look inside the
+main agent (gated, $B=3$, $\tau_h = 0.60$, $\tau_g = 0.70$) using its traces, an upper bound with a
+perfect tool, and a qualitative gallery. On the 300 test questions the gated agent reaches an
+accuracy of 0.767 (0.753 anomaly discrimination, 0.780 localization) with 1.34 VLM calls per
+question, against 0.617 for the single-pass baseline.
+
+\paragraph{Gate decisions.} We label every region the gate decided on with the ground-truth mask
+(Table~\ref{tab:gate-outcomes}). Of 180 decisions, 167 accepted a region (87\% of them on the real
+defect) and 13 rejected one. Only 25 proposed regions missed the defect, so the tool's false alarms
+are rare at $\tau_h = 0.60$, and the gate removed 4 of them (16\%). It also rejected 9 regions that
+did cover the defect. The check is therefore a weak filter in this setting: it is lenient towards
+low-contrast texture and occasionally strict towards real but subtle defects.
+
+\begin{table}[h]
+\centering
+\caption{Gate decisions on the test split (gated agent), labelled with the ground-truth mask.
+``Silent'': questions on a defective part where no region was proposed.}
+\label{tab:gate-outcomes}
+\begin{tabular}{lrrrrr}
+\hline
+Category & True accept & False accept & True reject & False reject & Silent on defect \\
+\hline
+capsules & 18  & 0  & 0 & 2 & 60 \\
+cashew   & 59  & 8  & 0 & 2 & 22 \\
+pcb1     & 69  & 13 & 4 & 5 & 5 \\
+\hline
+all      & 146 & 21 & 4 & 9 & 87 \\
+\hline
+\end{tabular}
+\end{table}
+
+\paragraph{Stopping rule.} 144 questions stop at S1 because the heatmap sees nothing; there the
+VLM answers from the image alone and reaches 0.632. When regions are proposed and checked, accuracy
+is much higher: 0.906 for the 138 questions where all proposed regions were checked before the
+budget ran out, and 0.812 for the 16 questions that stopped after two consecutive confirmations.
+Only two questions used the full budget of three checks.
+
+\paragraph{Upper bound with a perfect tool.} Replacing the heatmap by the ground-truth mask (same
+agent, prompts and thresholds) raises accuracy to 0.953 (1.000 discrimination, 0.907 localization).
+The perfect discrimination score partly reflects that the VLM follows the tool note closely: on a
+normal part the oracle proposes nothing, on a defective part it always proposes the right region.
+Sending every oracle region to the VLM ($\tau_g > 1$) shows the cost of distrust: the VLM rejects
+28 of 345 true defect regions (8\%), and accuracy drops to 0.927. Two conclusions follow. First,
+most of the remaining gap (0.767 vs.\ 0.953) is caused by the tool, not the gate: 87 defective
+questions get no region at all, 60 of them on capsules, whose small defects PatchCore misses
+(Section~\ref{sec:tools-errors}). Second, checking strong regions costs accuracy, which supports
+trusting regions above $\tau_g$ without a re-check.
+
+\paragraph{Qualitative examples.} Figure~\ref{fig:gallery} shows one example per outcome, taken from
+the traces. \emph{True accept:} a burn mark on a cashew, so strong (peak 1.00) that the region is
+trusted without a check. \emph{True reject:} a secondary box on the grey background next to a pcb1
+board; the zoomed crop and the reference crop look alike and the VLM answers NO. \emph{False accept:}
+weak regions just above $\tau_h$ (peaks 0.64--0.66) on texture, such as a scratch-like line on the
+mat below the pcb1 pins; the VLM answers YES and the tool note then points the final answer to the
+wrong location. \emph{False reject:} a defect on the pcb1 pins where the reference is not aligned with
+the test part (the reference crop shows a different number of pins), so the comparison is
+misleading and the VLM answers NO. \emph{Silent on defect:} a tiny mark on one of about twenty
+capsules, below the heatmap threshold. A further failure visible in the gallery is a very large
+accepted box (a whole pcb1 board): it is correct, but its described position (``center area'') does
+not help the VLM choose among localization options.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\linewidth]{../results/figures/gallery_C.png}
+\caption{The trust gate on test examples (gated agent). Columns: input with the regions the gate
+decided on (green accepted, red rejected) and the ground-truth defect (yellow); PatchCore heatmap;
+zoomed crop with the gate decision and VLM answer; the same region of the normal reference.}
+\label{fig:gallery}
+\end{figure}
+

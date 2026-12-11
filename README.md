@@ -13,8 +13,20 @@ Stop      2 consecutive accepted regions  |  budget of 3 regions  |  S1 above
 Answer    one VLM call on the full image + note "defect verified in <area>" / "none verified"
 ```
 
-Scope: 3 VisA categories (pcb1, capsules, cashew), ~300 test questions + 50 validation questions
+Scope: 3 VisA categories (pcb1, capsules, cashew), 300 test questions + 50 validation questions
 (image-disjoint), subtasks *Anomaly Detection* and *Defect Localization*.
+
+**Main result (test, 300 questions, Qwen3-VL-4B, T4 fp16, seed 42):**
+
+| Method | All | Anomaly detection | Localization | VLM calls / question |
+|---|---|---|---|---|
+| Blind (no image) | 0.353 | 0.393 | 0.313 | 1.00 |
+| Single-pass VLM | 0.617 | 0.567 | 0.667 | 1.00 |
+| **Trust-gated agent** (τ_h 0.6, τ_g 0.7, B = 3) | **0.767** | **0.753** | **0.780** | **1.34** |
+| Oracle tool (ground-truth mask), upper bound | 0.953 | 1.000 | 0.907 | 1.00 |
+
+Ablations (heatmap never / always, budget 1, no reference) are in `results/results_all.csv` and the
+Evaluation section of the report.
 
 > README owner: C (merges). Each owner keeps one paragraph for their files below.
 
@@ -81,9 +93,16 @@ r["pred"], r["n_vlm_calls"], r["chosen_box"], r["steps"]
 ```
 
 ## Components
-**Data + evaluation (A).** _A: one paragraph on `data.py` (MMAD → VisA items, stratified
-image-disjoint val/test split), `metrics.py` (MCQ accuracy, image-level F1/AUROC, mask hit),
-`run_eval.py` and the baseline/ablation notebooks._
+**Data + evaluation (A).** `src/data.py` loads MMAD (VisA part) into the shared Item format and
+builds a stratified, image-disjoint split of 300 test and 50 validation questions (3 categories ×
+2 subtasks, seed 42), so validation (used only for threshold calibration) never shares an image with
+test; leakage between PatchCore's training images and the evaluation images is checked by content
+hash. `src/metrics.py` scores every method with the same code: MCQ accuracy, image-level F1/AUROC for
+anomaly discrimination, mask hit-rate for boxes, bootstrap confidence intervals. `scripts/run_eval.py`
+is the single resumable entry point for all baselines and ablations (`--method`, `--heatmap`,
+`--budget`, `--no-ref`), and `scripts/merge_results.py` merges `results_{A,B,C}.csv` into
+`results/results_all.csv` and the report tables; ablations are compared with paired McNemar tests.
+_(Draft by C from `contribution_A.md`; A to check.)_
 
 **CV tools + demo (B).** `src/tools/anomaly.py` is a compact PatchCore (WideResNet-50 layers 2+3,
 greedy coreset of 10k patches, nearest-neighbour distance) fitted per category on `train/good` only;

@@ -6,9 +6,10 @@
 - `src/agent.py` – Perceive → Act → Check → Stop loop, trust gate, stopping rule, traces
 - `notebooks/03_vlm_smoke_C.ipynb` – VLM smoke test (20 questions, cache check)
 - `notebooks/05_agent_dev_C.ipynb` – agent development on val, resumable full test run
-- `notebooks/08_oracle_C.ipynb` – oracle upper bound (optional)
+- `notebooks/08_oracle_C.ipynb` – oracle upper bound: ground-truth mask as the tool
 - `notebooks/09_error_analysis_C.ipynb` – gate outcome analysis and trace gallery
-- `results/results_C.csv`
+- `results/results_C.csv` – main gated run and the two oracle runs
+- `results/figures/gallery_C.png` – trace gallery used in the report
 - `report/sections/intro.tex`, `report/sections/method.tex` (+ my entries in `report/references.bib`)
 - `README.md` (merge), `contribution_C.md`
 
@@ -34,3 +35,17 @@
 - **Report and integration.** Introduction and Method sections (loop diagram, gate formula,
   pseudo-code, baselines and ablations); README merge; reviewed the interfaces between my code and
   A's / B's files and reported the mismatches to the owners.
+- **Main run and results.** Ran the gated agent on the 300 test questions (accuracy 0.767 vs. 0.617
+  for single-pass, 1.34 VLM calls per question; anomaly discrimination F1 0.75 / AUROC 0.79 vs.
+  0.44 / 0.64), with every question resumable and traced.
+- **Oracle upper bound.** Replaced the heatmap by the ground-truth mask inside the notebook only
+  (agent code unchanged): 0.953 with the calibrated gate, 0.927 when the VLM must confirm every true
+  region, which measures the gate's false-reject rate (8% of real defect regions).
+- **Gate analysis.** Labelled all 180 gate decisions with the ground truth (precision of accepted
+  regions 0.87, 4 of 25 false alarms removed, 9 true regions rejected, 87 defective questions with
+  no region at all) and wrote the qualitative error types from the gallery into the Method section.
+- **Debugging on real hardware.** Found that the T4 reports bf16 support through slow emulation
+  (26 s per VLM call) and switched to fp16 on pre-Ampere GPUs (1.5 s per call); made the response
+  cache robust to Google Drive's delayed file visibility (in-memory copy) and added the dtype to the
+  cache key so answers from different precisions never mix.
+
