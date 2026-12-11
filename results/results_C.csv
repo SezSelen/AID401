@@ -1,1 +1,10 @@
 method,subtask,n,acc,f1,auroc,mask_hit,avg_vlm_calls,seed
+agent_gated_b3,all,300,0.7667,,,0.5892,1.3367,42
+agent_gated_b3,Anomaly Detection,150,0.7533,0.7517,0.7907,0.5934,1.2667,42
+agent_gated_b3,Defect Localization,150,0.78,,,0.5867,1.4067,42
+oracle_gated_b3,all,300,0.9533,,,1.0,1.0,42
+oracle_gated_b3,Anomaly Detection,150,1.0,1.0,1.0,1.0,1.0,42
+oracle_gated_b3,Defect Localization,150,0.9067,,,1.0,1.0,42
+oracle_checked_b3,all,300,0.9267,,,0.9295,2.15,42
+oracle_checked_b3,Anomaly Detection,150,0.96,0.9659,0.967,0.9341,1.86,42
+oracle_checked_b3,Defect Localization,150,0.8933,,,0.9267,2.44,42
