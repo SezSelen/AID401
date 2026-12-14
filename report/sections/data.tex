@@ -33,9 +33,10 @@ The subset is written once to disk and shared, so all three team members evaluat
 \paragraph{Leakage checks.}
 The anomaly tool (PatchCore) is fitted only on VisA \emph{train/normal} images. Because MMAD images
 are copies of VisA images and may be renamed, we compare the tool's training images with all our
-evaluation images by content hash (MD5) as well as by file name; the check is part of our data
-notebook and the number of shared images is reported in \texttt{results/data\_stats.csv}
-(\textbf{TODO: insert the number, expected 0}). Validation and test share no image by construction,
+evaluation images by content hash (MD5). Of the 3{,}791 training images of the three categories and
+the 242 distinct validation and test images, \textbf{none} are shared. File names alone are not a
+reliable check: 108 (category, file name) pairs occur in both sets only because both folders reuse
+the same file names (e.g.\ \texttt{000.JPG}), while their contents differ. Validation and test share no image by construction,
 and the notebook asserts it. Normal reference images come from the training split; this is not a
 test leak, since references are defect-free inputs of the method and carry no test labels.
 
