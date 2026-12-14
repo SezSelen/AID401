@@ -1,0 +1,10 @@
+seed,run,subtask,n,ref_right_other_wrong,ref_wrong_other_right,p_value,significant_0.05
+42,single_pass,all,300,66,21,1.4100783873147612e-06,True
+42,single_pass,Anomaly Detection,150,37,9,4.0560361327379724e-05,True
+42,single_pass,Defect Localization,150,29,12,0.011507789735333063,True
+42,agent_never_b3,all,300,72,20,4.606251020832626e-08,True
+42,agent_never_b3,Anomaly Detection,150,26,15,0.11727520595741225,False
+42,agent_never_b3,Defect Localization,150,46,5,2.3280151140170346e-09,True
+42,agent_always_b3,all,300,0,5,0.0625,False
+42,agent_always_b3,Anomaly Detection,150,0,2,0.5,False
+42,agent_always_b3,Defect Localization,150,0,3,0.25,False

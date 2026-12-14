@@ -5,7 +5,10 @@
     \toprule
     Run & Acc [95\% CI] & $\Delta$ vs.\ ours (pts) & McNemar $p$ & VLM calls \\
     \midrule
-    \textit{results pending} &  &  &  &  \\
+    Single-pass VLM & 0.617 [0.56, 0.67] & -15.0 & $<$0.001 & 1.00 \\
+    Agent, heatmap never & 0.593 [0.54, 0.65] & -17.3 & $<$0.001 & 4.78 \\
+    Agent, heatmap always (no gate) & 0.783 [0.74, 0.83] & +1.7 & 0.062 & 1.00 \\
+    Agent, gated (ours) & 0.767 [0.72, 0.81] & -- & -- & 1.34 \\
     \bottomrule
   \end{tabular}
   \caption{Ablations: each run changes one setting of the gated agent. $p$: exact McNemar test against the gated agent on the same questions.}
