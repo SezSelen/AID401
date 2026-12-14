@@ -14,3 +14,9 @@ agent_never_b3,Defect Localization,150,0.5067,,,0.3667,4.72,42
 agent_always_b3,all,300,0.7833,,,0.6266,1.0,42
 agent_always_b3,Anomaly Detection,150,0.7667,0.7682,0.8017,0.6374,1.0,42
 agent_always_b3,Defect Localization,150,0.8,,,0.62,1.0,42
+agent_gated_b1,all,300,0.7633,,,0.5892,1.2633,42
+agent_gated_b1,Anomaly Detection,150,0.74,0.7347,0.7798,0.5934,1.2067,42
+agent_gated_b1,Defect Localization,150,0.7867,,,0.5867,1.32,42
+agent_gated_b3_noref,all,300,0.69,,,0.4564,1.34,42
+agent_gated_b3_noref,Anomaly Detection,150,0.6533,0.6061,0.7113,0.4396,1.2667,42
+agent_gated_b3_noref,Defect Localization,150,0.7267,,,0.4667,1.4133,42
