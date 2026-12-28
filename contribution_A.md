@@ -20,7 +20,7 @@
 - Checked for leakage between the anomaly tool's training images and our evaluation images by content hash, not only by file name.
 - Implemented the metrics so every method is scored by the same code; chose a paired test (McNemar) and bootstrap intervals because all runs share the same 300 questions.
 - Integrated B's tools and C's agent into a single resumable evaluation script and ran all baselines and ablations.
-- Found and fixed a configuration issue: with `gate_threshold` equal to `heatmap_threshold`, the gated agent accepted every region unchecked and was identical to the "always" ablation; the gate threshold was raised so every region is checked by the VLM.
+- Found and fixed a configuration issue: with `gate_threshold` equal to `heatmap_threshold`, the gated agent accepted every region unchecked and was identical to the "always" ablation; the gate threshold was raised above the heatmap threshold (B then calibrated it to 0.70 on the validation split), so uncertain regions are checked by the VLM.
 - Wrote the Data and Evaluation sections and generated all result tables.
 
 ## Decisions worth noting
