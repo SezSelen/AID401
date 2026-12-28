@@ -1,0 +1,93 @@
+{
+ "id": "VisA/pcb1/test/bad/007.JPG#2",
+ "item": {
+  "id": "VisA/pcb1/test/bad/007.JPG#2",
+  "cls": "pcb1",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "Inside the module",
+   "B": "On the sides of the module",
+   "C": "On the top of the module",
+   "D": "On the bottom of the module"
+  },
+  "answer": "D",
+  "defective": true,
+  "image": "mmad/VisA/pcb1/test/bad/007.JPG",
+  "mask_path": "mmad/VisA/pcb1/ground_truth/bad/007.png",
+  "ref_path": "mmad/VisA/pcb1/train/good/0623.JPG"
+ },
+ "trace": {
+  "id": "VisA/pcb1/test/bad/007.JPG#2",
+  "cls": "pcb1",
+  "subtask": "Defect Localization",
+  "answer": "D",
+  "pred": "D",
+  "correct": true,
+  "heatmap_mode": "gated",
+  "budget": 3,
+  "use_ref": true,
+  "has_ref": true,
+  "heatmap_score": 0.8095,
+  "thresholds": {
+   "heatmap": 0.6,
+   "gate": 0.7
+  },
+  "stop_reason": "budget",
+  "chosen_box": [
+   368,
+   750,
+   814,
+   935
+  ],
+  "n_vlm_calls": 1,
+  "steps": [
+   {
+    "step": 0,
+    "action": "heatmap",
+    "score": 0.8095,
+    "boxes": [
+     [
+      368,
+      750,
+      814,
+      935
+     ]
+    ],
+    "peaks": [
+     0.8095
+    ]
+   },
+   {
+    "step": 1,
+    "box": [
+     368,
+     750,
+     814,
+     935
+    ],
+    "peak": 0.8095,
+    "action": "trust_tool",
+    "vlm_answer": null,
+    "gate": "accept",
+    "hit": true
+   },
+   {
+    "step": 2,
+    "action": "final_answer",
+    "vlm_answer": "D",
+    "pred": "D"
+   }
+  ]
+ },
+ "single_pass": {
+  "id": "VisA/pcb1/test/bad/007.JPG#2",
+  "method": "single_pass",
+  "pred": "C",
+  "correct": false,
+  "n_vlm_calls": 1,
+  "chosen_box": null,
+  "seed": 42,
+  "mask_hit": false
+ }
+}

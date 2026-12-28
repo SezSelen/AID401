@@ -1,0 +1,4802 @@
+[
+ {
+  "id": "VisA/pcb1/test/good/0027.JPG#0",
+  "cls": "pcb1",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "Yes.",
+   "B": "No."
+  },
+  "answer": "B",
+  "defective": false,
+  "image": "mmad/VisA/pcb1/test/good/0027.JPG",
+  "mask_path": null,
+  "ref_path": "mmad/VisA/pcb1/train/good/0359.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/bad/071.JPG#0",
+  "cls": "pcb1",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "Yes.",
+   "B": "No."
+  },
+  "answer": "A",
+  "defective": true,
+  "image": "mmad/VisA/pcb1/test/bad/071.JPG",
+  "mask_path": "mmad/VisA/pcb1/ground_truth/bad/071.png",
+  "ref_path": "mmad/VisA/pcb1/train/good/0832.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/bad/071.JPG#2",
+  "cls": "pcb1",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "In the center of the PCB between the transducers and central component",
+   "B": "On the top of the ultrasonic transducers",
+   "C": "On the side of the central rectangular component",
+   "D": "At the bottom of the PCB"
+  },
+  "answer": "A",
+  "defective": true,
+  "image": "mmad/VisA/pcb1/test/bad/071.JPG",
+  "mask_path": "mmad/VisA/pcb1/ground_truth/bad/071.png",
+  "ref_path": "mmad/VisA/pcb1/train/good/0832.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/bad/099.JPG#0",
+  "cls": "pcb1",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "Yes.",
+   "B": "No."
+  },
+  "answer": "A",
+  "defective": true,
+  "image": "mmad/VisA/pcb1/test/bad/099.JPG",
+  "mask_path": "mmad/VisA/pcb1/ground_truth/bad/099.png",
+  "ref_path": "mmad/VisA/pcb1/train/good/0649.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/bad/099.JPG#2",
+  "cls": "pcb1",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "On the left side of the PCB",
+   "B": "On the right side of the PCB",
+   "C": "On the top of the PCB",
+   "D": "At the center of the PCB"
+  },
+  "answer": "D",
+  "defective": true,
+  "image": "mmad/VisA/pcb1/test/bad/099.JPG",
+  "mask_path": "mmad/VisA/pcb1/ground_truth/bad/099.png",
+  "ref_path": "mmad/VisA/pcb1/train/good/0649.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/good/0013.JPG#0",
+  "cls": "pcb1",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "Yes.",
+   "B": "No."
+  },
+  "answer": "B",
+  "defective": false,
+  "image": "mmad/VisA/pcb1/test/good/0013.JPG",
+  "mask_path": null,
+  "ref_path": "mmad/VisA/pcb1/train/good/0939.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/good/0174.JPG#0",
+  "cls": "pcb1",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "Yes.",
+   "B": "No."
+  },
+  "answer": "B",
+  "defective": false,
+  "image": "mmad/VisA/pcb1/test/good/0174.JPG",
+  "mask_path": null,
+  "ref_path": "mmad/VisA/pcb1/train/good/0103.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/good/457.JPG#0",
+  "cls": "capsules",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "No.",
+   "B": "Yes."
+  },
+  "answer": "A",
+  "defective": false,
+  "image": "mmad/VisA/capsules/test/good/457.JPG",
+  "mask_path": null,
+  "ref_path": "mmad/VisA/capsules/train/good/432.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/good/0286.JPG#0",
+  "cls": "pcb1",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "No.",
+   "B": "Yes."
+  },
+  "answer": "A",
+  "defective": false,
+  "image": "mmad/VisA/pcb1/test/good/0286.JPG",
+  "mask_path": null,
+  "ref_path": "mmad/VisA/pcb1/train/good/0267.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/good/0871.JPG#0",
+  "cls": "pcb1",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "No.",
+   "B": "Yes."
+  },
+  "answer": "A",
+  "defective": false,
+  "image": "mmad/VisA/pcb1/test/good/0871.JPG",
+  "mask_path": null,
+  "ref_path": "mmad/VisA/pcb1/train/good/0337.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/good/545.JPG#0",
+  "cls": "capsules",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "No.",
+   "B": "Yes."
+  },
+  "answer": "A",
+  "defective": false,
+  "image": "mmad/VisA/capsules/test/good/545.JPG",
+  "mask_path": null,
+  "ref_path": "mmad/VisA/capsules/train/good/498.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/bad/068.JPG#0",
+  "cls": "capsules",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "Yes.",
+   "B": "No."
+  },
+  "answer": "A",
+  "defective": true,
+  "image": "mmad/VisA/capsules/test/bad/068.JPG",
+  "mask_path": "mmad/VisA/capsules/ground_truth/bad/068.png",
+  "ref_path": "mmad/VisA/capsules/train/good/099.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/bad/068.JPG#2",
+  "cls": "capsules",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "Center",
+   "B": "Bottom right",
+   "C": "Scattered throughout",
+   "D": "Top left"
+  },
+  "answer": "D",
+  "defective": true,
+  "image": "mmad/VisA/capsules/test/bad/068.JPG",
+  "mask_path": "mmad/VisA/capsules/ground_truth/bad/068.png",
+  "ref_path": "mmad/VisA/capsules/train/good/099.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/bad/088.JPG#0",
+  "cls": "capsules",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "Yes.",
+   "B": "No."
+  },
+  "answer": "A",
+  "defective": true,
+  "image": "mmad/VisA/capsules/test/bad/088.JPG",
+  "mask_path": "mmad/VisA/capsules/ground_truth/bad/088.png",
+  "ref_path": "mmad/VisA/capsules/train/good/571.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/bad/088.JPG#2",
+  "cls": "capsules",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "Bottom-left",
+   "B": "Top-right",
+   "C": "Center-left",
+   "D": "Center-right"
+  },
+  "answer": "C",
+  "defective": true,
+  "image": "mmad/VisA/capsules/test/bad/088.JPG",
+  "mask_path": "mmad/VisA/capsules/ground_truth/bad/088.png",
+  "ref_path": "mmad/VisA/capsules/train/good/571.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/good/482.JPG#0",
+  "cls": "cashew",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "Yes.",
+   "B": "No."
+  },
+  "answer": "B",
+  "defective": false,
+  "image": "mmad/VisA/cashew/test/good/482.JPG",
+  "mask_path": null,
+  "ref_path": "mmad/VisA/cashew/train/good/470.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/bad/053.JPG#0",
+  "cls": "capsules",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "No.",
+   "B": "Yes."
+  },
+  "answer": "B",
+  "defective": true,
+  "image": "mmad/VisA/capsules/test/bad/053.JPG",
+  "mask_path": "mmad/VisA/capsules/ground_truth/bad/053.png",
+  "ref_path": "mmad/VisA/capsules/train/good/112.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/bad/053.JPG#2",
+  "cls": "capsules",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "In the center of the image.",
+   "B": "At the top of the image.",
+   "C": "At the bottom of the image.",
+   "D": "On the left side of the image."
+  },
+  "answer": "A",
+  "defective": true,
+  "image": "mmad/VisA/capsules/test/bad/053.JPG",
+  "mask_path": "mmad/VisA/capsules/ground_truth/bad/053.png",
+  "ref_path": "mmad/VisA/capsules/train/good/112.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/good/288.JPG#0",
+  "cls": "capsules",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "Yes.",
+   "B": "No."
+  },
+  "answer": "B",
+  "defective": false,
+  "image": "mmad/VisA/capsules/test/good/288.JPG",
+  "mask_path": null,
+  "ref_path": "mmad/VisA/capsules/train/good/182.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/bad/096.JPG#0",
+  "cls": "capsules",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "Yes.",
+   "B": "No."
+  },
+  "answer": "A",
+  "defective": true,
+  "image": "mmad/VisA/capsules/test/bad/096.JPG",
+  "mask_path": "mmad/VisA/capsules/ground_truth/bad/096.png",
+  "ref_path": "mmad/VisA/capsules/train/good/575.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/bad/096.JPG#2",
+  "cls": "capsules",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "On the bottom of the capsule",
+   "B": "On the side of the capsule",
+   "C": "On the top of the capsule",
+   "D": "In the center of the capsule"
+  },
+  "answer": "D",
+  "defective": true,
+  "image": "mmad/VisA/capsules/test/bad/096.JPG",
+  "mask_path": "mmad/VisA/capsules/ground_truth/bad/096.png",
+  "ref_path": "mmad/VisA/capsules/train/good/575.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/good/239.JPG#0",
+  "cls": "cashew",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "Yes.",
+   "B": "No."
+  },
+  "answer": "B",
+  "defective": false,
+  "image": "mmad/VisA/cashew/test/good/239.JPG",
+  "mask_path": null,
+  "ref_path": "mmad/VisA/cashew/train/good/149.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/bad/070.JPG#0",
+  "cls": "cashew",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "No.",
+   "B": "Yes."
+  },
+  "answer": "B",
+  "defective": true,
+  "image": "mmad/VisA/cashew/test/bad/070.JPG",
+  "mask_path": "mmad/VisA/cashew/ground_truth/bad/070.png",
+  "ref_path": "mmad/VisA/cashew/train/good/499.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/bad/070.JPG#2",
+  "cls": "cashew",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "On the bottom",
+   "B": "On the left side",
+   "C": "On the top",
+   "D": "On the right side"
+  },
+  "answer": "D",
+  "defective": true,
+  "image": "mmad/VisA/cashew/test/bad/070.JPG",
+  "mask_path": "mmad/VisA/cashew/ground_truth/bad/070.png",
+  "ref_path": "mmad/VisA/cashew/train/good/499.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/good/208.JPG#0",
+  "cls": "capsules",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "Yes.",
+   "B": "No."
+  },
+  "answer": "B",
+  "defective": false,
+  "image": "mmad/VisA/capsules/test/good/208.JPG",
+  "mask_path": null,
+  "ref_path": "mmad/VisA/capsules/train/good/191.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/good/306.JPG#0",
+  "cls": "capsules",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "No.",
+   "B": "Yes."
+  },
+  "answer": "A",
+  "defective": false,
+  "image": "mmad/VisA/capsules/test/good/306.JPG",
+  "mask_path": null,
+  "ref_path": "mmad/VisA/capsules/train/good/233.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/bad/007.JPG#0",
+  "cls": "pcb1",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "No.",
+   "B": "Yes."
+  },
+  "answer": "B",
+  "defective": true,
+  "image": "mmad/VisA/pcb1/test/bad/007.JPG",
+  "mask_path": "mmad/VisA/pcb1/ground_truth/bad/007.png",
+  "ref_path": "mmad/VisA/pcb1/train/good/0623.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/bad/007.JPG#2",
+  "cls": "pcb1",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "Inside the module",
+   "B": "On the sides of the module",
+   "C": "On the top of the module",
+   "D": "On the bottom of the module"
+  },
+  "answer": "D",
+  "defective": true,
+  "image": "mmad/VisA/pcb1/test/bad/007.JPG",
+  "mask_path": "mmad/VisA/pcb1/ground_truth/bad/007.png",
+  "ref_path": "mmad/VisA/pcb1/train/good/0623.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/bad/020.JPG#0",
+  "cls": "cashew",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "Yes.",
+   "B": "No."
+  },
+  "answer": "A",
+  "defective": true,
+  "image": "mmad/VisA/cashew/test/bad/020.JPG",
+  "mask_path": "mmad/VisA/cashew/ground_truth/bad/020.png",
+  "ref_path": "mmad/VisA/cashew/train/good/499.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/bad/020.JPG#2",
+  "cls": "cashew",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "At the bottom",
+   "B": "On the right side",
+   "C": "At the top",
+   "D": "On the left side"
+  },
+  "answer": "B",
+  "defective": true,
+  "image": "mmad/VisA/cashew/test/bad/020.JPG",
+  "mask_path": "mmad/VisA/cashew/ground_truth/bad/020.png",
+  "ref_path": "mmad/VisA/cashew/train/good/499.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/bad/040.JPG#0",
+  "cls": "cashew",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "Yes.",
+   "B": "No."
+  },
+  "answer": "A",
+  "defective": true,
+  "image": "mmad/VisA/cashew/test/bad/040.JPG",
+  "mask_path": "mmad/VisA/cashew/ground_truth/bad/040.png",
+  "ref_path": "mmad/VisA/cashew/train/good/498.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/bad/040.JPG#2",
+  "cls": "cashew",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "On the edge",
+   "B": "At the bottom",
+   "C": "At the center",
+   "D": "At the top"
+  },
+  "answer": "C",
+  "defective": true,
+  "image": "mmad/VisA/cashew/test/bad/040.JPG",
+  "mask_path": "mmad/VisA/cashew/ground_truth/bad/040.png",
+  "ref_path": "mmad/VisA/cashew/train/good/498.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/bad/028.JPG#0",
+  "cls": "cashew",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "No.",
+   "B": "Yes."
+  },
+  "answer": "B",
+  "defective": true,
+  "image": "mmad/VisA/cashew/test/bad/028.JPG",
+  "mask_path": "mmad/VisA/cashew/ground_truth/bad/028.png",
+  "ref_path": "mmad/VisA/cashew/train/good/466.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/bad/028.JPG#2",
+  "cls": "cashew",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "Near the bottom left area",
+   "B": "Near the top right area",
+   "C": "In the center",
+   "D": "Evenly distributed across the surface"
+  },
+  "answer": "B",
+  "defective": true,
+  "image": "mmad/VisA/cashew/test/bad/028.JPG",
+  "mask_path": "mmad/VisA/cashew/ground_truth/bad/028.png",
+  "ref_path": "mmad/VisA/cashew/train/good/466.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/good/0469.JPG#0",
+  "cls": "pcb1",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "No.",
+   "B": "Yes."
+  },
+  "answer": "A",
+  "defective": false,
+  "image": "mmad/VisA/pcb1/test/good/0469.JPG",
+  "mask_path": null,
+  "ref_path": "mmad/VisA/pcb1/train/good/0607.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/good/402.JPG#0",
+  "cls": "capsules",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "No.",
+   "B": "Yes."
+  },
+  "answer": "A",
+  "defective": false,
+  "image": "mmad/VisA/capsules/test/good/402.JPG",
+  "mask_path": null,
+  "ref_path": "mmad/VisA/capsules/train/good/449.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/bad/024.JPG#0",
+  "cls": "pcb1",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "Yes.",
+   "B": "No."
+  },
+  "answer": "A",
+  "defective": true,
+  "image": "mmad/VisA/pcb1/test/bad/024.JPG",
+  "mask_path": "mmad/VisA/pcb1/ground_truth/bad/024.png",
+  "ref_path": "mmad/VisA/pcb1/train/good/0669.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/bad/024.JPG#2",
+  "cls": "pcb1",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "On the PCB surface",
+   "B": "On the ultrasonic transducers",
+   "C": "On the control circuitry",
+   "D": "On the connection header"
+  },
+  "answer": "D",
+  "defective": true,
+  "image": "mmad/VisA/pcb1/test/bad/024.JPG",
+  "mask_path": "mmad/VisA/pcb1/ground_truth/bad/024.png",
+  "ref_path": "mmad/VisA/pcb1/train/good/0669.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/bad/050.JPG#0",
+  "cls": "capsules",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "Yes.",
+   "B": "No."
+  },
+  "answer": "A",
+  "defective": true,
+  "image": "mmad/VisA/capsules/test/bad/050.JPG",
+  "mask_path": "mmad/VisA/capsules/ground_truth/bad/050.png",
+  "ref_path": "mmad/VisA/capsules/train/good/166.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/bad/050.JPG#2",
+  "cls": "capsules",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "Middle right",
+   "B": "Bottom center",
+   "C": "Top left",
+   "D": "Top right"
+  },
+  "answer": "B",
+  "defective": true,
+  "image": "mmad/VisA/capsules/test/bad/050.JPG",
+  "mask_path": "mmad/VisA/capsules/ground_truth/bad/050.png",
+  "ref_path": "mmad/VisA/capsules/train/good/166.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/bad/059.JPG#0",
+  "cls": "capsules",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "No.",
+   "B": "Yes."
+  },
+  "answer": "B",
+  "defective": true,
+  "image": "mmad/VisA/capsules/test/bad/059.JPG",
+  "mask_path": "mmad/VisA/capsules/ground_truth/bad/059.png",
+  "ref_path": "mmad/VisA/capsules/train/good/510.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/bad/059.JPG#2",
+  "cls": "capsules",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "Top left",
+   "B": "Bottom right",
+   "C": "Bottom left",
+   "D": "Top right"
+  },
+  "answer": "D",
+  "defective": true,
+  "image": "mmad/VisA/capsules/test/bad/059.JPG",
+  "mask_path": "mmad/VisA/capsules/ground_truth/bad/059.png",
+  "ref_path": "mmad/VisA/capsules/train/good/510.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/good/0488.JPG#0",
+  "cls": "pcb1",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "No.",
+   "B": "Yes."
+  },
+  "answer": "A",
+  "defective": false,
+  "image": "mmad/VisA/pcb1/test/good/0488.JPG",
+  "mask_path": null,
+  "ref_path": "mmad/VisA/pcb1/train/good/0105.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/bad/051.JPG#0",
+  "cls": "cashew",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "No.",
+   "B": "Yes."
+  },
+  "answer": "B",
+  "defective": true,
+  "image": "mmad/VisA/cashew/test/bad/051.JPG",
+  "mask_path": "mmad/VisA/cashew/ground_truth/bad/051.png",
+  "ref_path": "mmad/VisA/cashew/train/good/490.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/bad/051.JPG#2",
+  "cls": "cashew",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "Near the center",
+   "B": "At the tip",
+   "C": "On the side",
+   "D": "Near the edge"
+  },
+  "answer": "A",
+  "defective": true,
+  "image": "mmad/VisA/cashew/test/bad/051.JPG",
+  "mask_path": "mmad/VisA/cashew/ground_truth/bad/051.png",
+  "ref_path": "mmad/VisA/cashew/train/good/490.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/bad/050.JPG#0",
+  "cls": "cashew",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "Yes.",
+   "B": "No."
+  },
+  "answer": "A",
+  "defective": true,
+  "image": "mmad/VisA/cashew/test/bad/050.JPG",
+  "mask_path": "mmad/VisA/cashew/ground_truth/bad/050.png",
+  "ref_path": "mmad/VisA/cashew/train/good/479.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/bad/050.JPG#2",
+  "cls": "cashew",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "On the top",
+   "B": "On the center right",
+   "C": "On the bottom",
+   "D": "On the left side"
+  },
+  "answer": "B",
+  "defective": true,
+  "image": "mmad/VisA/cashew/test/bad/050.JPG",
+  "mask_path": "mmad/VisA/cashew/ground_truth/bad/050.png",
+  "ref_path": "mmad/VisA/cashew/train/good/479.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/good/0797.JPG#0",
+  "cls": "pcb1",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "Yes.",
+   "B": "No."
+  },
+  "answer": "B",
+  "defective": false,
+  "image": "mmad/VisA/pcb1/test/good/0797.JPG",
+  "mask_path": null,
+  "ref_path": "mmad/VisA/pcb1/train/good/0761.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/bad/087.JPG#0",
+  "cls": "cashew",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "No.",
+   "B": "Yes."
+  },
+  "answer": "B",
+  "defective": true,
+  "image": "mmad/VisA/cashew/test/bad/087.JPG",
+  "mask_path": "mmad/VisA/cashew/ground_truth/bad/087.png",
+  "ref_path": "mmad/VisA/cashew/train/good/478.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/bad/087.JPG#2",
+  "cls": "cashew",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "At the center of the cashew",
+   "B": "On the top of the cashew",
+   "C": "On the bottom of the cashew",
+   "D": "Along the edges of the cashew"
+  },
+  "answer": "A",
+  "defective": true,
+  "image": "mmad/VisA/cashew/test/bad/087.JPG",
+  "mask_path": "mmad/VisA/cashew/ground_truth/bad/087.png",
+  "ref_path": "mmad/VisA/cashew/train/good/478.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/bad/024.JPG#0",
+  "cls": "cashew",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "Yes.",
+   "B": "No."
+  },
+  "answer": "A",
+  "defective": true,
+  "image": "mmad/VisA/cashew/test/bad/024.JPG",
+  "mask_path": "mmad/VisA/cashew/ground_truth/bad/024.png",
+  "ref_path": "mmad/VisA/cashew/train/good/476.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/bad/024.JPG#2",
+  "cls": "cashew",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "On the edge of the nut",
+   "B": "On the top of the nut",
+   "C": "At the center of the nut",
+   "D": "At the bottom of the nut"
+  },
+  "answer": "C",
+  "defective": true,
+  "image": "mmad/VisA/cashew/test/bad/024.JPG",
+  "mask_path": "mmad/VisA/cashew/ground_truth/bad/024.png",
+  "ref_path": "mmad/VisA/cashew/train/good/476.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/good/0215.JPG#0",
+  "cls": "pcb1",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "Yes.",
+   "B": "No."
+  },
+  "answer": "B",
+  "defective": false,
+  "image": "mmad/VisA/pcb1/test/good/0215.JPG",
+  "mask_path": null,
+  "ref_path": "mmad/VisA/pcb1/train/good/0412.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/bad/091.JPG#0",
+  "cls": "cashew",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "Yes.",
+   "B": "No."
+  },
+  "answer": "A",
+  "defective": true,
+  "image": "mmad/VisA/cashew/test/bad/091.JPG",
+  "mask_path": "mmad/VisA/cashew/ground_truth/bad/091.png",
+  "ref_path": "mmad/VisA/cashew/train/good/493.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/bad/091.JPG#2",
+  "cls": "cashew",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "On the left side",
+   "B": "On the right side",
+   "C": "In the center",
+   "D": "At the bottom"
+  },
+  "answer": "B",
+  "defective": true,
+  "image": "mmad/VisA/cashew/test/bad/091.JPG",
+  "mask_path": "mmad/VisA/cashew/ground_truth/bad/091.png",
+  "ref_path": "mmad/VisA/cashew/train/good/493.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/bad/004.JPG#0",
+  "cls": "capsules",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "Yes.",
+   "B": "No."
+  },
+  "answer": "A",
+  "defective": true,
+  "image": "mmad/VisA/capsules/test/bad/004.JPG",
+  "mask_path": "mmad/VisA/capsules/ground_truth/bad/004.png",
+  "ref_path": "mmad/VisA/capsules/train/good/544.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/bad/004.JPG#2",
+  "cls": "capsules",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "On the top left capsule",
+   "B": "On the bottom left capsule",
+   "C": "On the bottom right capsule",
+   "D": "On the top center capsule"
+  },
+  "answer": "D",
+  "defective": true,
+  "image": "mmad/VisA/capsules/test/bad/004.JPG",
+  "mask_path": "mmad/VisA/capsules/ground_truth/bad/004.png",
+  "ref_path": "mmad/VisA/capsules/train/good/544.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/bad/077.JPG#0",
+  "cls": "pcb1",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "No.",
+   "B": "Yes."
+  },
+  "answer": "B",
+  "defective": true,
+  "image": "mmad/VisA/pcb1/test/bad/077.JPG",
+  "mask_path": "mmad/VisA/pcb1/ground_truth/bad/077.png",
+  "ref_path": "mmad/VisA/pcb1/train/good/0727.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/bad/077.JPG#2",
+  "cls": "pcb1",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "Bottom right corner",
+   "B": "Center-right area of the PCB",
+   "C": "Near the metallic pins",
+   "D": "Top left corner"
+  },
+  "answer": "B",
+  "defective": true,
+  "image": "mmad/VisA/pcb1/test/bad/077.JPG",
+  "mask_path": "mmad/VisA/pcb1/ground_truth/bad/077.png",
+  "ref_path": "mmad/VisA/pcb1/train/good/0727.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/bad/086.JPG#0",
+  "cls": "cashew",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "No.",
+   "B": "Yes."
+  },
+  "answer": "B",
+  "defective": true,
+  "image": "mmad/VisA/cashew/test/bad/086.JPG",
+  "mask_path": "mmad/VisA/cashew/ground_truth/bad/086.png",
+  "ref_path": "mmad/VisA/cashew/train/good/486.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/bad/086.JPG#2",
+  "cls": "cashew",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "Bottom center",
+   "B": "Top center",
+   "C": "Top right",
+   "D": "Bottom left"
+  },
+  "answer": "A",
+  "defective": true,
+  "image": "mmad/VisA/cashew/test/bad/086.JPG",
+  "mask_path": "mmad/VisA/cashew/ground_truth/bad/086.png",
+  "ref_path": "mmad/VisA/cashew/train/good/486.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/bad/000.JPG#0",
+  "cls": "pcb1",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "No.",
+   "B": "Yes."
+  },
+  "answer": "B",
+  "defective": true,
+  "image": "mmad/VisA/pcb1/test/bad/000.JPG",
+  "mask_path": "mmad/VisA/pcb1/ground_truth/bad/000.png",
+  "ref_path": "mmad/VisA/pcb1/train/good/0753.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/bad/000.JPG#2",
+  "cls": "pcb1",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "Top right",
+   "B": "Bottom center",
+   "C": "Bottom left",
+   "D": "Top center"
+  },
+  "answer": "B",
+  "defective": true,
+  "image": "mmad/VisA/pcb1/test/bad/000.JPG",
+  "mask_path": "mmad/VisA/pcb1/ground_truth/bad/000.png",
+  "ref_path": "mmad/VisA/pcb1/train/good/0753.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/good/552.JPG#0",
+  "cls": "capsules",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "No.",
+   "B": "Yes."
+  },
+  "answer": "A",
+  "defective": false,
+  "image": "mmad/VisA/capsules/test/good/552.JPG",
+  "mask_path": null,
+  "ref_path": "mmad/VisA/capsules/train/good/349.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/bad/036.JPG#0",
+  "cls": "cashew",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "Yes.",
+   "B": "No."
+  },
+  "answer": "A",
+  "defective": true,
+  "image": "mmad/VisA/cashew/test/bad/036.JPG",
+  "mask_path": "mmad/VisA/cashew/ground_truth/bad/036.png",
+  "ref_path": "mmad/VisA/cashew/train/good/473.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/bad/036.JPG#2",
+  "cls": "cashew",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "Near the edge",
+   "B": "Near the center",
+   "C": "At the top",
+   "D": "At the bottom"
+  },
+  "answer": "B",
+  "defective": true,
+  "image": "mmad/VisA/cashew/test/bad/036.JPG",
+  "mask_path": "mmad/VisA/cashew/ground_truth/bad/036.png",
+  "ref_path": "mmad/VisA/cashew/train/good/473.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/bad/063.JPG#0",
+  "cls": "cashew",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "No.",
+   "B": "Yes."
+  },
+  "answer": "B",
+  "defective": true,
+  "image": "mmad/VisA/cashew/test/bad/063.JPG",
+  "mask_path": "mmad/VisA/cashew/ground_truth/bad/063.png",
+  "ref_path": "mmad/VisA/cashew/train/good/479.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/bad/063.JPG#2",
+  "cls": "cashew",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "On the bottom",
+   "B": "Near the center",
+   "C": "Near the edge",
+   "D": "On the top surface"
+  },
+  "answer": "B",
+  "defective": true,
+  "image": "mmad/VisA/cashew/test/bad/063.JPG",
+  "mask_path": "mmad/VisA/cashew/ground_truth/bad/063.png",
+  "ref_path": "mmad/VisA/cashew/train/good/479.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/good/0684.JPG#0",
+  "cls": "pcb1",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "Yes.",
+   "B": "No."
+  },
+  "answer": "B",
+  "defective": false,
+  "image": "mmad/VisA/pcb1/test/good/0684.JPG",
+  "mask_path": null,
+  "ref_path": "mmad/VisA/pcb1/train/good/0627.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/bad/067.JPG#0",
+  "cls": "cashew",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "Yes.",
+   "B": "No."
+  },
+  "answer": "A",
+  "defective": true,
+  "image": "mmad/VisA/cashew/test/bad/067.JPG",
+  "mask_path": "mmad/VisA/cashew/ground_truth/bad/067.png",
+  "ref_path": "mmad/VisA/cashew/train/good/489.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/bad/067.JPG#2",
+  "cls": "cashew",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "Along the side",
+   "B": "At the center",
+   "C": "Near the top edge",
+   "D": "Near the bottom edge"
+  },
+  "answer": "C",
+  "defective": true,
+  "image": "mmad/VisA/cashew/test/bad/067.JPG",
+  "mask_path": "mmad/VisA/cashew/ground_truth/bad/067.png",
+  "ref_path": "mmad/VisA/cashew/train/good/489.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/bad/092.JPG#0",
+  "cls": "pcb1",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "Yes.",
+   "B": "No."
+  },
+  "answer": "A",
+  "defective": true,
+  "image": "mmad/VisA/pcb1/test/bad/092.JPG",
+  "mask_path": "mmad/VisA/pcb1/ground_truth/bad/092.png",
+  "ref_path": "mmad/VisA/pcb1/train/good/0640.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/bad/092.JPG#2",
+  "cls": "pcb1",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "At the top of the PCB",
+   "B": "Along the bottom edge of the PCB",
+   "C": "At the approximate center of the PCB",
+   "D": "On the left side of the PCB"
+  },
+  "answer": "C",
+  "defective": true,
+  "image": "mmad/VisA/pcb1/test/bad/092.JPG",
+  "mask_path": "mmad/VisA/pcb1/ground_truth/bad/092.png",
+  "ref_path": "mmad/VisA/pcb1/train/good/0640.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/good/0730.JPG#0",
+  "cls": "pcb1",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "No.",
+   "B": "Yes."
+  },
+  "answer": "A",
+  "defective": false,
+  "image": "mmad/VisA/pcb1/test/good/0730.JPG",
+  "mask_path": null,
+  "ref_path": "mmad/VisA/pcb1/train/good/0649.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/bad/093.JPG#0",
+  "cls": "capsules",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "No.",
+   "B": "Yes."
+  },
+  "answer": "B",
+  "defective": true,
+  "image": "mmad/VisA/capsules/test/bad/093.JPG",
+  "mask_path": "mmad/VisA/capsules/ground_truth/bad/093.png",
+  "ref_path": "mmad/VisA/capsules/train/good/584.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/bad/093.JPG#2",
+  "cls": "capsules",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "Top right",
+   "B": "Bottom left",
+   "C": "Top center",
+   "D": "Central left"
+  },
+  "answer": "D",
+  "defective": true,
+  "image": "mmad/VisA/capsules/test/bad/093.JPG",
+  "mask_path": "mmad/VisA/capsules/ground_truth/bad/093.png",
+  "ref_path": "mmad/VisA/capsules/train/good/584.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/good/089.JPG#0",
+  "cls": "cashew",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "Yes.",
+   "B": "No."
+  },
+  "answer": "B",
+  "defective": false,
+  "image": "mmad/VisA/cashew/test/good/089.JPG",
+  "mask_path": null,
+  "ref_path": "mmad/VisA/cashew/train/good/161.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/bad/041.JPG#0",
+  "cls": "cashew",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "No.",
+   "B": "Yes."
+  },
+  "answer": "B",
+  "defective": true,
+  "image": "mmad/VisA/cashew/test/bad/041.JPG",
+  "mask_path": "mmad/VisA/cashew/ground_truth/bad/041.png",
+  "ref_path": "mmad/VisA/cashew/train/good/496.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/bad/041.JPG#2",
+  "cls": "cashew",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "Near the center",
+   "B": "On the edge",
+   "C": "On the top",
+   "D": "On the bottom"
+  },
+  "answer": "A",
+  "defective": true,
+  "image": "mmad/VisA/cashew/test/bad/041.JPG",
+  "mask_path": "mmad/VisA/cashew/ground_truth/bad/041.png",
+  "ref_path": "mmad/VisA/cashew/train/good/496.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/bad/039.JPG#0",
+  "cls": "cashew",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "Yes.",
+   "B": "No."
+  },
+  "answer": "A",
+  "defective": true,
+  "image": "mmad/VisA/cashew/test/bad/039.JPG",
+  "mask_path": "mmad/VisA/cashew/ground_truth/bad/039.png",
+  "ref_path": "mmad/VisA/cashew/train/good/495.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/bad/039.JPG#2",
+  "cls": "cashew",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "On the bottom",
+   "B": "On the top",
+   "C": "At the center",
+   "D": "At the edge"
+  },
+  "answer": "C",
+  "defective": true,
+  "image": "mmad/VisA/cashew/test/bad/039.JPG",
+  "mask_path": "mmad/VisA/cashew/ground_truth/bad/039.png",
+  "ref_path": "mmad/VisA/cashew/train/good/495.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/bad/031.JPG#0",
+  "cls": "pcb1",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "No.",
+   "B": "Yes."
+  },
+  "answer": "B",
+  "defective": true,
+  "image": "mmad/VisA/pcb1/test/bad/031.JPG",
+  "mask_path": "mmad/VisA/pcb1/ground_truth/bad/031.png",
+  "ref_path": "mmad/VisA/pcb1/train/good/0720.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/bad/031.JPG#2",
+  "cls": "pcb1",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "Top right corner",
+   "B": "Bottom left corner",
+   "C": "Top left corner",
+   "D": "Bottom center"
+  },
+  "answer": "D",
+  "defective": true,
+  "image": "mmad/VisA/pcb1/test/bad/031.JPG",
+  "mask_path": "mmad/VisA/pcb1/ground_truth/bad/031.png",
+  "ref_path": "mmad/VisA/pcb1/train/good/0720.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/bad/066.JPG#0",
+  "cls": "cashew",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "No.",
+   "B": "Yes."
+  },
+  "answer": "B",
+  "defective": true,
+  "image": "mmad/VisA/cashew/test/bad/066.JPG",
+  "mask_path": "mmad/VisA/cashew/ground_truth/bad/066.png",
+  "ref_path": "mmad/VisA/cashew/train/good/483.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/bad/066.JPG#2",
+  "cls": "cashew",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "At the tip",
+   "B": "Toward the center",
+   "C": "On the bottom",
+   "D": "On the edge"
+  },
+  "answer": "B",
+  "defective": true,
+  "image": "mmad/VisA/cashew/test/bad/066.JPG",
+  "mask_path": "mmad/VisA/cashew/ground_truth/bad/066.png",
+  "ref_path": "mmad/VisA/cashew/train/good/483.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/good/337.JPG#0",
+  "cls": "cashew",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "Yes.",
+   "B": "No."
+  },
+  "answer": "B",
+  "defective": false,
+  "image": "mmad/VisA/cashew/test/good/337.JPG",
+  "mask_path": null,
+  "ref_path": "mmad/VisA/cashew/train/good/234.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/bad/026.JPG#0",
+  "cls": "pcb1",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "Yes.",
+   "B": "No."
+  },
+  "answer": "A",
+  "defective": true,
+  "image": "mmad/VisA/pcb1/test/bad/026.JPG",
+  "mask_path": "mmad/VisA/pcb1/ground_truth/bad/026.png",
+  "ref_path": "mmad/VisA/pcb1/train/good/0728.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/bad/026.JPG#2",
+  "cls": "pcb1",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "Near the Trig pin",
+   "B": "Near the Gnd pin",
+   "C": "Near the Echo pin",
+   "D": "Near the VCC pin"
+  },
+  "answer": "B",
+  "defective": true,
+  "image": "mmad/VisA/pcb1/test/bad/026.JPG",
+  "mask_path": "mmad/VisA/pcb1/ground_truth/bad/026.png",
+  "ref_path": "mmad/VisA/pcb1/train/good/0728.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/bad/011.JPG#0",
+  "cls": "capsules",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "Yes.",
+   "B": "No."
+  },
+  "answer": "A",
+  "defective": true,
+  "image": "mmad/VisA/capsules/test/bad/011.JPG",
+  "mask_path": "mmad/VisA/capsules/ground_truth/bad/011.png",
+  "ref_path": "mmad/VisA/capsules/train/good/588.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/bad/011.JPG#2",
+  "cls": "capsules",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "On the seam of the capsule",
+   "B": "At the bottom of the capsule",
+   "C": "At the approximate top center of the capsule",
+   "D": "On the side of the capsule"
+  },
+  "answer": "C",
+  "defective": true,
+  "image": "mmad/VisA/capsules/test/bad/011.JPG",
+  "mask_path": "mmad/VisA/capsules/ground_truth/bad/011.png",
+  "ref_path": "mmad/VisA/capsules/train/good/588.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/bad/006.JPG#0",
+  "cls": "capsules",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "No.",
+   "B": "Yes."
+  },
+  "answer": "B",
+  "defective": true,
+  "image": "mmad/VisA/capsules/test/bad/006.JPG",
+  "mask_path": "mmad/VisA/capsules/ground_truth/bad/006.png",
+  "ref_path": "mmad/VisA/capsules/train/good/364.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/bad/006.JPG#2",
+  "cls": "capsules",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "On the left side of the image",
+   "B": "At the center of the image",
+   "C": "At the top of the image",
+   "D": "At the bottom of the image"
+  },
+  "answer": "B",
+  "defective": true,
+  "image": "mmad/VisA/capsules/test/bad/006.JPG",
+  "mask_path": "mmad/VisA/capsules/ground_truth/bad/006.png",
+  "ref_path": "mmad/VisA/capsules/train/good/364.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/good/228.JPG#0",
+  "cls": "cashew",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "No.",
+   "B": "Yes."
+  },
+  "answer": "A",
+  "defective": false,
+  "image": "mmad/VisA/cashew/test/good/228.JPG",
+  "mask_path": null,
+  "ref_path": "mmad/VisA/cashew/train/good/372.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/bad/066.JPG#0",
+  "cls": "pcb1",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "Yes.",
+   "B": "No."
+  },
+  "answer": "A",
+  "defective": true,
+  "image": "mmad/VisA/pcb1/test/bad/066.JPG",
+  "mask_path": "mmad/VisA/pcb1/ground_truth/bad/066.png",
+  "ref_path": "mmad/VisA/pcb1/train/good/0775.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/bad/066.JPG#2",
+  "cls": "pcb1",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "At the top of the PCB",
+   "B": "At the bottom of the PCB",
+   "C": "In the center of the PCB",
+   "D": "On the left side of the PCB"
+  },
+  "answer": "C",
+  "defective": true,
+  "image": "mmad/VisA/pcb1/test/bad/066.JPG",
+  "mask_path": "mmad/VisA/pcb1/ground_truth/bad/066.png",
+  "ref_path": "mmad/VisA/pcb1/train/good/0775.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/good/392.JPG#0",
+  "cls": "cashew",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "No.",
+   "B": "Yes."
+  },
+  "answer": "A",
+  "defective": false,
+  "image": "mmad/VisA/cashew/test/good/392.JPG",
+  "mask_path": null,
+  "ref_path": "mmad/VisA/cashew/train/good/233.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/bad/089.JPG#0",
+  "cls": "pcb1",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "No.",
+   "B": "Yes."
+  },
+  "answer": "B",
+  "defective": true,
+  "image": "mmad/VisA/pcb1/test/bad/089.JPG",
+  "mask_path": "mmad/VisA/pcb1/ground_truth/bad/089.png",
+  "ref_path": "mmad/VisA/pcb1/train/good/0643.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/bad/089.JPG#2",
+  "cls": "pcb1",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "At the top of the board",
+   "B": "On the left side of the board",
+   "C": "In the center of the board",
+   "D": "At the bottom of the board"
+  },
+  "answer": "C",
+  "defective": true,
+  "image": "mmad/VisA/pcb1/test/bad/089.JPG",
+  "mask_path": "mmad/VisA/pcb1/ground_truth/bad/089.png",
+  "ref_path": "mmad/VisA/pcb1/train/good/0643.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/bad/043.JPG#0",
+  "cls": "pcb1",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "Yes.",
+   "B": "No."
+  },
+  "answer": "A",
+  "defective": true,
+  "image": "mmad/VisA/pcb1/test/bad/043.JPG",
+  "mask_path": "mmad/VisA/pcb1/ground_truth/bad/043.png",
+  "ref_path": "mmad/VisA/pcb1/train/good/0761.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/bad/043.JPG#2",
+  "cls": "pcb1",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "At the top of the PCB",
+   "B": "On the left side of the PCB",
+   "C": "At the bottom of the PCB",
+   "D": "In the center of the PCB"
+  },
+  "answer": "A",
+  "defective": true,
+  "image": "mmad/VisA/pcb1/test/bad/043.JPG",
+  "mask_path": "mmad/VisA/pcb1/ground_truth/bad/043.png",
+  "ref_path": "mmad/VisA/pcb1/train/good/0761.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/bad/095.JPG#0",
+  "cls": "pcb1",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "No.",
+   "B": "Yes."
+  },
+  "answer": "B",
+  "defective": true,
+  "image": "mmad/VisA/pcb1/test/bad/095.JPG",
+  "mask_path": "mmad/VisA/pcb1/ground_truth/bad/095.png",
+  "ref_path": "mmad/VisA/pcb1/train/good/0656.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/bad/095.JPG#2",
+  "cls": "pcb1",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "On the left side of the PCB.",
+   "B": "On the top of the ultrasonic transducers.",
+   "C": "At the bottom of the PCB.",
+   "D": "Near the center of the PCB, to the right of the central component and slightly above the pins."
+  },
+  "answer": "D",
+  "defective": true,
+  "image": "mmad/VisA/pcb1/test/bad/095.JPG",
+  "mask_path": "mmad/VisA/pcb1/ground_truth/bad/095.png",
+  "ref_path": "mmad/VisA/pcb1/train/good/0656.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/bad/038.JPG#0",
+  "cls": "cashew",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "No.",
+   "B": "Yes."
+  },
+  "answer": "B",
+  "defective": true,
+  "image": "mmad/VisA/cashew/test/bad/038.JPG",
+  "mask_path": "mmad/VisA/cashew/ground_truth/bad/038.png",
+  "ref_path": "mmad/VisA/cashew/train/good/489.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/bad/038.JPG#2",
+  "cls": "cashew",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "At the bottom",
+   "B": "On the edge",
+   "C": "On the surface",
+   "D": "In the center"
+  },
+  "answer": "D",
+  "defective": true,
+  "image": "mmad/VisA/cashew/test/bad/038.JPG",
+  "mask_path": "mmad/VisA/cashew/ground_truth/bad/038.png",
+  "ref_path": "mmad/VisA/cashew/train/good/489.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/good/0690.JPG#0",
+  "cls": "pcb1",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "No.",
+   "B": "Yes."
+  },
+  "answer": "A",
+  "defective": false,
+  "image": "mmad/VisA/pcb1/test/good/0690.JPG",
+  "mask_path": null,
+  "ref_path": "mmad/VisA/pcb1/train/good/0759.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/bad/087.JPG#0",
+  "cls": "pcb1",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "No.",
+   "B": "Yes."
+  },
+  "answer": "B",
+  "defective": true,
+  "image": "mmad/VisA/pcb1/test/bad/087.JPG",
+  "mask_path": "mmad/VisA/pcb1/ground_truth/bad/087.png",
+  "ref_path": "mmad/VisA/pcb1/train/good/0753.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/bad/087.JPG#2",
+  "cls": "pcb1",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "On the right side of the PCB",
+   "B": "At the bottom edge of the PCB",
+   "C": "In the center of the PCB",
+   "D": "On the left side of the PCB"
+  },
+  "answer": "C",
+  "defective": true,
+  "image": "mmad/VisA/pcb1/test/bad/087.JPG",
+  "mask_path": "mmad/VisA/pcb1/ground_truth/bad/087.png",
+  "ref_path": "mmad/VisA/pcb1/train/good/0753.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/bad/026.JPG#0",
+  "cls": "capsules",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "No.",
+   "B": "Yes."
+  },
+  "answer": "B",
+  "defective": true,
+  "image": "mmad/VisA/capsules/test/bad/026.JPG",
+  "mask_path": "mmad/VisA/capsules/ground_truth/bad/026.png",
+  "ref_path": "mmad/VisA/capsules/train/good/515.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/bad/026.JPG#2",
+  "cls": "capsules",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "In the center of the capsule.",
+   "B": "At the bottom of the capsule.",
+   "C": "At the top of the capsule.",
+   "D": "On the left side of the capsule."
+  },
+  "answer": "A",
+  "defective": true,
+  "image": "mmad/VisA/capsules/test/bad/026.JPG",
+  "mask_path": "mmad/VisA/capsules/ground_truth/bad/026.png",
+  "ref_path": "mmad/VisA/capsules/train/good/515.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/bad/077.JPG#0",
+  "cls": "capsules",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "No.",
+   "B": "Yes."
+  },
+  "answer": "B",
+  "defective": true,
+  "image": "mmad/VisA/capsules/test/bad/077.JPG",
+  "mask_path": "mmad/VisA/capsules/ground_truth/bad/077.png",
+  "ref_path": "mmad/VisA/capsules/train/good/445.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/bad/077.JPG#1",
+  "cls": "capsules",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "Top left quadrant",
+   "B": "Bottom right quadrant",
+   "C": "Top right quadrant",
+   "D": "Center of the image"
+  },
+  "answer": "C",
+  "defective": true,
+  "image": "mmad/VisA/capsules/test/bad/077.JPG",
+  "mask_path": "mmad/VisA/capsules/ground_truth/bad/077.png",
+  "ref_path": "mmad/VisA/capsules/train/good/445.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/good/084.JPG#0",
+  "cls": "cashew",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "No.",
+   "B": "Yes."
+  },
+  "answer": "A",
+  "defective": false,
+  "image": "mmad/VisA/cashew/test/good/084.JPG",
+  "mask_path": null,
+  "ref_path": "mmad/VisA/cashew/train/good/259.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/good/093.JPG#0",
+  "cls": "cashew",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "Yes.",
+   "B": "No."
+  },
+  "answer": "B",
+  "defective": false,
+  "image": "mmad/VisA/cashew/test/good/093.JPG",
+  "mask_path": null,
+  "ref_path": "mmad/VisA/cashew/train/good/193.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/bad/073.JPG#0",
+  "cls": "cashew",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "No.",
+   "B": "Yes."
+  },
+  "answer": "B",
+  "defective": true,
+  "image": "mmad/VisA/cashew/test/bad/073.JPG",
+  "mask_path": "mmad/VisA/cashew/ground_truth/bad/073.png",
+  "ref_path": "mmad/VisA/cashew/train/good/463.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/bad/073.JPG#2",
+  "cls": "cashew",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "At the center",
+   "B": "On the bottom",
+   "C": "At the edge",
+   "D": "On the top"
+  },
+  "answer": "A",
+  "defective": true,
+  "image": "mmad/VisA/cashew/test/bad/073.JPG",
+  "mask_path": "mmad/VisA/cashew/ground_truth/bad/073.png",
+  "ref_path": "mmad/VisA/cashew/train/good/463.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/good/0751.JPG#0",
+  "cls": "pcb1",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "Yes.",
+   "B": "No."
+  },
+  "answer": "B",
+  "defective": false,
+  "image": "mmad/VisA/pcb1/test/good/0751.JPG",
+  "mask_path": null,
+  "ref_path": "mmad/VisA/pcb1/train/good/0825.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/bad/095.JPG#0",
+  "cls": "capsules",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "Yes.",
+   "B": "No."
+  },
+  "answer": "A",
+  "defective": true,
+  "image": "mmad/VisA/capsules/test/bad/095.JPG",
+  "mask_path": "mmad/VisA/capsules/ground_truth/bad/095.png",
+  "ref_path": "mmad/VisA/capsules/train/good/553.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/bad/095.JPG#2",
+  "cls": "capsules",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "Top right",
+   "B": "Bottom left",
+   "C": "Top left",
+   "D": "Middle"
+  },
+  "answer": "B",
+  "defective": true,
+  "image": "mmad/VisA/capsules/test/bad/095.JPG",
+  "mask_path": "mmad/VisA/capsules/ground_truth/bad/095.png",
+  "ref_path": "mmad/VisA/capsules/train/good/553.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/bad/044.JPG#0",
+  "cls": "pcb1",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "No.",
+   "B": "Yes."
+  },
+  "answer": "B",
+  "defective": true,
+  "image": "mmad/VisA/pcb1/test/bad/044.JPG",
+  "mask_path": "mmad/VisA/pcb1/ground_truth/bad/044.png",
+  "ref_path": "mmad/VisA/pcb1/train/good/0624.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/bad/044.JPG#2",
+  "cls": "pcb1",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "On the PCB",
+   "B": "On the ultrasonic transducers",
+   "C": "On the pin headers",
+   "D": "On the control module"
+  },
+  "answer": "B",
+  "defective": true,
+  "image": "mmad/VisA/pcb1/test/bad/044.JPG",
+  "mask_path": "mmad/VisA/pcb1/ground_truth/bad/044.png",
+  "ref_path": "mmad/VisA/pcb1/train/good/0624.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/bad/011.JPG#0",
+  "cls": "cashew",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "No.",
+   "B": "Yes."
+  },
+  "answer": "B",
+  "defective": true,
+  "image": "mmad/VisA/cashew/test/bad/011.JPG",
+  "mask_path": "mmad/VisA/cashew/ground_truth/bad/011.png",
+  "ref_path": "mmad/VisA/cashew/train/good/476.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/bad/011.JPG#2",
+  "cls": "cashew",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "On the top",
+   "B": "Near the center",
+   "C": "At the bottom",
+   "D": "On the edge"
+  },
+  "answer": "B",
+  "defective": true,
+  "image": "mmad/VisA/cashew/test/bad/011.JPG",
+  "mask_path": "mmad/VisA/cashew/ground_truth/bad/011.png",
+  "ref_path": "mmad/VisA/cashew/train/good/476.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/good/320.JPG#0",
+  "cls": "capsules",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "Yes.",
+   "B": "No."
+  },
+  "answer": "B",
+  "defective": false,
+  "image": "mmad/VisA/capsules/test/good/320.JPG",
+  "mask_path": null,
+  "ref_path": "mmad/VisA/capsules/train/good/302.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/bad/010.JPG#0",
+  "cls": "cashew",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "Yes.",
+   "B": "No."
+  },
+  "answer": "A",
+  "defective": true,
+  "image": "mmad/VisA/cashew/test/bad/010.JPG",
+  "mask_path": "mmad/VisA/cashew/ground_truth/bad/010.png",
+  "ref_path": "mmad/VisA/cashew/train/good/481.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/bad/010.JPG#2",
+  "cls": "cashew",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "At the center of the cashew",
+   "B": "At the tip of the cashew",
+   "C": "On the bottom of the cashew",
+   "D": "On the edge of the cashew"
+  },
+  "answer": "A",
+  "defective": true,
+  "image": "mmad/VisA/cashew/test/bad/010.JPG",
+  "mask_path": "mmad/VisA/cashew/ground_truth/bad/010.png",
+  "ref_path": "mmad/VisA/cashew/train/good/481.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/good/0297.JPG#0",
+  "cls": "pcb1",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "Yes.",
+   "B": "No."
+  },
+  "answer": "B",
+  "defective": false,
+  "image": "mmad/VisA/pcb1/test/good/0297.JPG",
+  "mask_path": null,
+  "ref_path": "mmad/VisA/pcb1/train/good/0076.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/good/369.JPG#0",
+  "cls": "cashew",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "Yes.",
+   "B": "No."
+  },
+  "answer": "B",
+  "defective": false,
+  "image": "mmad/VisA/cashew/test/good/369.JPG",
+  "mask_path": null,
+  "ref_path": "mmad/VisA/cashew/train/good/075.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/good/0394.JPG#0",
+  "cls": "pcb1",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "No.",
+   "B": "Yes."
+  },
+  "answer": "A",
+  "defective": false,
+  "image": "mmad/VisA/pcb1/test/good/0394.JPG",
+  "mask_path": null,
+  "ref_path": "mmad/VisA/pcb1/train/good/0414.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/bad/051.JPG#0",
+  "cls": "pcb1",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "No.",
+   "B": "Yes."
+  },
+  "answer": "B",
+  "defective": true,
+  "image": "mmad/VisA/pcb1/test/bad/051.JPG",
+  "mask_path": "mmad/VisA/pcb1/ground_truth/bad/051.png",
+  "ref_path": "mmad/VisA/pcb1/train/good/0679.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/bad/051.JPG#2",
+  "cls": "pcb1",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "On the right side of the PCB",
+   "B": "On the left side of the PCB",
+   "C": "On the top of the PCB",
+   "D": "At the bottom center of the PCB"
+  },
+  "answer": "D",
+  "defective": true,
+  "image": "mmad/VisA/pcb1/test/bad/051.JPG",
+  "mask_path": "mmad/VisA/pcb1/ground_truth/bad/051.png",
+  "ref_path": "mmad/VisA/pcb1/train/good/0679.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/bad/047.JPG#0",
+  "cls": "cashew",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "Yes.",
+   "B": "No."
+  },
+  "answer": "A",
+  "defective": true,
+  "image": "mmad/VisA/cashew/test/bad/047.JPG",
+  "mask_path": "mmad/VisA/cashew/ground_truth/bad/047.png",
+  "ref_path": "mmad/VisA/cashew/train/good/485.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/bad/047.JPG#2",
+  "cls": "cashew",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "Bottom center",
+   "B": "Bottom right",
+   "C": "Top center",
+   "D": "Top right"
+  },
+  "answer": "A",
+  "defective": true,
+  "image": "mmad/VisA/cashew/test/bad/047.JPG",
+  "mask_path": "mmad/VisA/cashew/ground_truth/bad/047.png",
+  "ref_path": "mmad/VisA/cashew/train/good/485.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/bad/085.JPG#0",
+  "cls": "capsules",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "Yes.",
+   "B": "No."
+  },
+  "answer": "A",
+  "defective": true,
+  "image": "mmad/VisA/capsules/test/bad/085.JPG",
+  "mask_path": "mmad/VisA/capsules/ground_truth/bad/085.png",
+  "ref_path": "mmad/VisA/capsules/train/good/571.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/bad/085.JPG#2",
+  "cls": "capsules",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "Bottom right",
+   "B": "Middle",
+   "C": "Bottom left",
+   "D": "Top left"
+  },
+  "answer": "C",
+  "defective": true,
+  "image": "mmad/VisA/capsules/test/bad/085.JPG",
+  "mask_path": "mmad/VisA/capsules/ground_truth/bad/085.png",
+  "ref_path": "mmad/VisA/capsules/train/good/571.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/bad/020.JPG#0",
+  "cls": "pcb1",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "Yes.",
+   "B": "No."
+  },
+  "answer": "A",
+  "defective": true,
+  "image": "mmad/VisA/pcb1/test/bad/020.JPG",
+  "mask_path": "mmad/VisA/pcb1/ground_truth/bad/020.png",
+  "ref_path": "mmad/VisA/pcb1/train/good/0678.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/bad/020.JPG#2",
+  "cls": "pcb1",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "Bottom left of the PCB",
+   "B": "Top center of the PCB",
+   "C": "Bottom center of the PCB",
+   "D": "Top right of the PCB"
+  },
+  "answer": "C",
+  "defective": true,
+  "image": "mmad/VisA/pcb1/test/bad/020.JPG",
+  "mask_path": "mmad/VisA/pcb1/ground_truth/bad/020.png",
+  "ref_path": "mmad/VisA/pcb1/train/good/0678.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/good/580.JPG#0",
+  "cls": "capsules",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "No.",
+   "B": "Yes."
+  },
+  "answer": "A",
+  "defective": false,
+  "image": "mmad/VisA/capsules/test/good/580.JPG",
+  "mask_path": null,
+  "ref_path": "mmad/VisA/capsules/train/good/558.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/bad/091.JPG#0",
+  "cls": "pcb1",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "Yes.",
+   "B": "No."
+  },
+  "answer": "A",
+  "defective": true,
+  "image": "mmad/VisA/pcb1/test/bad/091.JPG",
+  "mask_path": "mmad/VisA/pcb1/ground_truth/bad/091.png",
+  "ref_path": "mmad/VisA/pcb1/train/good/0643.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/bad/091.JPG#2",
+  "cls": "pcb1",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "Top right area",
+   "B": "Bottom right area",
+   "C": "Bottom left area",
+   "D": "Top left area"
+  },
+  "answer": "C",
+  "defective": true,
+  "image": "mmad/VisA/pcb1/test/bad/091.JPG",
+  "mask_path": "mmad/VisA/pcb1/ground_truth/bad/091.png",
+  "ref_path": "mmad/VisA/pcb1/train/good/0643.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/bad/003.JPG#0",
+  "cls": "cashew",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "Yes.",
+   "B": "No."
+  },
+  "answer": "A",
+  "defective": true,
+  "image": "mmad/VisA/cashew/test/bad/003.JPG",
+  "mask_path": "mmad/VisA/cashew/ground_truth/bad/003.png",
+  "ref_path": "mmad/VisA/cashew/train/good/480.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/bad/003.JPG#2",
+  "cls": "cashew",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "At the center of the cashew nut",
+   "B": "On the edge of the cashew nut",
+   "C": "On the bottom of the cashew nut",
+   "D": "At the tip of the cashew nut"
+  },
+  "answer": "A",
+  "defective": true,
+  "image": "mmad/VisA/cashew/test/bad/003.JPG",
+  "mask_path": "mmad/VisA/cashew/ground_truth/bad/003.png",
+  "ref_path": "mmad/VisA/cashew/train/good/480.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/bad/009.JPG#0",
+  "cls": "pcb1",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "Yes.",
+   "B": "No."
+  },
+  "answer": "A",
+  "defective": true,
+  "image": "mmad/VisA/pcb1/test/bad/009.JPG",
+  "mask_path": "mmad/VisA/pcb1/ground_truth/bad/009.png",
+  "ref_path": "mmad/VisA/pcb1/train/good/0692.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/bad/009.JPG#2",
+  "cls": "pcb1",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "Top left corner",
+   "B": "Bottom central portion",
+   "C": "Top right corner",
+   "D": "Middle of the PCB"
+  },
+  "answer": "B",
+  "defective": true,
+  "image": "mmad/VisA/pcb1/test/bad/009.JPG",
+  "mask_path": "mmad/VisA/pcb1/ground_truth/bad/009.png",
+  "ref_path": "mmad/VisA/pcb1/train/good/0692.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/bad/038.JPG#0",
+  "cls": "capsules",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "No.",
+   "B": "Yes."
+  },
+  "answer": "B",
+  "defective": true,
+  "image": "mmad/VisA/capsules/test/bad/038.JPG",
+  "mask_path": "mmad/VisA/capsules/ground_truth/bad/038.png",
+  "ref_path": "mmad/VisA/capsules/train/good/463.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/bad/038.JPG#2",
+  "cls": "capsules",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "Scattered throughout the image.",
+   "B": "Top left of the image.",
+   "C": "Center of the image.",
+   "D": "Bottom right of the image."
+  },
+  "answer": "B",
+  "defective": true,
+  "image": "mmad/VisA/capsules/test/bad/038.JPG",
+  "mask_path": "mmad/VisA/capsules/ground_truth/bad/038.png",
+  "ref_path": "mmad/VisA/capsules/train/good/463.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/bad/089.JPG#0",
+  "cls": "cashew",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "No.",
+   "B": "Yes."
+  },
+  "answer": "B",
+  "defective": true,
+  "image": "mmad/VisA/cashew/test/bad/089.JPG",
+  "mask_path": "mmad/VisA/cashew/ground_truth/bad/089.png",
+  "ref_path": "mmad/VisA/cashew/train/good/483.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/bad/089.JPG#2",
+  "cls": "cashew",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "On the top",
+   "B": "In the center",
+   "C": "On the bottom",
+   "D": "On the edges"
+  },
+  "answer": "B",
+  "defective": true,
+  "image": "mmad/VisA/cashew/test/bad/089.JPG",
+  "mask_path": "mmad/VisA/cashew/ground_truth/bad/089.png",
+  "ref_path": "mmad/VisA/cashew/train/good/483.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/bad/069.JPG#0",
+  "cls": "capsules",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "Yes.",
+   "B": "No."
+  },
+  "answer": "A",
+  "defective": true,
+  "image": "mmad/VisA/capsules/test/bad/069.JPG",
+  "mask_path": "mmad/VisA/capsules/ground_truth/bad/069.png",
+  "ref_path": "mmad/VisA/capsules/train/good/510.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/bad/069.JPG#2",
+  "cls": "capsules",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "Bottom right",
+   "B": "Top center",
+   "C": "Bottom left",
+   "D": "Top left"
+  },
+  "answer": "B",
+  "defective": true,
+  "image": "mmad/VisA/capsules/test/bad/069.JPG",
+  "mask_path": "mmad/VisA/capsules/ground_truth/bad/069.png",
+  "ref_path": "mmad/VisA/capsules/train/good/510.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/good/046.JPG#0",
+  "cls": "capsules",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "No.",
+   "B": "Yes."
+  },
+  "answer": "A",
+  "defective": false,
+  "image": "mmad/VisA/capsules/test/good/046.JPG",
+  "mask_path": null,
+  "ref_path": "mmad/VisA/capsules/train/good/136.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/bad/046.JPG#0",
+  "cls": "pcb1",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "Yes.",
+   "B": "No."
+  },
+  "answer": "A",
+  "defective": true,
+  "image": "mmad/VisA/pcb1/test/bad/046.JPG",
+  "mask_path": "mmad/VisA/pcb1/ground_truth/bad/046.png",
+  "ref_path": "mmad/VisA/pcb1/train/good/0717.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/bad/046.JPG#2",
+  "cls": "pcb1",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "In the center of the PCB",
+   "B": "On the right side of the PCB",
+   "C": "On the bottom of the PCB",
+   "D": "On the left side of the PCB"
+  },
+  "answer": "D",
+  "defective": true,
+  "image": "mmad/VisA/pcb1/test/bad/046.JPG",
+  "mask_path": "mmad/VisA/pcb1/ground_truth/bad/046.png",
+  "ref_path": "mmad/VisA/pcb1/train/good/0717.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/good/569.JPG#0",
+  "cls": "capsules",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "Yes.",
+   "B": "No."
+  },
+  "answer": "B",
+  "defective": false,
+  "image": "mmad/VisA/capsules/test/good/569.JPG",
+  "mask_path": null,
+  "ref_path": "mmad/VisA/capsules/train/good/505.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/bad/072.JPG#0",
+  "cls": "capsules",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "Yes.",
+   "B": "No."
+  },
+  "answer": "A",
+  "defective": true,
+  "image": "mmad/VisA/capsules/test/bad/072.JPG",
+  "mask_path": "mmad/VisA/capsules/ground_truth/bad/072.png",
+  "ref_path": "mmad/VisA/capsules/train/good/435.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/bad/072.JPG#2",
+  "cls": "capsules",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "Bottom right",
+   "B": "Top left of the image cluster",
+   "C": "Center",
+   "D": "Scattered throughout"
+  },
+  "answer": "B",
+  "defective": true,
+  "image": "mmad/VisA/capsules/test/bad/072.JPG",
+  "mask_path": "mmad/VisA/capsules/ground_truth/bad/072.png",
+  "ref_path": "mmad/VisA/capsules/train/good/435.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/bad/094.JPG#0",
+  "cls": "capsules",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "Yes.",
+   "B": "No."
+  },
+  "answer": "A",
+  "defective": true,
+  "image": "mmad/VisA/capsules/test/bad/094.JPG",
+  "mask_path": "mmad/VisA/capsules/ground_truth/bad/094.png",
+  "ref_path": "mmad/VisA/capsules/train/good/529.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/bad/094.JPG#2",
+  "cls": "capsules",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "Bottom right",
+   "B": "Middle",
+   "C": "Bottom left",
+   "D": "Top center"
+  },
+  "answer": "D",
+  "defective": true,
+  "image": "mmad/VisA/capsules/test/bad/094.JPG",
+  "mask_path": "mmad/VisA/capsules/ground_truth/bad/094.png",
+  "ref_path": "mmad/VisA/capsules/train/good/529.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/bad/062.JPG#0",
+  "cls": "capsules",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "Yes.",
+   "B": "No."
+  },
+  "answer": "A",
+  "defective": true,
+  "image": "mmad/VisA/capsules/test/bad/062.JPG",
+  "mask_path": "mmad/VisA/capsules/ground_truth/bad/062.png",
+  "ref_path": "mmad/VisA/capsules/train/good/443.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/bad/062.JPG#2",
+  "cls": "capsules",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "Bottom right",
+   "B": "Scattered throughout",
+   "C": "Top left",
+   "D": "Center"
+  },
+  "answer": "C",
+  "defective": true,
+  "image": "mmad/VisA/capsules/test/bad/062.JPG",
+  "mask_path": "mmad/VisA/capsules/ground_truth/bad/062.png",
+  "ref_path": "mmad/VisA/capsules/train/good/443.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/bad/080.JPG#0",
+  "cls": "cashew",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "No.",
+   "B": "Yes."
+  },
+  "answer": "B",
+  "defective": true,
+  "image": "mmad/VisA/cashew/test/bad/080.JPG",
+  "mask_path": "mmad/VisA/cashew/ground_truth/bad/080.png",
+  "ref_path": "mmad/VisA/cashew/train/good/495.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/bad/080.JPG#2",
+  "cls": "cashew",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "On the left side of the cashew nut",
+   "B": "At the top of the cashew nut",
+   "C": "On the center right of the cashew nut",
+   "D": "At the bottom of the cashew nut"
+  },
+  "answer": "C",
+  "defective": true,
+  "image": "mmad/VisA/cashew/test/bad/080.JPG",
+  "mask_path": "mmad/VisA/cashew/ground_truth/bad/080.png",
+  "ref_path": "mmad/VisA/cashew/train/good/495.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/bad/089.JPG#0",
+  "cls": "capsules",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "Yes.",
+   "B": "No."
+  },
+  "answer": "A",
+  "defective": true,
+  "image": "mmad/VisA/capsules/test/bad/089.JPG",
+  "mask_path": "mmad/VisA/capsules/ground_truth/bad/089.png",
+  "ref_path": "mmad/VisA/capsules/train/good/407.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/bad/089.JPG#2",
+  "cls": "capsules",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "On the left side",
+   "B": "On the right side",
+   "C": "At the top",
+   "D": "In the center"
+  },
+  "answer": "D",
+  "defective": true,
+  "image": "mmad/VisA/capsules/test/bad/089.JPG",
+  "mask_path": "mmad/VisA/capsules/ground_truth/bad/089.png",
+  "ref_path": "mmad/VisA/capsules/train/good/407.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/good/525.JPG#0",
+  "cls": "capsules",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "Yes.",
+   "B": "No."
+  },
+  "answer": "B",
+  "defective": false,
+  "image": "mmad/VisA/capsules/test/good/525.JPG",
+  "mask_path": null,
+  "ref_path": "mmad/VisA/capsules/train/good/412.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/good/483.JPG#0",
+  "cls": "capsules",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "No.",
+   "B": "Yes."
+  },
+  "answer": "A",
+  "defective": false,
+  "image": "mmad/VisA/capsules/test/good/483.JPG",
+  "mask_path": null,
+  "ref_path": "mmad/VisA/capsules/train/good/437.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/good/297.JPG#0",
+  "cls": "capsules",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "Yes.",
+   "B": "No."
+  },
+  "answer": "B",
+  "defective": false,
+  "image": "mmad/VisA/capsules/test/good/297.JPG",
+  "mask_path": null,
+  "ref_path": "mmad/VisA/capsules/train/good/296.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/bad/065.JPG#0",
+  "cls": "pcb1",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "No.",
+   "B": "Yes."
+  },
+  "answer": "B",
+  "defective": true,
+  "image": "mmad/VisA/pcb1/test/bad/065.JPG",
+  "mask_path": "mmad/VisA/pcb1/ground_truth/bad/065.png",
+  "ref_path": "mmad/VisA/pcb1/train/good/0788.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/bad/065.JPG#2",
+  "cls": "pcb1",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "Top left corner",
+   "B": "Middle of the board",
+   "C": "Top right corner",
+   "D": "Bottom center"
+  },
+  "answer": "D",
+  "defective": true,
+  "image": "mmad/VisA/pcb1/test/bad/065.JPG",
+  "mask_path": "mmad/VisA/pcb1/ground_truth/bad/065.png",
+  "ref_path": "mmad/VisA/pcb1/train/good/0788.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/bad/057.JPG#0",
+  "cls": "cashew",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "No.",
+   "B": "Yes."
+  },
+  "answer": "B",
+  "defective": true,
+  "image": "mmad/VisA/cashew/test/bad/057.JPG",
+  "mask_path": "mmad/VisA/cashew/ground_truth/bad/057.png",
+  "ref_path": "mmad/VisA/cashew/train/good/492.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/bad/057.JPG#2",
+  "cls": "cashew",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "Near the center, slightly towards the top",
+   "B": "At the bottom",
+   "C": "On the right side",
+   "D": "On the left side"
+  },
+  "answer": "A",
+  "defective": true,
+  "image": "mmad/VisA/cashew/test/bad/057.JPG",
+  "mask_path": "mmad/VisA/cashew/ground_truth/bad/057.png",
+  "ref_path": "mmad/VisA/cashew/train/good/492.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/good/446.JPG#0",
+  "cls": "cashew",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "Yes.",
+   "B": "No."
+  },
+  "answer": "B",
+  "defective": false,
+  "image": "mmad/VisA/cashew/test/good/446.JPG",
+  "mask_path": null,
+  "ref_path": "mmad/VisA/cashew/train/good/134.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/good/284.JPG#0",
+  "cls": "cashew",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "No.",
+   "B": "Yes."
+  },
+  "answer": "A",
+  "defective": false,
+  "image": "mmad/VisA/cashew/test/good/284.JPG",
+  "mask_path": null,
+  "ref_path": "mmad/VisA/cashew/train/good/386.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/bad/002.JPG#0",
+  "cls": "capsules",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "No.",
+   "B": "Yes."
+  },
+  "answer": "B",
+  "defective": true,
+  "image": "mmad/VisA/capsules/test/bad/002.JPG",
+  "mask_path": "mmad/VisA/capsules/ground_truth/bad/002.png",
+  "ref_path": "mmad/VisA/capsules/train/good/600.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/bad/002.JPG#2",
+  "cls": "capsules",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "On the bottom of the capsule",
+   "B": "On the top of the capsule",
+   "C": "On the side of the capsule",
+   "D": "At the center of the capsule"
+  },
+  "answer": "D",
+  "defective": true,
+  "image": "mmad/VisA/capsules/test/bad/002.JPG",
+  "mask_path": "mmad/VisA/capsules/ground_truth/bad/002.png",
+  "ref_path": "mmad/VisA/capsules/train/good/600.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/bad/018.JPG#0",
+  "cls": "capsules",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "No.",
+   "B": "Yes."
+  },
+  "answer": "B",
+  "defective": true,
+  "image": "mmad/VisA/capsules/test/bad/018.JPG",
+  "mask_path": "mmad/VisA/capsules/ground_truth/bad/018.png",
+  "ref_path": "mmad/VisA/capsules/train/good/561.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/bad/018.JPG#2",
+  "cls": "capsules",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "Bottom left",
+   "B": "Top center",
+   "C": "Bottom right",
+   "D": "Top right"
+  },
+  "answer": "B",
+  "defective": true,
+  "image": "mmad/VisA/capsules/test/bad/018.JPG",
+  "mask_path": "mmad/VisA/capsules/ground_truth/bad/018.png",
+  "ref_path": "mmad/VisA/capsules/train/good/561.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/good/309.JPG#0",
+  "cls": "cashew",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "No.",
+   "B": "Yes."
+  },
+  "answer": "A",
+  "defective": false,
+  "image": "mmad/VisA/cashew/test/good/309.JPG",
+  "mask_path": null,
+  "ref_path": "mmad/VisA/cashew/train/good/306.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/good/098.JPG#0",
+  "cls": "cashew",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "No.",
+   "B": "Yes."
+  },
+  "answer": "A",
+  "defective": false,
+  "image": "mmad/VisA/cashew/test/good/098.JPG",
+  "mask_path": null,
+  "ref_path": "mmad/VisA/cashew/train/good/347.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/bad/076.JPG#0",
+  "cls": "capsules",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "No.",
+   "B": "Yes."
+  },
+  "answer": "B",
+  "defective": true,
+  "image": "mmad/VisA/capsules/test/bad/076.JPG",
+  "mask_path": "mmad/VisA/capsules/ground_truth/bad/076.png",
+  "ref_path": "mmad/VisA/capsules/train/good/435.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/bad/076.JPG#1",
+  "cls": "capsules",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "Top left",
+   "B": "Bottom right",
+   "C": "Top center",
+   "D": "Bottom left"
+  },
+  "answer": "C",
+  "defective": true,
+  "image": "mmad/VisA/capsules/test/bad/076.JPG",
+  "mask_path": "mmad/VisA/capsules/ground_truth/bad/076.png",
+  "ref_path": "mmad/VisA/capsules/train/good/435.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/bad/075.JPG#0",
+  "cls": "pcb1",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "No.",
+   "B": "Yes."
+  },
+  "answer": "B",
+  "defective": true,
+  "image": "mmad/VisA/pcb1/test/bad/075.JPG",
+  "mask_path": "mmad/VisA/pcb1/ground_truth/bad/075.png",
+  "ref_path": "mmad/VisA/pcb1/train/good/0756.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/bad/075.JPG#2",
+  "cls": "pcb1",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "Near the Vcc and Trig pins",
+   "B": "On the bottom of the PCB",
+   "C": "On the top of the PCB",
+   "D": "Near the Echo and Ground pins"
+  },
+  "answer": "D",
+  "defective": true,
+  "image": "mmad/VisA/pcb1/test/bad/075.JPG",
+  "mask_path": "mmad/VisA/pcb1/ground_truth/bad/075.png",
+  "ref_path": "mmad/VisA/pcb1/train/good/0756.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/bad/014.JPG#0",
+  "cls": "pcb1",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "Yes.",
+   "B": "No."
+  },
+  "answer": "A",
+  "defective": true,
+  "image": "mmad/VisA/pcb1/test/bad/014.JPG",
+  "mask_path": "mmad/VisA/pcb1/ground_truth/bad/014.png",
+  "ref_path": "mmad/VisA/pcb1/train/good/0785.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/bad/014.JPG#2",
+  "cls": "pcb1",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "At the bottom center of the sensor module",
+   "B": "On the right side of the sensor module",
+   "C": "On the top of the sensor module",
+   "D": "On the left side of the sensor module"
+  },
+  "answer": "A",
+  "defective": true,
+  "image": "mmad/VisA/pcb1/test/bad/014.JPG",
+  "mask_path": "mmad/VisA/pcb1/ground_truth/bad/014.png",
+  "ref_path": "mmad/VisA/pcb1/train/good/0785.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/bad/086.JPG#0",
+  "cls": "pcb1",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "Yes.",
+   "B": "No."
+  },
+  "answer": "A",
+  "defective": true,
+  "image": "mmad/VisA/pcb1/test/bad/086.JPG",
+  "mask_path": "mmad/VisA/pcb1/ground_truth/bad/086.png",
+  "ref_path": "mmad/VisA/pcb1/train/good/0201.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/bad/086.JPG#2",
+  "cls": "pcb1",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "Near the connection pins",
+   "B": "Top left corner",
+   "C": "Center of the board",
+   "D": "Bottom right corner"
+  },
+  "answer": "C",
+  "defective": true,
+  "image": "mmad/VisA/pcb1/test/bad/086.JPG",
+  "mask_path": "mmad/VisA/pcb1/ground_truth/bad/086.png",
+  "ref_path": "mmad/VisA/pcb1/train/good/0201.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/good/245.JPG#0",
+  "cls": "cashew",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "No.",
+   "B": "Yes."
+  },
+  "answer": "A",
+  "defective": false,
+  "image": "mmad/VisA/cashew/test/good/245.JPG",
+  "mask_path": null,
+  "ref_path": "mmad/VisA/cashew/train/good/171.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/good/518.JPG#0",
+  "cls": "capsules",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "Yes.",
+   "B": "No."
+  },
+  "answer": "B",
+  "defective": false,
+  "image": "mmad/VisA/capsules/test/good/518.JPG",
+  "mask_path": null,
+  "ref_path": "mmad/VisA/capsules/train/good/504.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/good/0552.JPG#0",
+  "cls": "pcb1",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "No.",
+   "B": "Yes."
+  },
+  "answer": "A",
+  "defective": false,
+  "image": "mmad/VisA/pcb1/test/good/0552.JPG",
+  "mask_path": null,
+  "ref_path": "mmad/VisA/pcb1/train/good/0318.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/bad/066.JPG#0",
+  "cls": "capsules",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "No.",
+   "B": "Yes."
+  },
+  "answer": "B",
+  "defective": true,
+  "image": "mmad/VisA/capsules/test/bad/066.JPG",
+  "mask_path": "mmad/VisA/capsules/ground_truth/bad/066.png",
+  "ref_path": "mmad/VisA/capsules/train/good/600.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/bad/066.JPG#2",
+  "cls": "capsules",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "Bottom left area",
+   "B": "Top left area",
+   "C": "Top right area",
+   "D": "Center of the image"
+  },
+  "answer": "B",
+  "defective": true,
+  "image": "mmad/VisA/capsules/test/bad/066.JPG",
+  "mask_path": "mmad/VisA/capsules/ground_truth/bad/066.png",
+  "ref_path": "mmad/VisA/capsules/train/good/600.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/bad/019.JPG#0",
+  "cls": "cashew",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "Yes.",
+   "B": "No."
+  },
+  "answer": "A",
+  "defective": true,
+  "image": "mmad/VisA/cashew/test/bad/019.JPG",
+  "mask_path": "mmad/VisA/cashew/ground_truth/bad/019.png",
+  "ref_path": "mmad/VisA/cashew/train/good/473.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/bad/019.JPG#2",
+  "cls": "cashew",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "Top right",
+   "B": "Center left",
+   "C": "Top left",
+   "D": "Bottom right"
+  },
+  "answer": "B",
+  "defective": true,
+  "image": "mmad/VisA/cashew/test/bad/019.JPG",
+  "mask_path": "mmad/VisA/cashew/ground_truth/bad/019.png",
+  "ref_path": "mmad/VisA/cashew/train/good/473.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/good/324.JPG#0",
+  "cls": "capsules",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "Yes.",
+   "B": "No."
+  },
+  "answer": "B",
+  "defective": false,
+  "image": "mmad/VisA/capsules/test/good/324.JPG",
+  "mask_path": null,
+  "ref_path": "mmad/VisA/capsules/train/good/443.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/good/469.JPG#0",
+  "cls": "capsules",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "No.",
+   "B": "Yes."
+  },
+  "answer": "A",
+  "defective": false,
+  "image": "mmad/VisA/capsules/test/good/469.JPG",
+  "mask_path": null,
+  "ref_path": "mmad/VisA/capsules/train/good/596.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/good/0490.JPG#0",
+  "cls": "pcb1",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "Yes.",
+   "B": "No."
+  },
+  "answer": "B",
+  "defective": false,
+  "image": "mmad/VisA/pcb1/test/good/0490.JPG",
+  "mask_path": null,
+  "ref_path": "mmad/VisA/pcb1/train/good/0508.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/good/0685.JPG#0",
+  "cls": "pcb1",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "Yes.",
+   "B": "No."
+  },
+  "answer": "B",
+  "defective": false,
+  "image": "mmad/VisA/pcb1/test/good/0685.JPG",
+  "mask_path": null,
+  "ref_path": "mmad/VisA/pcb1/train/good/0640.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/bad/030.JPG#0",
+  "cls": "cashew",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "Yes.",
+   "B": "No."
+  },
+  "answer": "A",
+  "defective": true,
+  "image": "mmad/VisA/cashew/test/bad/030.JPG",
+  "mask_path": "mmad/VisA/cashew/ground_truth/bad/030.png",
+  "ref_path": "mmad/VisA/cashew/train/good/485.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/bad/030.JPG#2",
+  "cls": "cashew",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "Center right",
+   "B": "Top left",
+   "C": "Bottom right",
+   "D": "Center left"
+  },
+  "answer": "A",
+  "defective": true,
+  "image": "mmad/VisA/cashew/test/bad/030.JPG",
+  "mask_path": "mmad/VisA/cashew/ground_truth/bad/030.png",
+  "ref_path": "mmad/VisA/cashew/train/good/485.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/bad/059.JPG#0",
+  "cls": "pcb1",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "Yes.",
+   "B": "No."
+  },
+  "answer": "A",
+  "defective": true,
+  "image": "mmad/VisA/pcb1/test/bad/059.JPG",
+  "mask_path": "mmad/VisA/pcb1/ground_truth/bad/059.png",
+  "ref_path": "mmad/VisA/pcb1/train/good/0637.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/bad/059.JPG#2",
+  "cls": "pcb1",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "Top center",
+   "B": "Top left corner",
+   "C": "Bottom right corner",
+   "D": "Center right area"
+  },
+  "answer": "D",
+  "defective": true,
+  "image": "mmad/VisA/pcb1/test/bad/059.JPG",
+  "mask_path": "mmad/VisA/pcb1/ground_truth/bad/059.png",
+  "ref_path": "mmad/VisA/pcb1/train/good/0637.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/good/0725.JPG#0",
+  "cls": "pcb1",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "Yes.",
+   "B": "No."
+  },
+  "answer": "B",
+  "defective": false,
+  "image": "mmad/VisA/pcb1/test/good/0725.JPG",
+  "mask_path": null,
+  "ref_path": "mmad/VisA/pcb1/train/good/0747.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/bad/022.JPG#0",
+  "cls": "cashew",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "No.",
+   "B": "Yes."
+  },
+  "answer": "B",
+  "defective": true,
+  "image": "mmad/VisA/cashew/test/bad/022.JPG",
+  "mask_path": "mmad/VisA/cashew/ground_truth/bad/022.png",
+  "ref_path": "mmad/VisA/cashew/train/good/470.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/bad/022.JPG#2",
+  "cls": "cashew",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "Top center region",
+   "B": "Bottom left corner",
+   "C": "Middle of the nut",
+   "D": "Entire surface"
+  },
+  "answer": "A",
+  "defective": true,
+  "image": "mmad/VisA/cashew/test/bad/022.JPG",
+  "mask_path": "mmad/VisA/cashew/ground_truth/bad/022.png",
+  "ref_path": "mmad/VisA/cashew/train/good/470.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/bad/085.JPG#0",
+  "cls": "cashew",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "Yes.",
+   "B": "No."
+  },
+  "answer": "A",
+  "defective": true,
+  "image": "mmad/VisA/cashew/test/bad/085.JPG",
+  "mask_path": "mmad/VisA/cashew/ground_truth/bad/085.png",
+  "ref_path": "mmad/VisA/cashew/train/good/499.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/bad/085.JPG#2",
+  "cls": "cashew",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "In the center",
+   "B": "On the left side",
+   "C": "On the bottom",
+   "D": "On the top"
+  },
+  "answer": "A",
+  "defective": true,
+  "image": "mmad/VisA/cashew/test/bad/085.JPG",
+  "mask_path": "mmad/VisA/cashew/ground_truth/bad/085.png",
+  "ref_path": "mmad/VisA/cashew/train/good/499.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/good/479.JPG#0",
+  "cls": "capsules",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "Yes.",
+   "B": "No."
+  },
+  "answer": "B",
+  "defective": false,
+  "image": "mmad/VisA/capsules/test/good/479.JPG",
+  "mask_path": null,
+  "ref_path": "mmad/VisA/capsules/train/good/502.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/good/352.JPG#0",
+  "cls": "cashew",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "Yes.",
+   "B": "No."
+  },
+  "answer": "B",
+  "defective": false,
+  "image": "mmad/VisA/cashew/test/good/352.JPG",
+  "mask_path": null,
+  "ref_path": "mmad/VisA/cashew/train/good/081.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/bad/077.JPG#0",
+  "cls": "cashew",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "Yes.",
+   "B": "No."
+  },
+  "answer": "A",
+  "defective": true,
+  "image": "mmad/VisA/cashew/test/bad/077.JPG",
+  "mask_path": "mmad/VisA/cashew/ground_truth/bad/077.png",
+  "ref_path": "mmad/VisA/cashew/train/good/478.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/bad/077.JPG#2",
+  "cls": "cashew",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "On the edges",
+   "B": "Scattered all over",
+   "C": "On the top",
+   "D": "Towards the center"
+  },
+  "answer": "D",
+  "defective": true,
+  "image": "mmad/VisA/cashew/test/bad/077.JPG",
+  "mask_path": "mmad/VisA/cashew/ground_truth/bad/077.png",
+  "ref_path": "mmad/VisA/cashew/train/good/478.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/bad/049.JPG#0",
+  "cls": "cashew",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "No.",
+   "B": "Yes."
+  },
+  "answer": "B",
+  "defective": true,
+  "image": "mmad/VisA/cashew/test/bad/049.JPG",
+  "mask_path": "mmad/VisA/cashew/ground_truth/bad/049.png",
+  "ref_path": "mmad/VisA/cashew/train/good/474.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/bad/049.JPG#2",
+  "cls": "cashew",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "On the side",
+   "B": "On the bottom",
+   "C": "On the top",
+   "D": "At the center"
+  },
+  "answer": "D",
+  "defective": true,
+  "image": "mmad/VisA/cashew/test/bad/049.JPG",
+  "mask_path": "mmad/VisA/cashew/ground_truth/bad/049.png",
+  "ref_path": "mmad/VisA/cashew/train/good/474.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/bad/081.JPG#0",
+  "cls": "cashew",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "Yes.",
+   "B": "No."
+  },
+  "answer": "A",
+  "defective": true,
+  "image": "mmad/VisA/cashew/test/bad/081.JPG",
+  "mask_path": "mmad/VisA/cashew/ground_truth/bad/081.png",
+  "ref_path": "mmad/VisA/cashew/train/good/478.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/bad/081.JPG#2",
+  "cls": "cashew",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "On the bottom of the cashew.",
+   "B": "Along the edges of the cashew.",
+   "C": "At the pointed end of the cashew.",
+   "D": "Near the center of the cashew, towards the upper side."
+  },
+  "answer": "D",
+  "defective": true,
+  "image": "mmad/VisA/cashew/test/bad/081.JPG",
+  "mask_path": "mmad/VisA/cashew/ground_truth/bad/081.png",
+  "ref_path": "mmad/VisA/cashew/train/good/478.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/bad/013.JPG#0",
+  "cls": "pcb1",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "No.",
+   "B": "Yes."
+  },
+  "answer": "B",
+  "defective": true,
+  "image": "mmad/VisA/pcb1/test/bad/013.JPG",
+  "mask_path": "mmad/VisA/pcb1/ground_truth/bad/013.png",
+  "ref_path": "mmad/VisA/pcb1/train/good/0793.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/bad/013.JPG#2",
+  "cls": "pcb1",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "Bottom right",
+   "B": "Bottom left",
+   "C": "Bottom center",
+   "D": "Top center"
+  },
+  "answer": "C",
+  "defective": true,
+  "image": "mmad/VisA/pcb1/test/bad/013.JPG",
+  "mask_path": "mmad/VisA/pcb1/ground_truth/bad/013.png",
+  "ref_path": "mmad/VisA/pcb1/train/good/0793.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/bad/017.JPG#0",
+  "cls": "capsules",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "No.",
+   "B": "Yes."
+  },
+  "answer": "B",
+  "defective": true,
+  "image": "mmad/VisA/capsules/test/bad/017.JPG",
+  "mask_path": "mmad/VisA/capsules/ground_truth/bad/017.png",
+  "ref_path": "mmad/VisA/capsules/train/good/601.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/bad/017.JPG#2",
+  "cls": "capsules",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "On the edge of the capsule",
+   "B": "At the bottom of the capsule",
+   "C": "Near the center of the capsule",
+   "D": "At the top of the capsule"
+  },
+  "answer": "C",
+  "defective": true,
+  "image": "mmad/VisA/capsules/test/bad/017.JPG",
+  "mask_path": "mmad/VisA/capsules/ground_truth/bad/017.png",
+  "ref_path": "mmad/VisA/capsules/train/good/601.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/good/0900.JPG#0",
+  "cls": "pcb1",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "Yes.",
+   "B": "No."
+  },
+  "answer": "B",
+  "defective": false,
+  "image": "mmad/VisA/pcb1/test/good/0900.JPG",
+  "mask_path": null,
+  "ref_path": "mmad/VisA/pcb1/train/good/0918.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/bad/020.JPG#0",
+  "cls": "capsules",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "Yes.",
+   "B": "No."
+  },
+  "answer": "A",
+  "defective": true,
+  "image": "mmad/VisA/capsules/test/bad/020.JPG",
+  "mask_path": "mmad/VisA/capsules/ground_truth/bad/020.png",
+  "ref_path": "mmad/VisA/capsules/train/good/504.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/bad/020.JPG#2",
+  "cls": "capsules",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "On the bottom",
+   "B": "On the surface",
+   "C": "Inside the capsule",
+   "D": "At the edge"
+  },
+  "answer": "C",
+  "defective": true,
+  "image": "mmad/VisA/capsules/test/bad/020.JPG",
+  "mask_path": "mmad/VisA/capsules/ground_truth/bad/020.png",
+  "ref_path": "mmad/VisA/capsules/train/good/504.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/good/303.JPG#0",
+  "cls": "capsules",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "Yes.",
+   "B": "No."
+  },
+  "answer": "B",
+  "defective": false,
+  "image": "mmad/VisA/capsules/test/good/303.JPG",
+  "mask_path": null,
+  "ref_path": "mmad/VisA/capsules/train/good/033.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/good/0402.JPG#0",
+  "cls": "pcb1",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "No.",
+   "B": "Yes."
+  },
+  "answer": "A",
+  "defective": false,
+  "image": "mmad/VisA/pcb1/test/good/0402.JPG",
+  "mask_path": null,
+  "ref_path": "mmad/VisA/pcb1/train/good/0580.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/good/0869.JPG#0",
+  "cls": "pcb1",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "Yes.",
+   "B": "No."
+  },
+  "answer": "B",
+  "defective": false,
+  "image": "mmad/VisA/pcb1/test/good/0869.JPG",
+  "mask_path": null,
+  "ref_path": "mmad/VisA/pcb1/train/good/0395.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/good/367.JPG#0",
+  "cls": "cashew",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "No.",
+   "B": "Yes."
+  },
+  "answer": "A",
+  "defective": false,
+  "image": "mmad/VisA/cashew/test/good/367.JPG",
+  "mask_path": null,
+  "ref_path": "mmad/VisA/cashew/train/good/358.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/good/0479.JPG#0",
+  "cls": "pcb1",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "Yes.",
+   "B": "No."
+  },
+  "answer": "B",
+  "defective": false,
+  "image": "mmad/VisA/pcb1/test/good/0479.JPG",
+  "mask_path": null,
+  "ref_path": "mmad/VisA/pcb1/train/good/0559.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/bad/003.JPG#0",
+  "cls": "pcb1",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "Yes.",
+   "B": "No."
+  },
+  "answer": "A",
+  "defective": true,
+  "image": "mmad/VisA/pcb1/test/bad/003.JPG",
+  "mask_path": "mmad/VisA/pcb1/ground_truth/bad/003.png",
+  "ref_path": "mmad/VisA/pcb1/train/good/0981.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/bad/003.JPG#2",
+  "cls": "pcb1",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "Top center of the module",
+   "B": "Top left corner of the module",
+   "C": "Bottom right corner of the module",
+   "D": "Bottom center of the module, fourth pin from the left"
+  },
+  "answer": "D",
+  "defective": true,
+  "image": "mmad/VisA/pcb1/test/bad/003.JPG",
+  "mask_path": "mmad/VisA/pcb1/ground_truth/bad/003.png",
+  "ref_path": "mmad/VisA/pcb1/train/good/0981.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/good/490.JPG#0",
+  "cls": "capsules",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "No.",
+   "B": "Yes."
+  },
+  "answer": "A",
+  "defective": false,
+  "image": "mmad/VisA/capsules/test/good/490.JPG",
+  "mask_path": null,
+  "ref_path": "mmad/VisA/capsules/train/good/429.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/bad/055.JPG#0",
+  "cls": "cashew",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "Yes.",
+   "B": "No."
+  },
+  "answer": "A",
+  "defective": true,
+  "image": "mmad/VisA/cashew/test/bad/055.JPG",
+  "mask_path": "mmad/VisA/cashew/ground_truth/bad/055.png",
+  "ref_path": "mmad/VisA/cashew/train/good/475.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/bad/055.JPG#2",
+  "cls": "cashew",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "At the top",
+   "B": "At the center",
+   "C": "On the left side",
+   "D": "At the bottom"
+  },
+  "answer": "B",
+  "defective": true,
+  "image": "mmad/VisA/cashew/test/bad/055.JPG",
+  "mask_path": "mmad/VisA/cashew/ground_truth/bad/055.png",
+  "ref_path": "mmad/VisA/cashew/train/good/475.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/bad/053.JPG#0",
+  "cls": "cashew",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "No.",
+   "B": "Yes."
+  },
+  "answer": "B",
+  "defective": true,
+  "image": "mmad/VisA/cashew/test/bad/053.JPG",
+  "mask_path": "mmad/VisA/cashew/ground_truth/bad/053.png",
+  "ref_path": "mmad/VisA/cashew/train/good/485.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/bad/053.JPG#2",
+  "cls": "cashew",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "At the bottom",
+   "B": "At the top",
+   "C": "Near the edge",
+   "D": "Near the center"
+  },
+  "answer": "D",
+  "defective": true,
+  "image": "mmad/VisA/cashew/test/bad/053.JPG",
+  "mask_path": "mmad/VisA/cashew/ground_truth/bad/053.png",
+  "ref_path": "mmad/VisA/cashew/train/good/485.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/bad/014.JPG#0",
+  "cls": "capsules",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "Yes.",
+   "B": "No."
+  },
+  "answer": "A",
+  "defective": true,
+  "image": "mmad/VisA/capsules/test/bad/014.JPG",
+  "mask_path": "mmad/VisA/capsules/ground_truth/bad/014.png",
+  "ref_path": "mmad/VisA/capsules/train/good/544.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/bad/014.JPG#2",
+  "cls": "capsules",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "Top right",
+   "B": "Bottom right",
+   "C": "Top left",
+   "D": "Center left"
+  },
+  "answer": "D",
+  "defective": true,
+  "image": "mmad/VisA/capsules/test/bad/014.JPG",
+  "mask_path": "mmad/VisA/capsules/ground_truth/bad/014.png",
+  "ref_path": "mmad/VisA/capsules/train/good/544.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/bad/055.JPG#0",
+  "cls": "capsules",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "No.",
+   "B": "Yes."
+  },
+  "answer": "B",
+  "defective": true,
+  "image": "mmad/VisA/capsules/test/bad/055.JPG",
+  "mask_path": "mmad/VisA/capsules/ground_truth/bad/055.png",
+  "ref_path": "mmad/VisA/capsules/train/good/389.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/bad/055.JPG#2",
+  "cls": "capsules",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "In the center of the image",
+   "B": "On the left side of the image",
+   "C": "At the top of the image",
+   "D": "At the bottom of the image"
+  },
+  "answer": "A",
+  "defective": true,
+  "image": "mmad/VisA/capsules/test/bad/055.JPG",
+  "mask_path": "mmad/VisA/capsules/ground_truth/bad/055.png",
+  "ref_path": "mmad/VisA/capsules/train/good/389.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/bad/075.JPG#0",
+  "cls": "capsules",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "Yes.",
+   "B": "No."
+  },
+  "answer": "A",
+  "defective": true,
+  "image": "mmad/VisA/capsules/test/bad/075.JPG",
+  "mask_path": "mmad/VisA/capsules/ground_truth/bad/075.png",
+  "ref_path": "mmad/VisA/capsules/train/good/422.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/bad/075.JPG#2",
+  "cls": "capsules",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "Top right",
+   "B": "Top left",
+   "C": "Bottom left",
+   "D": "Bottom right"
+  },
+  "answer": "D",
+  "defective": true,
+  "image": "mmad/VisA/capsules/test/bad/075.JPG",
+  "mask_path": "mmad/VisA/capsules/ground_truth/bad/075.png",
+  "ref_path": "mmad/VisA/capsules/train/good/422.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/bad/039.JPG#0",
+  "cls": "capsules",
+  "subtask": "Anomaly Detection",
+  "question": "Is there any defect in the object?",
+  "options": {
+   "A": "Yes.",
+   "B": "No."
+  },
+  "answer": "A",
+  "defective": true,
+  "image": "mmad/VisA/capsules/test/bad/039.JPG",
+  "mask_path": "mmad/VisA/capsules/ground_truth/bad/039.png",
+  "ref_path": "mmad/VisA/capsules/train/good/527.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/bad/039.JPG#2",
+  "cls": "capsules",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "Bottom right.",
+   "B": "Top left area.",
+   "C": "Scattered throughout.",
+   "D": "Center of the image."
+  },
+  "answer": "B",
+  "defective": true,
+  "image": "mmad/VisA/capsules/test/bad/039.JPG",
+  "mask_path": "mmad/VisA/capsules/ground_truth/bad/039.png",
+  "ref_path": "mmad/VisA/capsules/train/good/527.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/bad/058.JPG#2",
+  "cls": "cashew",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "On the edge of the cashew nut",
+   "B": "On the bottom of the cashew nut",
+   "C": "On the top of the cashew nut",
+   "D": "At the center of the cashew nut"
+  },
+  "answer": "D",
+  "defective": true,
+  "image": "mmad/VisA/cashew/test/bad/058.JPG",
+  "mask_path": "mmad/VisA/cashew/ground_truth/bad/058.png",
+  "ref_path": "mmad/VisA/cashew/train/good/463.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/bad/027.JPG#2",
+  "cls": "cashew",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "At the center",
+   "B": "On the side",
+   "C": "At the top",
+   "D": "At the bottom"
+  },
+  "answer": "A",
+  "defective": true,
+  "image": "mmad/VisA/cashew/test/bad/027.JPG",
+  "mask_path": "mmad/VisA/cashew/ground_truth/bad/027.png",
+  "ref_path": "mmad/VisA/cashew/train/good/474.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/bad/018.JPG#2",
+  "cls": "cashew",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "On the surface",
+   "B": "At the center",
+   "C": "On the edge",
+   "D": "On the tip"
+  },
+  "answer": "C",
+  "defective": true,
+  "image": "mmad/VisA/cashew/test/bad/018.JPG",
+  "mask_path": "mmad/VisA/cashew/ground_truth/bad/018.png",
+  "ref_path": "mmad/VisA/cashew/train/good/479.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/bad/065.JPG#2",
+  "cls": "cashew",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "At the bottom",
+   "B": "On the surface",
+   "C": "Inside the object",
+   "D": "On the edges"
+  },
+  "answer": "B",
+  "defective": true,
+  "image": "mmad/VisA/cashew/test/bad/065.JPG",
+  "mask_path": "mmad/VisA/cashew/ground_truth/bad/065.png",
+  "ref_path": "mmad/VisA/cashew/train/good/473.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/bad/064.JPG#2",
+  "cls": "pcb1",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "On the left side of the PCB",
+   "B": "On the right side of the PCB",
+   "C": "At the top of the PCB",
+   "D": "In the center of the PCB"
+  },
+  "answer": "D",
+  "defective": true,
+  "image": "mmad/VisA/pcb1/test/bad/064.JPG",
+  "mask_path": "mmad/VisA/pcb1/ground_truth/bad/064.png",
+  "ref_path": "mmad/VisA/pcb1/train/good/0752.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/bad/012.JPG#2",
+  "cls": "pcb1",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "On the center of the PCB",
+   "B": "On the sides of the PCB",
+   "C": "On the bottom of the PCB",
+   "D": "On the top of the PCB"
+  },
+  "answer": "C",
+  "defective": true,
+  "image": "mmad/VisA/pcb1/test/bad/012.JPG",
+  "mask_path": "mmad/VisA/pcb1/ground_truth/bad/012.png",
+  "ref_path": "mmad/VisA/pcb1/train/good/0687.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/bad/099.JPG#2",
+  "cls": "capsules",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "Center right",
+   "B": "Top center",
+   "C": "Bottom right",
+   "D": "Top left"
+  },
+  "answer": "A",
+  "defective": true,
+  "image": "mmad/VisA/capsules/test/bad/099.JPG",
+  "mask_path": "mmad/VisA/capsules/ground_truth/bad/099.png",
+  "ref_path": "mmad/VisA/capsules/train/good/515.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/bad/004.JPG#2",
+  "cls": "pcb1",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "Bottom center",
+   "B": "Top center",
+   "C": "Top right",
+   "D": "Bottom left"
+  },
+  "answer": "A",
+  "defective": true,
+  "image": "mmad/VisA/pcb1/test/bad/004.JPG",
+  "mask_path": "mmad/VisA/pcb1/ground_truth/bad/004.png",
+  "ref_path": "mmad/VisA/pcb1/train/good/0981.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/bad/097.JPG#2",
+  "cls": "capsules",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "In the center of the image",
+   "B": "On the left side of the image",
+   "C": "On the right side of the image",
+   "D": "At the top of the image"
+  },
+  "answer": "A",
+  "defective": true,
+  "image": "mmad/VisA/capsules/test/bad/097.JPG",
+  "mask_path": "mmad/VisA/capsules/ground_truth/bad/097.png",
+  "ref_path": "mmad/VisA/capsules/train/good/502.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/bad/068.JPG#2",
+  "cls": "pcb1",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "Near the bottom center of the PCB",
+   "B": "Near the top center of the PCB",
+   "C": "Near the top right corner of the PCB",
+   "D": "Near the bottom left corner of the PCB"
+  },
+  "answer": "A",
+  "defective": true,
+  "image": "mmad/VisA/pcb1/test/bad/068.JPG",
+  "mask_path": "mmad/VisA/pcb1/ground_truth/bad/068.png",
+  "ref_path": "mmad/VisA/pcb1/train/good/0676.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/bad/078.JPG#2",
+  "cls": "cashew",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "Top left",
+   "B": "Center left",
+   "C": "Bottom right",
+   "D": "Center right"
+  },
+  "answer": "D",
+  "defective": true,
+  "image": "mmad/VisA/cashew/test/bad/078.JPG",
+  "mask_path": "mmad/VisA/cashew/ground_truth/bad/078.png",
+  "ref_path": "mmad/VisA/cashew/train/good/464.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/bad/060.JPG#2",
+  "cls": "pcb1",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "On the bottom of the PCB",
+   "B": "On the edge of the PCB",
+   "C": "In the central area of the PCB",
+   "D": "Near the transducers"
+  },
+  "answer": "C",
+  "defective": true,
+  "image": "mmad/VisA/pcb1/test/bad/060.JPG",
+  "mask_path": "mmad/VisA/pcb1/ground_truth/bad/060.png",
+  "ref_path": "mmad/VisA/pcb1/train/good/0761.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/bad/096.JPG#2",
+  "cls": "pcb1",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "On the left ultrasonic transducer",
+   "B": "On the center electronic component",
+   "C": "On the top center area of the blue PCB",
+   "D": "On the right ultrasonic transducer"
+  },
+  "answer": "C",
+  "defective": true,
+  "image": "mmad/VisA/pcb1/test/bad/096.JPG",
+  "mask_path": "mmad/VisA/pcb1/ground_truth/bad/096.png",
+  "ref_path": "mmad/VisA/pcb1/train/good/0769.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/bad/097.JPG#2",
+  "cls": "cashew",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "On the surface",
+   "B": "At the edge",
+   "C": "Centrally located",
+   "D": "At the bottom"
+  },
+  "answer": "C",
+  "defective": true,
+  "image": "mmad/VisA/cashew/test/bad/097.JPG",
+  "mask_path": "mmad/VisA/cashew/ground_truth/bad/097.png",
+  "ref_path": "mmad/VisA/cashew/train/good/479.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/bad/042.JPG#2",
+  "cls": "capsules",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "Evenly distributed",
+   "B": "Center right",
+   "C": "Bottom right",
+   "D": "Top left"
+  },
+  "answer": "B",
+  "defective": true,
+  "image": "mmad/VisA/capsules/test/bad/042.JPG",
+  "mask_path": "mmad/VisA/capsules/ground_truth/bad/042.png",
+  "ref_path": "mmad/VisA/capsules/train/good/407.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/bad/060.JPG#2",
+  "cls": "capsules",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "On the side of the capsule",
+   "B": "On the top of the capsule",
+   "C": "On the center of the capsule",
+   "D": "On the bottom of the capsule"
+  },
+  "answer": "B",
+  "defective": true,
+  "image": "mmad/VisA/capsules/test/bad/060.JPG",
+  "mask_path": "mmad/VisA/capsules/ground_truth/bad/060.png",
+  "ref_path": "mmad/VisA/capsules/train/good/597.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/bad/032.JPG#2",
+  "cls": "cashew",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "On the top",
+   "B": "On the bottom",
+   "C": "In the center",
+   "D": "On the edge"
+  },
+  "answer": "C",
+  "defective": true,
+  "image": "mmad/VisA/cashew/test/bad/032.JPG",
+  "mask_path": "mmad/VisA/cashew/ground_truth/bad/032.png",
+  "ref_path": "mmad/VisA/cashew/train/good/479.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/bad/055.JPG#2",
+  "cls": "pcb1",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "On the bottom of the PCB",
+   "B": "On the left side of the PCB",
+   "C": "On the right side of the PCB",
+   "D": "In the center of the PCB"
+  },
+  "answer": "B",
+  "defective": true,
+  "image": "mmad/VisA/pcb1/test/bad/055.JPG",
+  "mask_path": "mmad/VisA/pcb1/ground_truth/bad/055.png",
+  "ref_path": "mmad/VisA/pcb1/train/good/0783.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/bad/088.JPG#2",
+  "cls": "pcb1",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "On the top of the module",
+   "B": "On the left side of the module",
+   "C": "In the central area of the board",
+   "D": "On the bottom of the module"
+  },
+  "answer": "C",
+  "defective": true,
+  "image": "mmad/VisA/pcb1/test/bad/088.JPG",
+  "mask_path": "mmad/VisA/pcb1/ground_truth/bad/088.png",
+  "ref_path": "mmad/VisA/pcb1/train/good/0913.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/bad/082.JPG#2",
+  "cls": "pcb1",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "Bottom center",
+   "B": "Top left corner",
+   "C": "Top center, above left ultrasonic transducer",
+   "D": "Bottom right corner"
+  },
+  "answer": "C",
+  "defective": true,
+  "image": "mmad/VisA/pcb1/test/bad/082.JPG",
+  "mask_path": "mmad/VisA/pcb1/ground_truth/bad/082.png",
+  "ref_path": "mmad/VisA/pcb1/train/good/0108.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/bad/035.JPG#2",
+  "cls": "pcb1",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "On the left side of the PCB",
+   "B": "On the bottom edge of the PCB",
+   "C": "On the right side of the PCB",
+   "D": "At the center of the PCB, between the two transducers"
+  },
+  "answer": "D",
+  "defective": true,
+  "image": "mmad/VisA/pcb1/test/bad/035.JPG",
+  "mask_path": "mmad/VisA/pcb1/ground_truth/bad/035.png",
+  "ref_path": "mmad/VisA/pcb1/train/good/0703.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/bad/046.JPG#2",
+  "cls": "cashew",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "At the top",
+   "B": "On the edge",
+   "C": "At the bottom",
+   "D": "At the center"
+  },
+  "answer": "D",
+  "defective": true,
+  "image": "mmad/VisA/cashew/test/bad/046.JPG",
+  "mask_path": "mmad/VisA/cashew/ground_truth/bad/046.png",
+  "ref_path": "mmad/VisA/cashew/train/good/464.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/bad/019.JPG#2",
+  "cls": "capsules",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "Top center",
+   "B": "Bottom left",
+   "C": "Bottom right",
+   "D": "Top left"
+  },
+  "answer": "A",
+  "defective": true,
+  "image": "mmad/VisA/capsules/test/bad/019.JPG",
+  "mask_path": "mmad/VisA/capsules/ground_truth/bad/019.png",
+  "ref_path": "mmad/VisA/capsules/train/good/530.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/bad/062.JPG#2",
+  "cls": "pcb1",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "On the 'R' transducer",
+   "B": "At the edge of the PCB",
+   "C": "On the 'T' transducer",
+   "D": "Near the capacitor"
+  },
+  "answer": "D",
+  "defective": true,
+  "image": "mmad/VisA/pcb1/test/bad/062.JPG",
+  "mask_path": "mmad/VisA/pcb1/ground_truth/bad/062.png",
+  "ref_path": "mmad/VisA/pcb1/train/good/0791.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/bad/048.JPG#2",
+  "cls": "pcb1",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "Top right of the PCB",
+   "B": "Bottom center of the PCB",
+   "C": "Top center of the PCB",
+   "D": "Bottom left of the PCB"
+  },
+  "answer": "B",
+  "defective": true,
+  "image": "mmad/VisA/pcb1/test/bad/048.JPG",
+  "mask_path": "mmad/VisA/pcb1/ground_truth/bad/048.png",
+  "ref_path": "mmad/VisA/pcb1/train/good/0766.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/bad/072.JPG#2",
+  "cls": "pcb1",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "Right side of the module",
+   "B": "Bottom center of the module",
+   "C": "Left side of the module",
+   "D": "Top center of the module"
+  },
+  "answer": "B",
+  "defective": true,
+  "image": "mmad/VisA/pcb1/test/bad/072.JPG",
+  "mask_path": "mmad/VisA/pcb1/ground_truth/bad/072.png",
+  "ref_path": "mmad/VisA/pcb1/train/good/0740.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/bad/076.JPG#2",
+  "cls": "pcb1",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "Near the bottom edge of the sensor board",
+   "B": "On one of the transducer components",
+   "C": "At the center of the sensor board",
+   "D": "Near the top of the sensor board"
+  },
+  "answer": "A",
+  "defective": true,
+  "image": "mmad/VisA/pcb1/test/bad/076.JPG",
+  "mask_path": "mmad/VisA/pcb1/ground_truth/bad/076.png",
+  "ref_path": "mmad/VisA/pcb1/train/good/0625.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/bad/094.JPG#2",
+  "cls": "cashew",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "On the right side",
+   "B": "On the left side",
+   "C": "At the top",
+   "D": "Centrally located"
+  },
+  "answer": "D",
+  "defective": true,
+  "image": "mmad/VisA/cashew/test/bad/094.JPG",
+  "mask_path": "mmad/VisA/cashew/ground_truth/bad/094.png",
+  "ref_path": "mmad/VisA/cashew/train/good/483.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/bad/027.JPG#2",
+  "cls": "capsules",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "At the top of the image.",
+   "B": "On the right side of the image.",
+   "C": "On the left side of the image.",
+   "D": "Towards the center of the image."
+  },
+  "answer": "D",
+  "defective": true,
+  "image": "mmad/VisA/capsules/test/bad/027.JPG",
+  "mask_path": "mmad/VisA/capsules/ground_truth/bad/027.png",
+  "ref_path": "mmad/VisA/capsules/train/good/530.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/bad/060.JPG#2",
+  "cls": "cashew",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "Around the center of the nut",
+   "B": "At the bottom of the nut",
+   "C": "Evenly distributed across the surface",
+   "D": "Near the top edge in the center-right area"
+  },
+  "answer": "A",
+  "defective": true,
+  "image": "mmad/VisA/cashew/test/bad/060.JPG",
+  "mask_path": "mmad/VisA/cashew/ground_truth/bad/060.png",
+  "ref_path": "mmad/VisA/cashew/train/good/495.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/bad/086.JPG#2",
+  "cls": "capsules",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "Top left",
+   "B": "Center",
+   "C": "Evenly distributed",
+   "D": "Bottom right"
+  },
+  "answer": "A",
+  "defective": true,
+  "image": "mmad/VisA/capsules/test/bad/086.JPG",
+  "mask_path": "mmad/VisA/capsules/ground_truth/bad/086.png",
+  "ref_path": "mmad/VisA/capsules/train/good/447.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/bad/084.JPG#2",
+  "cls": "cashew",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "On the right side",
+   "B": "At the bottom",
+   "C": "On the left side",
+   "D": "At the top"
+  },
+  "answer": "A",
+  "defective": true,
+  "image": "mmad/VisA/cashew/test/bad/084.JPG",
+  "mask_path": "mmad/VisA/cashew/ground_truth/bad/084.png",
+  "ref_path": "mmad/VisA/cashew/train/good/478.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/bad/025.JPG#2",
+  "cls": "capsules",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "Top left",
+   "B": "Center left",
+   "C": "Top right",
+   "D": "Bottom right"
+  },
+  "answer": "B",
+  "defective": true,
+  "image": "mmad/VisA/capsules/test/bad/025.JPG",
+  "mask_path": "mmad/VisA/capsules/ground_truth/bad/025.png",
+  "ref_path": "mmad/VisA/capsules/train/good/413.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/bad/002.JPG#2",
+  "cls": "pcb1",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "Bottom right corner",
+   "B": "Top left corner",
+   "C": "Top center",
+   "D": "Bottom center"
+  },
+  "answer": "D",
+  "defective": true,
+  "image": "mmad/VisA/pcb1/test/bad/002.JPG",
+  "mask_path": "mmad/VisA/pcb1/ground_truth/bad/002.png",
+  "ref_path": "mmad/VisA/pcb1/train/good/0666.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/bad/007.JPG#2",
+  "cls": "cashew",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "On the edge",
+   "B": "On the bottom",
+   "C": "At the tip",
+   "D": "On the surface"
+  },
+  "answer": "D",
+  "defective": true,
+  "image": "mmad/VisA/cashew/test/bad/007.JPG",
+  "mask_path": "mmad/VisA/cashew/ground_truth/bad/007.png",
+  "ref_path": "mmad/VisA/cashew/train/good/492.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/bad/061.JPG#2",
+  "cls": "cashew",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "Near the center",
+   "B": "Scattered throughout",
+   "C": "On the top surface",
+   "D": "Near the edges"
+  },
+  "answer": "A",
+  "defective": true,
+  "image": "mmad/VisA/cashew/test/bad/061.JPG",
+  "mask_path": "mmad/VisA/cashew/ground_truth/bad/061.png",
+  "ref_path": "mmad/VisA/cashew/train/good/486.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/bad/090.JPG#2",
+  "cls": "capsules",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "Evenly distributed throughout the image.",
+   "B": "Both A and B.",
+   "C": "Closer to the bottom right side of the image.",
+   "D": "Towards the center of the image."
+  },
+  "answer": "B",
+  "defective": true,
+  "image": "mmad/VisA/capsules/test/bad/090.JPG",
+  "mask_path": "mmad/VisA/capsules/ground_truth/bad/090.png",
+  "ref_path": "mmad/VisA/capsules/train/good/408.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/bad/008.JPG#2",
+  "cls": "cashew",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "At the bottom of the cashew nut",
+   "B": "On the top of the cashew nut",
+   "C": "On the edge of the cashew nut",
+   "D": "At the center of the cashew nut"
+  },
+  "answer": "D",
+  "defective": true,
+  "image": "mmad/VisA/cashew/test/bad/008.JPG",
+  "mask_path": "mmad/VisA/cashew/ground_truth/bad/008.png",
+  "ref_path": "mmad/VisA/cashew/train/good/493.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/bad/093.JPG#2",
+  "cls": "cashew",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "Near the edges",
+   "B": "On the left side",
+   "C": "At the center",
+   "D": "On the right side"
+  },
+  "answer": "B",
+  "defective": true,
+  "image": "mmad/VisA/cashew/test/bad/093.JPG",
+  "mask_path": "mmad/VisA/cashew/ground_truth/bad/093.png",
+  "ref_path": "mmad/VisA/cashew/train/good/492.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/bad/048.JPG#2",
+  "cls": "capsules",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "At the bottom of the image",
+   "B": "At the top of the image",
+   "C": "At the center of the image",
+   "D": "On the left side of the image"
+  },
+  "answer": "C",
+  "defective": true,
+  "image": "mmad/VisA/capsules/test/bad/048.JPG",
+  "mask_path": "mmad/VisA/capsules/ground_truth/bad/048.png",
+  "ref_path": "mmad/VisA/capsules/train/good/391.JPG"
+ },
+ {
+  "id": "VisA/cashew/test/bad/048.JPG#2",
+  "cls": "cashew",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "On the top surface",
+   "B": "On the left side",
+   "C": "On the bottom surface",
+   "D": "On the right side"
+  },
+  "answer": "B",
+  "defective": true,
+  "image": "mmad/VisA/cashew/test/bad/048.JPG",
+  "mask_path": "mmad/VisA/cashew/ground_truth/bad/048.png",
+  "ref_path": "mmad/VisA/cashew/train/good/462.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/bad/067.JPG#2",
+  "cls": "capsules",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "Scattered throughout",
+   "B": "Bottom left",
+   "C": "Top center",
+   "D": "Middle right"
+  },
+  "answer": "C",
+  "defective": true,
+  "image": "mmad/VisA/capsules/test/bad/067.JPG",
+  "mask_path": "mmad/VisA/capsules/ground_truth/bad/067.png",
+  "ref_path": "mmad/VisA/capsules/train/good/445.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/bad/005.JPG#2",
+  "cls": "pcb1",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "Top right",
+   "B": "Bottom center",
+   "C": "Top center",
+   "D": "Bottom left"
+  },
+  "answer": "B",
+  "defective": true,
+  "image": "mmad/VisA/pcb1/test/bad/005.JPG",
+  "mask_path": "mmad/VisA/pcb1/ground_truth/bad/005.png",
+  "ref_path": "mmad/VisA/pcb1/train/good/0776.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/bad/079.JPG#2",
+  "cls": "pcb1",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "Top center",
+   "B": "Bottom center",
+   "C": "Bottom right corner",
+   "D": "Top left corner"
+  },
+  "answer": "A",
+  "defective": true,
+  "image": "mmad/VisA/pcb1/test/bad/079.JPG",
+  "mask_path": "mmad/VisA/pcb1/ground_truth/bad/079.png",
+  "ref_path": "mmad/VisA/pcb1/train/good/0772.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/bad/034.JPG#2",
+  "cls": "capsules",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "Inside the capsule",
+   "B": "Across multiple capsules",
+   "C": "On the surface",
+   "D": "At the edges"
+  },
+  "answer": "A",
+  "defective": true,
+  "image": "mmad/VisA/capsules/test/bad/034.JPG",
+  "mask_path": "mmad/VisA/capsules/ground_truth/bad/034.png",
+  "ref_path": "mmad/VisA/capsules/train/good/555.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/bad/029.JPG#2",
+  "cls": "pcb1",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "At the top of the module.",
+   "B": "At the bottom of the module.",
+   "C": "In the center of the module, below the integrated circuit.",
+   "D": "On the left side of the module."
+  },
+  "answer": "C",
+  "defective": true,
+  "image": "mmad/VisA/pcb1/test/bad/029.JPG",
+  "mask_path": "mmad/VisA/pcb1/ground_truth/bad/029.png",
+  "ref_path": "mmad/VisA/pcb1/train/good/0714.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/bad/030.JPG#2",
+  "cls": "capsules",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "Bottom right corner",
+   "B": "Center",
+   "C": "Top left quadrant",
+   "D": "Scattered throughout"
+  },
+  "answer": "C",
+  "defective": true,
+  "image": "mmad/VisA/capsules/test/bad/030.JPG",
+  "mask_path": "mmad/VisA/capsules/ground_truth/bad/030.png",
+  "ref_path": "mmad/VisA/capsules/train/good/391.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/bad/098.JPG#2",
+  "cls": "pcb1",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "On the top of the central component",
+   "B": "On the bottom of the PCB",
+   "C": "In the center of the PCB",
+   "D": "On the edge of the PCB"
+  },
+  "answer": "C",
+  "defective": true,
+  "image": "mmad/VisA/pcb1/test/bad/098.JPG",
+  "mask_path": "mmad/VisA/pcb1/ground_truth/bad/098.png",
+  "ref_path": "mmad/VisA/pcb1/train/good/0806.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/bad/052.JPG#2",
+  "cls": "pcb1",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "On the right side of the board",
+   "B": "On the left side of the board",
+   "C": "On the bottom edge of the board",
+   "D": "On the top of the board"
+  },
+  "answer": "C",
+  "defective": true,
+  "image": "mmad/VisA/pcb1/test/bad/052.JPG",
+  "mask_path": "mmad/VisA/pcb1/ground_truth/bad/052.png",
+  "ref_path": "mmad/VisA/pcb1/train/good/0773.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/bad/010.JPG#2",
+  "cls": "capsules",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "Top left",
+   "B": "Center",
+   "C": "Top right",
+   "D": "Bottom right"
+  },
+  "answer": "B",
+  "defective": true,
+  "image": "mmad/VisA/capsules/test/bad/010.JPG",
+  "mask_path": "mmad/VisA/capsules/ground_truth/bad/010.png",
+  "ref_path": "mmad/VisA/capsules/train/good/509.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/bad/061.JPG#2",
+  "cls": "pcb1",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "On the connector pins",
+   "B": "On the central oscillator component",
+   "C": "On the transducer components",
+   "D": "On the PCB surface"
+  },
+  "answer": "B",
+  "defective": true,
+  "image": "mmad/VisA/pcb1/test/bad/061.JPG",
+  "mask_path": "mmad/VisA/pcb1/ground_truth/bad/061.png",
+  "ref_path": "mmad/VisA/pcb1/train/good/0761.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/bad/061.JPG#2",
+  "cls": "capsules",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "Center",
+   "B": "Bottom right",
+   "C": "Scattered throughout",
+   "D": "Top left"
+  },
+  "answer": "D",
+  "defective": true,
+  "image": "mmad/VisA/capsules/test/bad/061.JPG",
+  "mask_path": "mmad/VisA/capsules/ground_truth/bad/061.png",
+  "ref_path": "mmad/VisA/capsules/train/good/578.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/bad/008.JPG#2",
+  "cls": "pcb1",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "On the right side of the module",
+   "B": "On the top of the module",
+   "C": "At the bottom center of the module",
+   "D": "On the left side of the module"
+  },
+  "answer": "C",
+  "defective": true,
+  "image": "mmad/VisA/pcb1/test/bad/008.JPG",
+  "mask_path": "mmad/VisA/pcb1/ground_truth/bad/008.png",
+  "ref_path": "mmad/VisA/pcb1/train/good/0711.JPG"
+ },
+ {
+  "id": "VisA/pcb1/test/bad/054.JPG#2",
+  "cls": "pcb1",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "At the bottom edge of the PCB",
+   "B": "Near the center right of the module",
+   "C": "Near the center left of the module",
+   "D": "At the top of the module"
+  },
+  "answer": "B",
+  "defective": true,
+  "image": "mmad/VisA/pcb1/test/bad/054.JPG",
+  "mask_path": "mmad/VisA/pcb1/ground_truth/bad/054.png",
+  "ref_path": "mmad/VisA/pcb1/train/good/0745.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/bad/084.JPG#1",
+  "cls": "capsules",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "Top right",
+   "B": "Bottom left",
+   "C": "Top left",
+   "D": "Center"
+  },
+  "answer": "C",
+  "defective": true,
+  "image": "mmad/VisA/capsules/test/bad/084.JPG",
+  "mask_path": "mmad/VisA/capsules/ground_truth/bad/084.png",
+  "ref_path": "mmad/VisA/capsules/train/good/529.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/bad/065.JPG#2",
+  "cls": "capsules",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "Bottom center",
+   "B": "Top right",
+   "C": "Middle right",
+   "D": "Top left"
+  },
+  "answer": "A",
+  "defective": true,
+  "image": "mmad/VisA/capsules/test/bad/065.JPG",
+  "mask_path": "mmad/VisA/capsules/ground_truth/bad/065.png",
+  "ref_path": "mmad/VisA/capsules/train/good/596.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/bad/064.JPG#2",
+  "cls": "capsules",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "In the middle of the image",
+   "B": "At the bottom right of the image",
+   "C": "At the top left of the image",
+   "D": "Scattered throughout the image"
+  },
+  "answer": "C",
+  "defective": true,
+  "image": "mmad/VisA/capsules/test/bad/064.JPG",
+  "mask_path": "mmad/VisA/capsules/ground_truth/bad/064.png",
+  "ref_path": "mmad/VisA/capsules/train/good/451.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/bad/043.JPG#2",
+  "cls": "capsules",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "Top left",
+   "B": "Middle",
+   "C": "Top right",
+   "D": "Bottom left"
+  },
+  "answer": "D",
+  "defective": true,
+  "image": "mmad/VisA/capsules/test/bad/043.JPG",
+  "mask_path": "mmad/VisA/capsules/ground_truth/bad/043.png",
+  "ref_path": "mmad/VisA/capsules/train/good/450.JPG"
+ },
+ {
+  "id": "VisA/capsules/test/bad/029.JPG#2",
+  "cls": "capsules",
+  "subtask": "Defect Localization",
+  "question": "There is a defect in the object. Where is the defect?",
+  "options": {
+   "A": "Inside the capsule",
+   "B": "On the surface",
+   "C": "At the edge",
+   "D": "On the bottom"
+  },
+  "answer": "A",
+  "defective": true,
+  "image": "mmad/VisA/capsules/test/bad/029.JPG",
+  "mask_path": "mmad/VisA/capsules/ground_truth/bad/029.png",
+  "ref_path": "mmad/VisA/capsules/train/good/574.JPG"
+ }
+]
