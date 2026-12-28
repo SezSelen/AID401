@@ -1,0 +1,32 @@
+% Owner: C (condensed from the long version)
+\section{Introduction}
+\label{sec:intro}
+
+In visual inspection a camera looks at every manufactured part and the system decides whether the
+part is defective and where the defect is. Memory-bank anomaly detectors such as
+PatchCore~\citep{roth2022patchcore} are trained only on defect-free parts and produce a pixel-level
+heatmap. They are good at \emph{finding something unusual}, but they cannot explain what they found
+or answer questions. Vision-language models (VLMs) have the opposite profile: they answer free-form
+questions, but they are not trained for fine-grained industrial defects and often miss small ones.
+
+A natural idea is to give the VLM the detector as a \emph{tool}. The MMAD
+benchmark~\citep{jiang2025mmad} tested this, and handing an anomaly map to the model did not
+reliably improve its answers. A heatmap passed on without a check carries its errors into the
+answer: false alarms on normal structure, regions that miss the defect, and silence on small
+defects. We therefore ask \emph{when an agent should trust its tool}, and build a
+\emph{trust-gated inspector}: a VLM (Qwen3-VL-4B; \citealp{qwen3vl}) answers MMAD questions about
+VisA parts~\citep{zou2022visa}, may call a PatchCore heatmap, and uses a proposed region only after
+a zoomed comparison with a defect-free reference part confirms it.
+
+\paragraph{Related work.} PatchCore~\citep{roth2022patchcore} is a standard training-free baseline
+for unsupervised industrial anomaly detection. Multimodal approaches range from models fine-tuned
+for the task, such as AnomalyGPT~\citep{gu2024anomalygpt}, to general VLMs evaluated zero-shot on
+MMAD~\citep{jiang2025mmad}. Tool-using agents such as ReAct~\citep{yao2023react} usually assume
+that tool outputs are correct; we study a tool that is useful but unreliable.
+
+\paragraph{Contributions.} (1) An agent with an explicit perceive--act--check--stop loop that
+verifies every uncertain heatmap region against a normal reference before trusting it.
+(2) A controlled comparison on 300 MMAD/VisA questions against single-pass and text-only baselines,
+with ablations of heatmap use (never / always / gated), step budget and the reference image, tested
+per question with McNemar's test. (3) An honest negative result: the heatmap and the reference
+explain the gain, the gate does not add to it, and the main remaining error is a silent tool.

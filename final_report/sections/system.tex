@@ -1,0 +1,91 @@
+% Owners: B (tools, calibration) and C (agent loop, baselines). Condensed from tools.tex and method.tex.
+\section{System design}
+\label{sec:method}
+
+\subsection{Components}
+\textbf{VLM.} Qwen3-VL-4B-Instruct~\citep{qwen3vl}, run locally on one Colab T4 GPU with greedy
+decoding (temperature 0) and seed 42. Images are downscaled to at most $768\times768$ pixels, and
+every response is cached on disk by model, prompt and image hash. The option letter is parsed
+case-sensitively, so the article ``a'' is never read as option A.
+
+\textbf{Anomaly heatmap.} A compact PatchCore~\citep{roth2022patchcore} re-implementation per
+category: WideResNet-50 features (layers 2 and 3), a memory bank of 10{,}000 coreset patches from
+300 \texttt{train/good} images, and nearest-neighbour distance as the patch score. Maps are
+normalised with 50 held-out normal images so that 0.5 marks the upper end of normal variation; the
+image score $s$ is the maximum of the map $H\in[0,1]$. Table~\ref{tab:tool} shows the tool on its
+own: reliable on \texttt{pcb1} and \texttt{cashew}, weak on \texttt{capsules}, where each image shows
+many small translucent objects. Its dominant failure is \emph{silence}: it rarely fires on normal
+parts but proposes no region for 73\% of defective capsules.
+
+\begin{table}[t]
+\centering\footnotesize
+\begin{tabular}{lccccc}
+\toprule
+Category & Image AUROC & Pixel AUROC & False alarm & Missed & Correct location \\
+\midrule
+\texttt{pcb1}     & 0.967 & 0.996 & 0.080 & 0.07 & 0.90 \\
+\texttt{cashew}   & 0.980 & 0.985 & 0.000 & 0.23 & 0.70 \\
+\texttt{capsules} & 0.738 & 0.980 & 0.017 & 0.73 & 0.27 \\
+\bottomrule
+\end{tabular}
+\caption{PatchCore alone on the test images (no VLM). AUROCs use all images; the last three columns
+use $\tau_h=0.60$: false alarm is the share of normal images with a proposed region, missed and
+correct location are shares of defective images.}
+\label{tab:tool}
+\end{table}
+
+\textbf{Regions, zoom, reference.} The 8-connected components of $H \ge \tau_h$ are ranked by their
+peak $p_i$ and the top $k=3$ boxes $r_i$ are returned. A zoom $Z(I,r)$ crops a box with 15\% context
+and enlarges it $2\times$. The normal reference $R$ is resized to the size of $I$, so that $Z(R,r)$
+shows the same area of a defect-free part.
+
+\subsection{The trust-gated loop}
+\begin{figure}[t]
+\centering\small
+\fbox{\parbox{0.17\linewidth}{\centering\textbf{Perceive}\\ heatmap $H$, score $s$}}
+$\rightarrow$
+\fbox{\parbox{0.22\linewidth}{\centering\textbf{Act}\\ next region $r_i$; zoom $Z(I,r_i)$, $Z(R,r_i)$}}
+$\rightarrow$
+\fbox{\parbox{0.22\linewidth}{\centering\textbf{Check (gate)}\\ real defect not in the reference?}}
+$\rightarrow$
+\fbox{\parbox{0.2\linewidth}{\centering\textbf{Stop?}\\ no: next region; yes: answer}}
+\caption{The agent loop. The heatmap only \emph{proposes} regions; a region enters the answer only
+if it is confident enough or the zoomed comparison with a normal reference confirms it.}
+\label{fig:loop}
+\end{figure}
+
+Figure~\ref{fig:loop} shows the loop. \textbf{Perceive:} compute $H$ and $s$. \textbf{Act:} visit
+regions $r_1, r_2,\dots$ in order of their peak and build three images: the full image, the zoomed
+crop $Z(I,r_i)$ and the reference crop $Z(R,r_i)$. \textbf{Check:} a region is accepted if
+\[
+  \textit{accept}(r_i) = \big[p_i \ge \tau_g\big] \;\lor\;
+  \big[\mathrm{VLM}\big(I, Z(I,r_i), Z(R,r_i)\big) = \textrm{YES}\big].
+\]
+The VLM is asked whether the zoomed region shows a real defect (crack, scratch, hole, missing piece,
+contamination, deformation, discoloration) that is \emph{not} present in the reference; the prompt
+names normal structure, small misalignment and reflections as non-defects, and any answer that is
+not clearly ``yes'' counts as a rejection. \textbf{Stop:} the search ends when (S1) $s < \tau_h$ or no
+region remains, (S2) two consecutive regions are accepted, or (S3) the budget of $B=3$ checked
+regions is used. \textbf{Answer:} one final VLM call answers the original question on the full image
+with the single-pass prompt plus one tool note, either the first accepted region described in words
+and image percentages (``top-left area, x 10--25\%, y 5--40\%'') or that no verified region was
+found. The VLM can still overrule the note. A question therefore costs between 1 and $B+1=4$ VLM
+calls, and every step (box, peak, raw VLM answer, gate decision, stop reason) is logged to a trace.
+
+\paragraph{Calibration.} Both thresholds are set on the validation split only. $\tau_h$ is chosen by
+\emph{localisation F1} (recall of defects covered by a box, precision of boxes that cover a defect),
+counting a box as a hit only if it covers at most 15\% of the image, since merged boxes at low
+thresholds ``hit'' everything; image-level F1 was rejected because most validation images are
+defective and it always picks the lowest threshold. The sweep peaks at $\tau_h=0.60$ (localisation
+F1 0.79, box precision 0.94, no box on any normal validation image). For $\tau_g \in \{0.70, 0.80,
+0.90, 1.01\}$ validation accuracy was identical (0.80), so the fewest-calls rule gives
+$\tau_g=0.70$: regions with a peak of at least 0.70 skip the VLM check.
+
+\subsection{Baselines and ablations}
+All methods use the same VLM, decoding and test questions. \textbf{Blind} gives the question
+without the image. \textbf{Single-pass} is one VLM call with the test image and the question
+(zero-shot). The ablations change exactly one setting of the gated agent ($B=3$, with reference):
+\emph{heatmap always} accepts the top region without a check (no gate, the MMAD-style use of the
+tool); \emph{heatmap never} zoom-checks the four image quadrants instead of heatmap regions;
+\emph{budget 1} checks one region; \emph{no reference} runs the check on the zoomed crop alone.
+As an upper bound we also replace the heatmap by the ground-truth mask (\emph{oracle tool}).

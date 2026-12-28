@@ -1,0 +1,45 @@
+% Owners: all (new section). Draft for team review.
+\section{Discussion}
+\label{sec:discussion}
+
+\paragraph{What helps.} The gain over a single-pass VLM comes from \emph{where} the agent looks.
+Single-pass answers ``no defect'' for most defective parts; a region from the heatmap, described in
+words in the final prompt, is enough to change that, and it also tells the model where the defect
+lies, which is why localization improves (66.7\% to 78.0\%). Zooming alone is not a substitute:
+looking at image quadrants helps detection but loses the global context that localization questions
+need, and it costs almost five calls per question. The normal reference is the second ingredient:
+without it the check has nothing to compare against and accuracy drops by 7.7 points.
+
+\paragraph{Why the gate does not help here.} The gate is useful only if the tool often proposes wrong
+regions that the VLM can recognise. Neither condition held. At the calibrated $\tau_h$ PatchCore
+almost never fires on normal parts (no box on any normal validation image), and regions with a high
+peak bypass the check by design ($\tau_g=0.70$). Among the checked regions, the VLM was too willing to
+call low-contrast texture a defect (21 false accepts) and rejected some real defects when the
+reference crop was not aligned with the test part (9 false rejects). With the oracle tool the VLM
+check rejects 8\% of \emph{true} defect regions. In short, the tool was more reliable than the
+checker. A gate may pay off with a noisier tool or harder categories, which we did not test.
+
+\paragraph{Where the errors are.} The dominant failure is a \emph{silent} tool, not a wrong one. On
+\texttt{capsules}, where each image shows about twenty translucent objects and small defects have a
+median area of 0.04\% of the image, the heatmap misses 73\% of defective parts (image AUROC 0.738), so the agent
+falls back to the VLM's own answer and gains almost nothing. The oracle tool reaches 95.3\%, so most
+of the gap between our agent (76.7\%) and this upper bound lies in the tool's recall, not in the
+agent's reasoning. A natural next step is to treat ``no region'' as uncertain rather than normal, for
+example by lowering $\tau_h$ for categories with a weak tool or zooming into a grid only when the
+heatmap is silent.
+
+\paragraph{Cost.} All runs use an open model on a free Colab T4 GPU, so the API cost is \$0. A full
+300-question agent run took about 10 minutes, and the cached tool and VLM outputs make reruns free.
+The gated agent needs 1.34 calls per question, against 1.00 for single-pass and 4.78 for zooming
+without the heatmap.
+
+\section{Limitations}
+\label{sec:limitations}
+The test set has 300 questions from three categories, so differences of a few points lie within the
+confidence intervals; we rely on paired tests, and the gate result ($p=0.06$, 5 disagreements) is
+inconclusive rather than a proof that a gate never helps. Greedy decoding on a fixed subset makes
+repeated seeds identical, so we report bootstrap intervals instead of seed variance. AUROC is
+computed from hard answers. The thresholds were calibrated on only 50 validation questions, which
+could not separate the gate settings. We use one 4B VLM and one anomaly tool; MMAD's questions were
+written by GPT-4V and cover only two of its subtasks here, and the reference is a single similar
+template that is not always aligned with the test part.

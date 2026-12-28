@@ -1,0 +1,28 @@
+% Owner: A (condensed from data.tex)
+\section{Problem and data}
+\label{sec:data}
+
+\paragraph{Task.} Each item is an MMAD multiple-choice question about one VisA image $I$ of
+category $c$, with lettered options and one correct letter. We use two subtasks:
+\emph{anomaly discrimination} (AD; ``Is there any defect in the object?'', Yes/No) and
+\emph{defect localization} (DL; ``Where is the defect?'', a textual location). Every method returns
+one letter; methods that localize also return a box $[x_1,y_1,x_2,y_2]$ in original pixel
+coordinates, which is scored against the ground-truth mask. MMAD also lists similar defect-free
+\emph{template} images for every test image; as in its 1-shot setting, we use the first one as the
+normal reference. MMAD's questions were generated with GPT-4V, so we evaluate an open model from a
+different family.
+
+\paragraph{Subset.} We restrict the study to three VisA categories with different defect types,
+\texttt{pcb1} (electronics), \texttt{capsules} (many small objects) and \texttt{cashew} (food,
+irregular texture). From their AD and DL questions we draw 300 test and 50 validation questions,
+stratified by (category, subtask) with 50 test questions per cell. The split is
+\emph{image-disjoint} (seed 42): both questions of an image fall on the same side. Validation is
+used only to calibrate the two thresholds; every reported number is on the test set.
+
+\paragraph{Leakage.} PatchCore is fitted only on VisA \texttt{train/good} images. Because MMAD images
+are copies of VisA images, we compare the 3{,}791 training images of the three categories with the
+242 distinct evaluation images by MD5 content hash: \textbf{none} are shared. File names are not a
+reliable check, since 108 (category, name) pairs collide although their contents differ. Normal
+references come from the training split; they are defect-free inputs and carry no test labels.
+For the error analysis, defective test images are split into three equal-count bins by the share of
+mask pixels (small, medium, large).

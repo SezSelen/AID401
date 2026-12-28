@@ -1,0 +1,87 @@
+% Owner: A (condensed from the long version). Numbers: results/results_all.csv, results/ablations_mcnemar.csv.
+\section{Evaluation}
+\label{sec:evaluation}
+
+\paragraph{Metrics.} MCQ accuracy per subtask and overall (an unparsable answer is wrong);
+image-level AUROC for AD with ``defective'' as positive class, computed from hard yes/no answers and
+therefore equal to balanced accuracy; \emph{mask hit}, the share of defective images whose returned
+box covers at least one ground-truth defect pixel; and the average number of VLM calls as cost.
+We report 95\% bootstrap intervals (1000 resamples). Since all runs answer the same questions,
+differences are tested with the exact McNemar test~\citep{mcnemar1947} on the questions where two
+runs disagree.
+
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcccccccc}
+\toprule
+Run & AD & DL & All [95\% CI] & AUROC & Mask & Calls & $\Delta$ & $p$ \\
+\midrule
+Blind (text only)           & 0.393 & 0.313 & 0.353 & 0.500 & --    & 1.00 & $-41.4$ & -- \\
+Single-pass VLM             & 0.567 & 0.667 & 0.617 [0.56, 0.67] & 0.643 & --    & 1.00 & $-15.0$ & $<$0.001 \\
+\midrule
+Agent, gated (ours)         & 0.753 & 0.780 & 0.767 [0.72, 0.81] & 0.791 & 0.589 & 1.34 & --      & -- \\
+\quad heatmap never         & 0.680 & 0.507 & 0.593 [0.54, 0.65] & 0.721 & 0.369 & 4.78 & $-17.3$ & $<$0.001 \\
+\quad heatmap always (no gate)& 0.767 & 0.800 & \textbf{0.783} [0.74, 0.83] & 0.802 & 0.627 & 1.00 & $+1.7$ & 0.062 \\
+\quad budget 1              & 0.740 & 0.787 & 0.763 [0.71, 0.81] & 0.780 & 0.589 & 1.26 & $-0.3$  & 1.000 \\
+\quad no reference          & 0.653 & 0.727 & 0.690 [0.64, 0.74] & 0.711 & 0.456 & 1.34 & $-7.7$  & $<$0.001 \\
+\midrule
+Oracle tool (GT mask) & 1.000 & 0.907 & 0.953 & -- & 1.000 & 1.00 & & \\
+\bottomrule
+\end{tabular}
+\caption{Results on the 300 test questions (150 AD, 150 DL; seed 42, greedy decoding). Indented rows
+change one setting of the gated agent. AUROC: AD, from hard answers. Mask: mask hit.
+$\Delta$ (points) and $p$: difference to the gated agent and exact
+McNemar test on the same questions. The oracle row is an upper bound, not a method.}
+\label{tab:main}
+\end{table}
+
+\paragraph{Main result.} Table~\ref{tab:main} summarises all runs. Without the image the VLM reaches
+35.3\%, near or below chance (uniform 50\% on AD, 25\% on DL; the most frequent letter gives 50.7\%
+and 26.7\%), so the questions alone do not reveal the answer. Single-pass reaches 61.7\%. The gated
+agent reaches 76.7\%, 15.0 points higher (66 questions fixed, 21 broken, $p<10^{-5}$), on both
+subtasks (AD 75.3\% vs.\ 56.7\%; DL 78.0\% vs.\ 66.7\%, $p=0.012$), at 1.34 VLM calls per question.
+
+\paragraph{Ablations.} (i) \emph{The heatmap is the main source of the gain.} Checking image
+quadrants instead costs 17.3 points ($p<10^{-7}$), almost entirely on localization (50.7\%), and
+needs 4.78 calls per question. (ii) \emph{The gate does not improve on trusting the heatmap.}
+\emph{Heatmap always} is 1.7 points higher with fewer calls; the two runs disagree on 5 questions,
+and on all 5 the ungated agent is right ($p=0.06$). On no question did the gate turn a wrong answer into a right
+one; it only rejected correct regions. This does not support our main hypothesis.
+(iii) \emph{The step budget has no effect} (3 disagreements, $p=1.0$), because the agent usually
+stops after its first region. (iv) \emph{The normal reference matters}: without it accuracy falls by
+7.7 points ($p<10^{-5}$) on both subtasks, and the mask hit drops from 58.9\% to 45.6\%.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.48\linewidth]{../results/figures/ablation_cost.png}\hfill
+\includegraphics[width=0.48\linewidth]{../results/figures/error_by_size.png}
+\caption{Left: accuracy against the average number of VLM calls per question for every run.
+Right: accuracy on defective images by defect size (tertiles of mask area).}
+\label{fig:results}
+\end{figure}
+
+\paragraph{Error analysis.} \emph{Error type.} On the 150 AD questions single-pass is strongly biased
+towards ``no defect'': it misses 65 of 91 defective images (71.4\%) and raises no false alarm. The
+gated agent lowers the miss rate to 38.5\% with 2 false alarms on 59 normal images (3.4\%);
+\emph{heatmap always} gives 36.3\% and the same 2 false alarms. \emph{Defect size}
+(Figure~\ref{fig:results}, right). Single-pass is flat across sizes (51.3\%, 53.2\%, 52.3\%), while
+the gated agent improves in every bin (65.8\%, 68.4\%, 80.2\%), most on large defects, which account
+for 32 of the 66 fixed questions. \emph{Category.} The gain is large on \texttt{pcb1} (58\% to 88\%;
+36 fixed, 6 broken) and \texttt{cashew} (67\% to 81\%) and close to zero on \texttt{capsules}
+(60\% to 61\%; 11 fixed, 10 broken). \emph{Gate decisions.} Classifying every region the gated agent
+visited against the mask, 146 regions were true accepts, 9 false rejects, 21 false accepts and only 4
+true rejects: the gate removed 4 of the 25 regions that missed the defect. On 87 questions about
+defective parts (60 of them \texttt{capsules}) the heatmap proposed no region at all.
+Figure~\ref{fig:gallery} shows one example of each case from the agent's traces.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.82\linewidth]{figures/gallery_report.png}
+\caption{The gated agent on real test images (from its traces). Columns: image with proposed boxes
+(green accepted, red rejected, yellow ground truth), heatmap, zoomed crop and the same crop of the
+normal reference. Rows: a true accept (cashew); a true reject of a background region (pcb1); a
+false accept, where the VLM calls a texture line a defect (pcb1); and a silent tool on a small
+capsules defect, where no region is proposed.}
+\label{fig:gallery}
+\end{figure}
