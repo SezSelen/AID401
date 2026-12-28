@@ -1,0 +1,300 @@
+{"id": "VisA/pcb1/test/good/0027.JPG#0", "method": "agent_never_b3", "pred": "B", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": null}
+{"id": "VisA/pcb1/test/bad/071.JPG#0", "method": "agent_never_b3", "pred": "A", "correct": true, "n_vlm_calls": 3, "chosen_box": [0, 0, 702, 535], "seed": 42, "mask_hit": true}
+{"id": "VisA/pcb1/test/bad/071.JPG#2", "method": "agent_never_b3", "pred": "A", "correct": true, "n_vlm_calls": 3, "chosen_box": [0, 0, 702, 535], "seed": 42, "mask_hit": true}
+{"id": "VisA/pcb1/test/bad/099.JPG#0", "method": "agent_never_b3", "pred": "B", "correct": false, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/pcb1/test/bad/099.JPG#2", "method": "agent_never_b3", "pred": "D", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/pcb1/test/good/0013.JPG#0", "method": "agent_never_b3", "pred": "B", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": null}
+{"id": "VisA/pcb1/test/good/0174.JPG#0", "method": "agent_never_b3", "pred": "B", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": null}
+{"id": "VisA/capsules/test/good/457.JPG#0", "method": "agent_never_b3", "pred": "A", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": null}
+{"id": "VisA/pcb1/test/good/0286.JPG#0", "method": "agent_never_b3", "pred": "A", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": null}
+{"id": "VisA/pcb1/test/good/0871.JPG#0", "method": "agent_never_b3", "pred": "B", "correct": false, "n_vlm_calls": 5, "chosen_box": [702, 0, 1404, 535], "seed": 42, "mask_hit": null}
+{"id": "VisA/capsules/test/good/545.JPG#0", "method": "agent_never_b3", "pred": "A", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": null}
+{"id": "VisA/capsules/test/bad/068.JPG#0", "method": "agent_never_b3", "pred": "B", "correct": false, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/capsules/test/bad/068.JPG#2", "method": "agent_never_b3", "pred": "D", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/capsules/test/bad/088.JPG#0", "method": "agent_never_b3", "pred": "B", "correct": false, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/capsules/test/bad/088.JPG#2", "method": "agent_never_b3", "pred": "A", "correct": false, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/cashew/test/good/482.JPG#0", "method": "agent_never_b3", "pred": "B", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": null}
+{"id": "VisA/capsules/test/bad/053.JPG#0", "method": "agent_never_b3", "pred": "A", "correct": false, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/capsules/test/bad/053.JPG#2", "method": "agent_never_b3", "pred": "A", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/capsules/test/good/288.JPG#0", "method": "agent_never_b3", "pred": "B", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": null}
+{"id": "VisA/capsules/test/bad/096.JPG#0", "method": "agent_never_b3", "pred": "B", "correct": false, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/capsules/test/bad/096.JPG#2", "method": "agent_never_b3", "pred": "D", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/cashew/test/good/239.JPG#0", "method": "agent_never_b3", "pred": "B", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": null}
+{"id": "VisA/cashew/test/bad/070.JPG#0", "method": "agent_never_b3", "pred": "B", "correct": true, "n_vlm_calls": 5, "chosen_box": [0, 0, 637, 588], "seed": 42, "mask_hit": false}
+{"id": "VisA/cashew/test/bad/070.JPG#2", "method": "agent_never_b3", "pred": "A", "correct": false, "n_vlm_calls": 5, "chosen_box": [0, 0, 637, 588], "seed": 42, "mask_hit": false}
+{"id": "VisA/capsules/test/good/208.JPG#0", "method": "agent_never_b3", "pred": "B", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": null}
+{"id": "VisA/capsules/test/good/306.JPG#0", "method": "agent_never_b3", "pred": "A", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": null}
+{"id": "VisA/pcb1/test/bad/007.JPG#0", "method": "agent_never_b3", "pred": "A", "correct": false, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/pcb1/test/bad/007.JPG#2", "method": "agent_never_b3", "pred": "D", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/cashew/test/bad/020.JPG#0", "method": "agent_never_b3", "pred": "A", "correct": true, "n_vlm_calls": 3, "chosen_box": [0, 0, 637, 588], "seed": 42, "mask_hit": false}
+{"id": "VisA/cashew/test/bad/020.JPG#2", "method": "agent_never_b3", "pred": "A", "correct": false, "n_vlm_calls": 3, "chosen_box": [0, 0, 637, 588], "seed": 42, "mask_hit": false}
+{"id": "VisA/cashew/test/bad/040.JPG#0", "method": "agent_never_b3", "pred": "A", "correct": true, "n_vlm_calls": 3, "chosen_box": [0, 0, 637, 588], "seed": 42, "mask_hit": false}
+{"id": "VisA/cashew/test/bad/040.JPG#2", "method": "agent_never_b3", "pred": "A", "correct": false, "n_vlm_calls": 3, "chosen_box": [0, 0, 637, 588], "seed": 42, "mask_hit": false}
+{"id": "VisA/cashew/test/bad/028.JPG#0", "method": "agent_never_b3", "pred": "B", "correct": true, "n_vlm_calls": 3, "chosen_box": [0, 0, 637, 588], "seed": 42, "mask_hit": false}
+{"id": "VisA/cashew/test/bad/028.JPG#2", "method": "agent_never_b3", "pred": "B", "correct": true, "n_vlm_calls": 3, "chosen_box": [0, 0, 637, 588], "seed": 42, "mask_hit": false}
+{"id": "VisA/pcb1/test/good/0469.JPG#0", "method": "agent_never_b3", "pred": "A", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": null}
+{"id": "VisA/capsules/test/good/402.JPG#0", "method": "agent_never_b3", "pred": "A", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": null}
+{"id": "VisA/pcb1/test/bad/024.JPG#0", "method": "agent_never_b3", "pred": "A", "correct": true, "n_vlm_calls": 5, "chosen_box": [702, 535, 1404, 1070], "seed": 42, "mask_hit": true}
+{"id": "VisA/pcb1/test/bad/024.JPG#2", "method": "agent_never_b3", "pred": "D", "correct": true, "n_vlm_calls": 5, "chosen_box": [702, 535, 1404, 1070], "seed": 42, "mask_hit": true}
+{"id": "VisA/capsules/test/bad/050.JPG#0", "method": "agent_never_b3", "pred": "A", "correct": true, "n_vlm_calls": 3, "chosen_box": [0, 0, 750, 500], "seed": 42, "mask_hit": false}
+{"id": "VisA/capsules/test/bad/050.JPG#2", "method": "agent_never_b3", "pred": "A", "correct": false, "n_vlm_calls": 3, "chosen_box": [0, 0, 750, 500], "seed": 42, "mask_hit": false}
+{"id": "VisA/capsules/test/bad/059.JPG#0", "method": "agent_never_b3", "pred": "B", "correct": true, "n_vlm_calls": 5, "chosen_box": [750, 0, 1500, 500], "seed": 42, "mask_hit": true}
+{"id": "VisA/capsules/test/bad/059.JPG#2", "method": "agent_never_b3", "pred": "D", "correct": true, "n_vlm_calls": 5, "chosen_box": [750, 0, 1500, 500], "seed": 42, "mask_hit": true}
+{"id": "VisA/pcb1/test/good/0488.JPG#0", "method": "agent_never_b3", "pred": "A", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": null}
+{"id": "VisA/cashew/test/bad/051.JPG#0", "method": "agent_never_b3", "pred": "B", "correct": true, "n_vlm_calls": 5, "chosen_box": [637, 588, 1274, 1176], "seed": 42, "mask_hit": true}
+{"id": "VisA/cashew/test/bad/051.JPG#2", "method": "agent_never_b3", "pred": "D", "correct": false, "n_vlm_calls": 5, "chosen_box": [637, 588, 1274, 1176], "seed": 42, "mask_hit": true}
+{"id": "VisA/cashew/test/bad/050.JPG#0", "method": "agent_never_b3", "pred": "A", "correct": true, "n_vlm_calls": 5, "chosen_box": [637, 588, 1274, 1176], "seed": 42, "mask_hit": true}
+{"id": "VisA/cashew/test/bad/050.JPG#2", "method": "agent_never_b3", "pred": "C", "correct": false, "n_vlm_calls": 5, "chosen_box": [637, 588, 1274, 1176], "seed": 42, "mask_hit": true}
+{"id": "VisA/pcb1/test/good/0797.JPG#0", "method": "agent_never_b3", "pred": "B", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": null}
+{"id": "VisA/cashew/test/bad/087.JPG#0", "method": "agent_never_b3", "pred": "A", "correct": false, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/cashew/test/bad/087.JPG#2", "method": "agent_never_b3", "pred": "A", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/cashew/test/bad/024.JPG#0", "method": "agent_never_b3", "pred": "A", "correct": true, "n_vlm_calls": 5, "chosen_box": [0, 588, 637, 1176], "seed": 42, "mask_hit": true}
+{"id": "VisA/cashew/test/bad/024.JPG#2", "method": "agent_never_b3", "pred": "D", "correct": false, "n_vlm_calls": 5, "chosen_box": [0, 588, 637, 1176], "seed": 42, "mask_hit": true}
+{"id": "VisA/pcb1/test/good/0215.JPG#0", "method": "agent_never_b3", "pred": "B", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": null}
+{"id": "VisA/cashew/test/bad/091.JPG#0", "method": "agent_never_b3", "pred": "B", "correct": false, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/cashew/test/bad/091.JPG#2", "method": "agent_never_b3", "pred": "C", "correct": false, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/capsules/test/bad/004.JPG#0", "method": "agent_never_b3", "pred": "A", "correct": true, "n_vlm_calls": 5, "chosen_box": [750, 0, 1500, 500], "seed": 42, "mask_hit": true}
+{"id": "VisA/capsules/test/bad/004.JPG#2", "method": "agent_never_b3", "pred": "D", "correct": true, "n_vlm_calls": 5, "chosen_box": [750, 0, 1500, 500], "seed": 42, "mask_hit": true}
+{"id": "VisA/pcb1/test/bad/077.JPG#0", "method": "agent_never_b3", "pred": "B", "correct": true, "n_vlm_calls": 5, "chosen_box": [702, 535, 1404, 1070], "seed": 42, "mask_hit": true}
+{"id": "VisA/pcb1/test/bad/077.JPG#2", "method": "agent_never_b3", "pred": "A", "correct": false, "n_vlm_calls": 5, "chosen_box": [702, 535, 1404, 1070], "seed": 42, "mask_hit": true}
+{"id": "VisA/cashew/test/bad/086.JPG#0", "method": "agent_never_b3", "pred": "B", "correct": true, "n_vlm_calls": 5, "chosen_box": [0, 588, 637, 1176], "seed": 42, "mask_hit": true}
+{"id": "VisA/cashew/test/bad/086.JPG#2", "method": "agent_never_b3", "pred": "A", "correct": true, "n_vlm_calls": 5, "chosen_box": [0, 588, 637, 1176], "seed": 42, "mask_hit": true}
+{"id": "VisA/pcb1/test/bad/000.JPG#0", "method": "agent_never_b3", "pred": "A", "correct": false, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/pcb1/test/bad/000.JPG#2", "method": "agent_never_b3", "pred": "B", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/capsules/test/good/552.JPG#0", "method": "agent_never_b3", "pred": "A", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": null}
+{"id": "VisA/cashew/test/bad/036.JPG#0", "method": "agent_never_b3", "pred": "A", "correct": true, "n_vlm_calls": 5, "chosen_box": [0, 0, 637, 588], "seed": 42, "mask_hit": true}
+{"id": "VisA/cashew/test/bad/036.JPG#2", "method": "agent_never_b3", "pred": "A", "correct": false, "n_vlm_calls": 5, "chosen_box": [0, 0, 637, 588], "seed": 42, "mask_hit": true}
+{"id": "VisA/cashew/test/bad/063.JPG#0", "method": "agent_never_b3", "pred": "B", "correct": true, "n_vlm_calls": 5, "chosen_box": [0, 588, 637, 1176], "seed": 42, "mask_hit": false}
+{"id": "VisA/cashew/test/bad/063.JPG#2", "method": "agent_never_b3", "pred": "A", "correct": false, "n_vlm_calls": 5, "chosen_box": [0, 588, 637, 1176], "seed": 42, "mask_hit": false}
+{"id": "VisA/pcb1/test/good/0684.JPG#0", "method": "agent_never_b3", "pred": "B", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": null}
+{"id": "VisA/cashew/test/bad/067.JPG#0", "method": "agent_never_b3", "pred": "A", "correct": true, "n_vlm_calls": 5, "chosen_box": [0, 588, 637, 1176], "seed": 42, "mask_hit": true}
+{"id": "VisA/cashew/test/bad/067.JPG#2", "method": "agent_never_b3", "pred": "D", "correct": false, "n_vlm_calls": 5, "chosen_box": [0, 588, 637, 1176], "seed": 42, "mask_hit": true}
+{"id": "VisA/pcb1/test/bad/092.JPG#0", "method": "agent_never_b3", "pred": "B", "correct": false, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/pcb1/test/bad/092.JPG#2", "method": "agent_never_b3", "pred": "B", "correct": false, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/pcb1/test/good/0730.JPG#0", "method": "agent_never_b3", "pred": "B", "correct": false, "n_vlm_calls": 5, "chosen_box": [702, 535, 1404, 1070], "seed": 42, "mask_hit": null}
+{"id": "VisA/capsules/test/bad/093.JPG#0", "method": "agent_never_b3", "pred": "B", "correct": true, "n_vlm_calls": 5, "chosen_box": [0, 500, 750, 1000], "seed": 42, "mask_hit": true}
+{"id": "VisA/capsules/test/bad/093.JPG#2", "method": "agent_never_b3", "pred": "B", "correct": false, "n_vlm_calls": 5, "chosen_box": [0, 500, 750, 1000], "seed": 42, "mask_hit": true}
+{"id": "VisA/cashew/test/good/089.JPG#0", "method": "agent_never_b3", "pred": "B", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": null}
+{"id": "VisA/cashew/test/bad/041.JPG#0", "method": "agent_never_b3", "pred": "B", "correct": true, "n_vlm_calls": 3, "chosen_box": [0, 0, 637, 588], "seed": 42, "mask_hit": false}
+{"id": "VisA/cashew/test/bad/041.JPG#2", "method": "agent_never_b3", "pred": "A", "correct": true, "n_vlm_calls": 3, "chosen_box": [0, 0, 637, 588], "seed": 42, "mask_hit": false}
+{"id": "VisA/cashew/test/bad/039.JPG#0", "method": "agent_never_b3", "pred": "A", "correct": true, "n_vlm_calls": 3, "chosen_box": [0, 0, 637, 588], "seed": 42, "mask_hit": false}
+{"id": "VisA/cashew/test/bad/039.JPG#2", "method": "agent_never_b3", "pred": "A", "correct": false, "n_vlm_calls": 3, "chosen_box": [0, 0, 637, 588], "seed": 42, "mask_hit": false}
+{"id": "VisA/pcb1/test/bad/031.JPG#0", "method": "agent_never_b3", "pred": "A", "correct": false, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/pcb1/test/bad/031.JPG#2", "method": "agent_never_b3", "pred": "D", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/cashew/test/bad/066.JPG#0", "method": "agent_never_b3", "pred": "B", "correct": true, "n_vlm_calls": 5, "chosen_box": [637, 588, 1274, 1176], "seed": 42, "mask_hit": false}
+{"id": "VisA/cashew/test/bad/066.JPG#2", "method": "agent_never_b3", "pred": "C", "correct": false, "n_vlm_calls": 5, "chosen_box": [637, 588, 1274, 1176], "seed": 42, "mask_hit": false}
+{"id": "VisA/cashew/test/good/337.JPG#0", "method": "agent_never_b3", "pred": "A", "correct": false, "n_vlm_calls": 5, "chosen_box": [637, 0, 1274, 588], "seed": 42, "mask_hit": null}
+{"id": "VisA/pcb1/test/bad/026.JPG#0", "method": "agent_never_b3", "pred": "A", "correct": true, "n_vlm_calls": 5, "chosen_box": [0, 535, 702, 1070], "seed": 42, "mask_hit": true}
+{"id": "VisA/pcb1/test/bad/026.JPG#2", "method": "agent_never_b3", "pred": "D", "correct": false, "n_vlm_calls": 5, "chosen_box": [0, 535, 702, 1070], "seed": 42, "mask_hit": true}
+{"id": "VisA/capsules/test/bad/011.JPG#0", "method": "agent_never_b3", "pred": "B", "correct": false, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/capsules/test/bad/011.JPG#2", "method": "agent_never_b3", "pred": "A", "correct": false, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/capsules/test/bad/006.JPG#0", "method": "agent_never_b3", "pred": "B", "correct": true, "n_vlm_calls": 5, "chosen_box": [0, 500, 750, 1000], "seed": 42, "mask_hit": true}
+{"id": "VisA/capsules/test/bad/006.JPG#2", "method": "agent_never_b3", "pred": "A", "correct": false, "n_vlm_calls": 5, "chosen_box": [0, 500, 750, 1000], "seed": 42, "mask_hit": true}
+{"id": "VisA/cashew/test/good/228.JPG#0", "method": "agent_never_b3", "pred": "B", "correct": false, "n_vlm_calls": 5, "chosen_box": [0, 588, 637, 1176], "seed": 42, "mask_hit": null}
+{"id": "VisA/pcb1/test/bad/066.JPG#0", "method": "agent_never_b3", "pred": "A", "correct": true, "n_vlm_calls": 5, "chosen_box": [0, 535, 702, 1070], "seed": 42, "mask_hit": true}
+{"id": "VisA/pcb1/test/bad/066.JPG#2", "method": "agent_never_b3", "pred": "B", "correct": false, "n_vlm_calls": 5, "chosen_box": [0, 535, 702, 1070], "seed": 42, "mask_hit": true}
+{"id": "VisA/cashew/test/good/392.JPG#0", "method": "agent_never_b3", "pred": "A", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": null}
+{"id": "VisA/pcb1/test/bad/089.JPG#0", "method": "agent_never_b3", "pred": "B", "correct": true, "n_vlm_calls": 5, "chosen_box": [0, 535, 702, 1070], "seed": 42, "mask_hit": true}
+{"id": "VisA/pcb1/test/bad/089.JPG#2", "method": "agent_never_b3", "pred": "D", "correct": false, "n_vlm_calls": 5, "chosen_box": [0, 535, 702, 1070], "seed": 42, "mask_hit": true}
+{"id": "VisA/pcb1/test/bad/043.JPG#0", "method": "agent_never_b3", "pred": "B", "correct": false, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/pcb1/test/bad/043.JPG#2", "method": "agent_never_b3", "pred": "C", "correct": false, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/pcb1/test/bad/095.JPG#0", "method": "agent_never_b3", "pred": "B", "correct": true, "n_vlm_calls": 5, "chosen_box": [702, 535, 1404, 1070], "seed": 42, "mask_hit": true}
+{"id": "VisA/pcb1/test/bad/095.JPG#2", "method": "agent_never_b3", "pred": "D", "correct": true, "n_vlm_calls": 5, "chosen_box": [702, 535, 1404, 1070], "seed": 42, "mask_hit": true}
+{"id": "VisA/cashew/test/bad/038.JPG#0", "method": "agent_never_b3", "pred": "B", "correct": true, "n_vlm_calls": 3, "chosen_box": [0, 0, 637, 588], "seed": 42, "mask_hit": false}
+{"id": "VisA/cashew/test/bad/038.JPG#2", "method": "agent_never_b3", "pred": "D", "correct": true, "n_vlm_calls": 3, "chosen_box": [0, 0, 637, 588], "seed": 42, "mask_hit": false}
+{"id": "VisA/pcb1/test/good/0690.JPG#0", "method": "agent_never_b3", "pred": "A", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": null}
+{"id": "VisA/pcb1/test/bad/087.JPG#0", "method": "agent_never_b3", "pred": "A", "correct": false, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/pcb1/test/bad/087.JPG#2", "method": "agent_never_b3", "pred": "B", "correct": false, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/capsules/test/bad/026.JPG#0", "method": "agent_never_b3", "pred": "A", "correct": false, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/capsules/test/bad/026.JPG#2", "method": "agent_never_b3", "pred": "A", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/capsules/test/bad/077.JPG#0", "method": "agent_never_b3", "pred": "A", "correct": false, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/capsules/test/bad/077.JPG#1", "method": "agent_never_b3", "pred": "C", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/cashew/test/good/084.JPG#0", "method": "agent_never_b3", "pred": "A", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": null}
+{"id": "VisA/cashew/test/good/093.JPG#0", "method": "agent_never_b3", "pred": "B", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": null}
+{"id": "VisA/cashew/test/bad/073.JPG#0", "method": "agent_never_b3", "pred": "B", "correct": true, "n_vlm_calls": 5, "chosen_box": [0, 588, 637, 1176], "seed": 42, "mask_hit": true}
+{"id": "VisA/cashew/test/bad/073.JPG#2", "method": "agent_never_b3", "pred": "B", "correct": false, "n_vlm_calls": 5, "chosen_box": [0, 588, 637, 1176], "seed": 42, "mask_hit": true}
+{"id": "VisA/pcb1/test/good/0751.JPG#0", "method": "agent_never_b3", "pred": "B", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": null}
+{"id": "VisA/capsules/test/bad/095.JPG#0", "method": "agent_never_b3", "pred": "B", "correct": false, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/capsules/test/bad/095.JPG#2", "method": "agent_never_b3", "pred": "D", "correct": false, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/pcb1/test/bad/044.JPG#0", "method": "agent_never_b3", "pred": "B", "correct": true, "n_vlm_calls": 5, "chosen_box": [0, 0, 702, 535], "seed": 42, "mask_hit": true}
+{"id": "VisA/pcb1/test/bad/044.JPG#2", "method": "agent_never_b3", "pred": "A", "correct": false, "n_vlm_calls": 5, "chosen_box": [0, 0, 702, 535], "seed": 42, "mask_hit": true}
+{"id": "VisA/cashew/test/bad/011.JPG#0", "method": "agent_never_b3", "pred": "B", "correct": true, "n_vlm_calls": 5, "chosen_box": [637, 588, 1274, 1176], "seed": 42, "mask_hit": true}
+{"id": "VisA/cashew/test/bad/011.JPG#2", "method": "agent_never_b3", "pred": "C", "correct": false, "n_vlm_calls": 5, "chosen_box": [637, 588, 1274, 1176], "seed": 42, "mask_hit": true}
+{"id": "VisA/capsules/test/good/320.JPG#0", "method": "agent_never_b3", "pred": "B", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": null}
+{"id": "VisA/cashew/test/bad/010.JPG#0", "method": "agent_never_b3", "pred": "B", "correct": false, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/cashew/test/bad/010.JPG#2", "method": "agent_never_b3", "pred": "A", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/pcb1/test/good/0297.JPG#0", "method": "agent_never_b3", "pred": "B", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": null}
+{"id": "VisA/cashew/test/good/369.JPG#0", "method": "agent_never_b3", "pred": "B", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": null}
+{"id": "VisA/pcb1/test/good/0394.JPG#0", "method": "agent_never_b3", "pred": "A", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": null}
+{"id": "VisA/pcb1/test/bad/051.JPG#0", "method": "agent_never_b3", "pred": "A", "correct": false, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/pcb1/test/bad/051.JPG#2", "method": "agent_never_b3", "pred": "D", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/cashew/test/bad/047.JPG#0", "method": "agent_never_b3", "pred": "B", "correct": false, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/cashew/test/bad/047.JPG#2", "method": "agent_never_b3", "pred": "A", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/capsules/test/bad/085.JPG#0", "method": "agent_never_b3", "pred": "A", "correct": true, "n_vlm_calls": 5, "chosen_box": [0, 500, 750, 1000], "seed": 42, "mask_hit": true}
+{"id": "VisA/capsules/test/bad/085.JPG#2", "method": "agent_never_b3", "pred": "C", "correct": true, "n_vlm_calls": 5, "chosen_box": [0, 500, 750, 1000], "seed": 42, "mask_hit": true}
+{"id": "VisA/pcb1/test/bad/020.JPG#0", "method": "agent_never_b3", "pred": "A", "correct": true, "n_vlm_calls": 5, "chosen_box": [0, 535, 702, 1070], "seed": 42, "mask_hit": true}
+{"id": "VisA/pcb1/test/bad/020.JPG#2", "method": "agent_never_b3", "pred": "A", "correct": false, "n_vlm_calls": 5, "chosen_box": [0, 535, 702, 1070], "seed": 42, "mask_hit": true}
+{"id": "VisA/capsules/test/good/580.JPG#0", "method": "agent_never_b3", "pred": "A", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": null}
+{"id": "VisA/pcb1/test/bad/091.JPG#0", "method": "agent_never_b3", "pred": "A", "correct": true, "n_vlm_calls": 5, "chosen_box": [0, 535, 702, 1070], "seed": 42, "mask_hit": true}
+{"id": "VisA/pcb1/test/bad/091.JPG#2", "method": "agent_never_b3", "pred": "C", "correct": true, "n_vlm_calls": 5, "chosen_box": [0, 535, 702, 1070], "seed": 42, "mask_hit": true}
+{"id": "VisA/cashew/test/bad/003.JPG#0", "method": "agent_never_b3", "pred": "A", "correct": true, "n_vlm_calls": 5, "chosen_box": [0, 588, 637, 1176], "seed": 42, "mask_hit": true}
+{"id": "VisA/cashew/test/bad/003.JPG#2", "method": "agent_never_b3", "pred": "C", "correct": false, "n_vlm_calls": 5, "chosen_box": [0, 588, 637, 1176], "seed": 42, "mask_hit": true}
+{"id": "VisA/pcb1/test/bad/009.JPG#0", "method": "agent_never_b3", "pred": "A", "correct": true, "n_vlm_calls": 3, "chosen_box": [0, 0, 702, 535], "seed": 42, "mask_hit": false}
+{"id": "VisA/pcb1/test/bad/009.JPG#2", "method": "agent_never_b3", "pred": "A", "correct": false, "n_vlm_calls": 3, "chosen_box": [0, 0, 702, 535], "seed": 42, "mask_hit": false}
+{"id": "VisA/capsules/test/bad/038.JPG#0", "method": "agent_never_b3", "pred": "B", "correct": true, "n_vlm_calls": 5, "chosen_box": [0, 0, 750, 500], "seed": 42, "mask_hit": true}
+{"id": "VisA/capsules/test/bad/038.JPG#2", "method": "agent_never_b3", "pred": "B", "correct": true, "n_vlm_calls": 5, "chosen_box": [0, 0, 750, 500], "seed": 42, "mask_hit": true}
+{"id": "VisA/cashew/test/bad/089.JPG#0", "method": "agent_never_b3", "pred": "B", "correct": true, "n_vlm_calls": 5, "chosen_box": [637, 0, 1274, 588], "seed": 42, "mask_hit": true}
+{"id": "VisA/cashew/test/bad/089.JPG#2", "method": "agent_never_b3", "pred": "A", "correct": false, "n_vlm_calls": 5, "chosen_box": [637, 0, 1274, 588], "seed": 42, "mask_hit": true}
+{"id": "VisA/capsules/test/bad/069.JPG#0", "method": "agent_never_b3", "pred": "B", "correct": false, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/capsules/test/bad/069.JPG#2", "method": "agent_never_b3", "pred": "A", "correct": false, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/capsules/test/good/046.JPG#0", "method": "agent_never_b3", "pred": "A", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": null}
+{"id": "VisA/pcb1/test/bad/046.JPG#0", "method": "agent_never_b3", "pred": "B", "correct": false, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/pcb1/test/bad/046.JPG#2", "method": "agent_never_b3", "pred": "A", "correct": false, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/capsules/test/good/569.JPG#0", "method": "agent_never_b3", "pred": "B", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": null}
+{"id": "VisA/capsules/test/bad/072.JPG#0", "method": "agent_never_b3", "pred": "B", "correct": false, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/capsules/test/bad/072.JPG#2", "method": "agent_never_b3", "pred": "B", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/capsules/test/bad/094.JPG#0", "method": "agent_never_b3", "pred": "B", "correct": false, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/capsules/test/bad/094.JPG#2", "method": "agent_never_b3", "pred": "A", "correct": false, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/capsules/test/bad/062.JPG#0", "method": "agent_never_b3", "pred": "B", "correct": false, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/capsules/test/bad/062.JPG#2", "method": "agent_never_b3", "pred": "C", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/cashew/test/bad/080.JPG#0", "method": "agent_never_b3", "pred": "B", "correct": true, "n_vlm_calls": 5, "chosen_box": [637, 588, 1274, 1176], "seed": 42, "mask_hit": true}
+{"id": "VisA/cashew/test/bad/080.JPG#2", "method": "agent_never_b3", "pred": "D", "correct": false, "n_vlm_calls": 5, "chosen_box": [637, 588, 1274, 1176], "seed": 42, "mask_hit": true}
+{"id": "VisA/capsules/test/bad/089.JPG#0", "method": "agent_never_b3", "pred": "B", "correct": false, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/capsules/test/bad/089.JPG#2", "method": "agent_never_b3", "pred": "B", "correct": false, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/capsules/test/good/525.JPG#0", "method": "agent_never_b3", "pred": "B", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": null}
+{"id": "VisA/capsules/test/good/483.JPG#0", "method": "agent_never_b3", "pred": "A", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": null}
+{"id": "VisA/capsules/test/good/297.JPG#0", "method": "agent_never_b3", "pred": "B", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": null}
+{"id": "VisA/pcb1/test/bad/065.JPG#0", "method": "agent_never_b3", "pred": "B", "correct": true, "n_vlm_calls": 5, "chosen_box": [0, 535, 702, 1070], "seed": 42, "mask_hit": true}
+{"id": "VisA/pcb1/test/bad/065.JPG#2", "method": "agent_never_b3", "pred": "D", "correct": true, "n_vlm_calls": 5, "chosen_box": [0, 535, 702, 1070], "seed": 42, "mask_hit": true}
+{"id": "VisA/cashew/test/bad/057.JPG#0", "method": "agent_never_b3", "pred": "B", "correct": true, "n_vlm_calls": 5, "chosen_box": [0, 0, 637, 588], "seed": 42, "mask_hit": true}
+{"id": "VisA/cashew/test/bad/057.JPG#2", "method": "agent_never_b3", "pred": "A", "correct": true, "n_vlm_calls": 5, "chosen_box": [0, 0, 637, 588], "seed": 42, "mask_hit": true}
+{"id": "VisA/cashew/test/good/446.JPG#0", "method": "agent_never_b3", "pred": "B", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": null}
+{"id": "VisA/cashew/test/good/284.JPG#0", "method": "agent_never_b3", "pred": "A", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": null}
+{"id": "VisA/capsules/test/bad/002.JPG#0", "method": "agent_never_b3", "pred": "A", "correct": false, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/capsules/test/bad/002.JPG#2", "method": "agent_never_b3", "pred": "D", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/capsules/test/bad/018.JPG#0", "method": "agent_never_b3", "pred": "A", "correct": false, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/capsules/test/bad/018.JPG#2", "method": "agent_never_b3", "pred": "A", "correct": false, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/cashew/test/good/309.JPG#0", "method": "agent_never_b3", "pred": "A", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": null}
+{"id": "VisA/cashew/test/good/098.JPG#0", "method": "agent_never_b3", "pred": "A", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": null}
+{"id": "VisA/capsules/test/bad/076.JPG#0", "method": "agent_never_b3", "pred": "B", "correct": true, "n_vlm_calls": 5, "chosen_box": [750, 500, 1500, 1000], "seed": 42, "mask_hit": false}
+{"id": "VisA/capsules/test/bad/076.JPG#1", "method": "agent_never_b3", "pred": "B", "correct": false, "n_vlm_calls": 5, "chosen_box": [750, 500, 1500, 1000], "seed": 42, "mask_hit": false}
+{"id": "VisA/pcb1/test/bad/075.JPG#0", "method": "agent_never_b3", "pred": "B", "correct": true, "n_vlm_calls": 5, "chosen_box": [702, 535, 1404, 1070], "seed": 42, "mask_hit": true}
+{"id": "VisA/pcb1/test/bad/075.JPG#2", "method": "agent_never_b3", "pred": "B", "correct": false, "n_vlm_calls": 5, "chosen_box": [702, 535, 1404, 1070], "seed": 42, "mask_hit": true}
+{"id": "VisA/pcb1/test/bad/014.JPG#0", "method": "agent_never_b3", "pred": "B", "correct": false, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/pcb1/test/bad/014.JPG#2", "method": "agent_never_b3", "pred": "A", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/pcb1/test/bad/086.JPG#0", "method": "agent_never_b3", "pred": "B", "correct": false, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/pcb1/test/bad/086.JPG#2", "method": "agent_never_b3", "pred": "A", "correct": false, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/cashew/test/good/245.JPG#0", "method": "agent_never_b3", "pred": "A", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": null}
+{"id": "VisA/capsules/test/good/518.JPG#0", "method": "agent_never_b3", "pred": "B", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": null}
+{"id": "VisA/pcb1/test/good/0552.JPG#0", "method": "agent_never_b3", "pred": "A", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": null}
+{"id": "VisA/capsules/test/bad/066.JPG#0", "method": "agent_never_b3", "pred": "A", "correct": false, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/capsules/test/bad/066.JPG#2", "method": "agent_never_b3", "pred": "A", "correct": false, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/cashew/test/bad/019.JPG#0", "method": "agent_never_b3", "pred": "A", "correct": true, "n_vlm_calls": 3, "chosen_box": [0, 0, 637, 588], "seed": 42, "mask_hit": true}
+{"id": "VisA/cashew/test/bad/019.JPG#2", "method": "agent_never_b3", "pred": "C", "correct": false, "n_vlm_calls": 3, "chosen_box": [0, 0, 637, 588], "seed": 42, "mask_hit": true}
+{"id": "VisA/capsules/test/good/324.JPG#0", "method": "agent_never_b3", "pred": "B", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": null}
+{"id": "VisA/capsules/test/good/469.JPG#0", "method": "agent_never_b3", "pred": "A", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": null}
+{"id": "VisA/pcb1/test/good/0490.JPG#0", "method": "agent_never_b3", "pred": "B", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": null}
+{"id": "VisA/pcb1/test/good/0685.JPG#0", "method": "agent_never_b3", "pred": "B", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": null}
+{"id": "VisA/cashew/test/bad/030.JPG#0", "method": "agent_never_b3", "pred": "A", "correct": true, "n_vlm_calls": 3, "chosen_box": [0, 0, 637, 588], "seed": 42, "mask_hit": false}
+{"id": "VisA/cashew/test/bad/030.JPG#2", "method": "agent_never_b3", "pred": "A", "correct": true, "n_vlm_calls": 3, "chosen_box": [0, 0, 637, 588], "seed": 42, "mask_hit": false}
+{"id": "VisA/pcb1/test/bad/059.JPG#0", "method": "agent_never_b3", "pred": "B", "correct": false, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/pcb1/test/bad/059.JPG#2", "method": "agent_never_b3", "pred": "A", "correct": false, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/pcb1/test/good/0725.JPG#0", "method": "agent_never_b3", "pred": "B", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": null}
+{"id": "VisA/cashew/test/bad/022.JPG#0", "method": "agent_never_b3", "pred": "B", "correct": true, "n_vlm_calls": 3, "chosen_box": [0, 0, 637, 588], "seed": 42, "mask_hit": true}
+{"id": "VisA/cashew/test/bad/022.JPG#2", "method": "agent_never_b3", "pred": "A", "correct": true, "n_vlm_calls": 3, "chosen_box": [0, 0, 637, 588], "seed": 42, "mask_hit": true}
+{"id": "VisA/cashew/test/bad/085.JPG#0", "method": "agent_never_b3", "pred": "B", "correct": false, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/cashew/test/bad/085.JPG#2", "method": "agent_never_b3", "pred": "A", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/capsules/test/good/479.JPG#0", "method": "agent_never_b3", "pred": "B", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": null}
+{"id": "VisA/cashew/test/good/352.JPG#0", "method": "agent_never_b3", "pred": "B", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": null}
+{"id": "VisA/cashew/test/bad/077.JPG#0", "method": "agent_never_b3", "pred": "B", "correct": false, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/cashew/test/bad/077.JPG#2", "method": "agent_never_b3", "pred": "D", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/cashew/test/bad/049.JPG#0", "method": "agent_never_b3", "pred": "A", "correct": false, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/cashew/test/bad/049.JPG#2", "method": "agent_never_b3", "pred": "C", "correct": false, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/cashew/test/bad/081.JPG#0", "method": "agent_never_b3", "pred": "A", "correct": true, "n_vlm_calls": 5, "chosen_box": [0, 588, 637, 1176], "seed": 42, "mask_hit": true}
+{"id": "VisA/cashew/test/bad/081.JPG#2", "method": "agent_never_b3", "pred": "A", "correct": false, "n_vlm_calls": 5, "chosen_box": [0, 588, 637, 1176], "seed": 42, "mask_hit": true}
+{"id": "VisA/pcb1/test/bad/013.JPG#0", "method": "agent_never_b3", "pred": "A", "correct": false, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/pcb1/test/bad/013.JPG#2", "method": "agent_never_b3", "pred": "C", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/capsules/test/bad/017.JPG#0", "method": "agent_never_b3", "pred": "A", "correct": false, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/capsules/test/bad/017.JPG#2", "method": "agent_never_b3", "pred": "C", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/pcb1/test/good/0900.JPG#0", "method": "agent_never_b3", "pred": "B", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": null}
+{"id": "VisA/capsules/test/bad/020.JPG#0", "method": "agent_never_b3", "pred": "B", "correct": false, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/capsules/test/bad/020.JPG#2", "method": "agent_never_b3", "pred": "C", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/capsules/test/good/303.JPG#0", "method": "agent_never_b3", "pred": "B", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": null}
+{"id": "VisA/pcb1/test/good/0402.JPG#0", "method": "agent_never_b3", "pred": "A", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": null}
+{"id": "VisA/pcb1/test/good/0869.JPG#0", "method": "agent_never_b3", "pred": "B", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": null}
+{"id": "VisA/cashew/test/good/367.JPG#0", "method": "agent_never_b3", "pred": "B", "correct": false, "n_vlm_calls": 5, "chosen_box": [637, 588, 1274, 1176], "seed": 42, "mask_hit": null}
+{"id": "VisA/pcb1/test/good/0479.JPG#0", "method": "agent_never_b3", "pred": "B", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": null}
+{"id": "VisA/pcb1/test/bad/003.JPG#0", "method": "agent_never_b3", "pred": "B", "correct": false, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/pcb1/test/bad/003.JPG#2", "method": "agent_never_b3", "pred": "D", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/capsules/test/good/490.JPG#0", "method": "agent_never_b3", "pred": "A", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": null}
+{"id": "VisA/cashew/test/bad/055.JPG#0", "method": "agent_never_b3", "pred": "B", "correct": false, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/cashew/test/bad/055.JPG#2", "method": "agent_never_b3", "pred": "B", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/cashew/test/bad/053.JPG#0", "method": "agent_never_b3", "pred": "A", "correct": false, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/cashew/test/bad/053.JPG#2", "method": "agent_never_b3", "pred": "D", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/capsules/test/bad/014.JPG#0", "method": "agent_never_b3", "pred": "B", "correct": false, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/capsules/test/bad/014.JPG#2", "method": "agent_never_b3", "pred": "A", "correct": false, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/capsules/test/bad/055.JPG#0", "method": "agent_never_b3", "pred": "B", "correct": true, "n_vlm_calls": 4, "chosen_box": [750, 0, 1500, 500], "seed": 42, "mask_hit": false}
+{"id": "VisA/capsules/test/bad/055.JPG#2", "method": "agent_never_b3", "pred": "A", "correct": true, "n_vlm_calls": 4, "chosen_box": [750, 0, 1500, 500], "seed": 42, "mask_hit": false}
+{"id": "VisA/capsules/test/bad/075.JPG#0", "method": "agent_never_b3", "pred": "B", "correct": false, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/capsules/test/bad/075.JPG#2", "method": "agent_never_b3", "pred": "A", "correct": false, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/capsules/test/bad/039.JPG#0", "method": "agent_never_b3", "pred": "A", "correct": true, "n_vlm_calls": 5, "chosen_box": [0, 0, 750, 500], "seed": 42, "mask_hit": true}
+{"id": "VisA/capsules/test/bad/039.JPG#2", "method": "agent_never_b3", "pred": "B", "correct": true, "n_vlm_calls": 5, "chosen_box": [0, 0, 750, 500], "seed": 42, "mask_hit": true}
+{"id": "VisA/cashew/test/bad/058.JPG#2", "method": "agent_never_b3", "pred": "A", "correct": false, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/cashew/test/bad/027.JPG#2", "method": "agent_never_b3", "pred": "A", "correct": true, "n_vlm_calls": 3, "chosen_box": [0, 0, 637, 588], "seed": 42, "mask_hit": false}
+{"id": "VisA/cashew/test/bad/018.JPG#2", "method": "agent_never_b3", "pred": "A", "correct": false, "n_vlm_calls": 3, "chosen_box": [0, 0, 637, 588], "seed": 42, "mask_hit": true}
+{"id": "VisA/cashew/test/bad/065.JPG#2", "method": "agent_never_b3", "pred": "A", "correct": false, "n_vlm_calls": 5, "chosen_box": [637, 588, 1274, 1176], "seed": 42, "mask_hit": true}
+{"id": "VisA/pcb1/test/bad/064.JPG#2", "method": "agent_never_b3", "pred": "A", "correct": false, "n_vlm_calls": 5, "chosen_box": [0, 0, 702, 535], "seed": 42, "mask_hit": true}
+{"id": "VisA/pcb1/test/bad/012.JPG#2", "method": "agent_never_b3", "pred": "C", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/capsules/test/bad/099.JPG#2", "method": "agent_never_b3", "pred": "A", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/pcb1/test/bad/004.JPG#2", "method": "agent_never_b3", "pred": "A", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/capsules/test/bad/097.JPG#2", "method": "agent_never_b3", "pred": "A", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/pcb1/test/bad/068.JPG#2", "method": "agent_never_b3", "pred": "D", "correct": false, "n_vlm_calls": 5, "chosen_box": [0, 535, 702, 1070], "seed": 42, "mask_hit": true}
+{"id": "VisA/cashew/test/bad/078.JPG#2", "method": "agent_never_b3", "pred": "C", "correct": false, "n_vlm_calls": 5, "chosen_box": [0, 588, 637, 1176], "seed": 42, "mask_hit": false}
+{"id": "VisA/pcb1/test/bad/060.JPG#2", "method": "agent_never_b3", "pred": "D", "correct": false, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/pcb1/test/bad/096.JPG#2", "method": "agent_never_b3", "pred": "C", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/cashew/test/bad/097.JPG#2", "method": "agent_never_b3", "pred": "D", "correct": false, "n_vlm_calls": 5, "chosen_box": [0, 588, 637, 1176], "seed": 42, "mask_hit": true}
+{"id": "VisA/capsules/test/bad/042.JPG#2", "method": "agent_never_b3", "pred": "B", "correct": true, "n_vlm_calls": 5, "chosen_box": [750, 0, 1500, 500], "seed": 42, "mask_hit": true}
+{"id": "VisA/capsules/test/bad/060.JPG#2", "method": "agent_never_b3", "pred": "B", "correct": true, "n_vlm_calls": 5, "chosen_box": [0, 0, 750, 500], "seed": 42, "mask_hit": true}
+{"id": "VisA/cashew/test/bad/032.JPG#2", "method": "agent_never_b3", "pred": "A", "correct": false, "n_vlm_calls": 3, "chosen_box": [0, 0, 637, 588], "seed": 42, "mask_hit": false}
+{"id": "VisA/pcb1/test/bad/055.JPG#2", "method": "agent_never_b3", "pred": "D", "correct": false, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/pcb1/test/bad/088.JPG#2", "method": "agent_never_b3", "pred": "D", "correct": false, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/pcb1/test/bad/082.JPG#2", "method": "agent_never_b3", "pred": "C", "correct": true, "n_vlm_calls": 5, "chosen_box": [0, 0, 702, 535], "seed": 42, "mask_hit": true}
+{"id": "VisA/pcb1/test/bad/035.JPG#2", "method": "agent_never_b3", "pred": "D", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/cashew/test/bad/046.JPG#2", "method": "agent_never_b3", "pred": "C", "correct": false, "n_vlm_calls": 5, "chosen_box": [637, 588, 1274, 1176], "seed": 42, "mask_hit": true}
+{"id": "VisA/capsules/test/bad/019.JPG#2", "method": "agent_never_b3", "pred": "A", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/pcb1/test/bad/062.JPG#2", "method": "agent_never_b3", "pred": "B", "correct": false, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/pcb1/test/bad/048.JPG#2", "method": "agent_never_b3", "pred": "B", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/pcb1/test/bad/072.JPG#2", "method": "agent_never_b3", "pred": "B", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/pcb1/test/bad/076.JPG#2", "method": "agent_never_b3", "pred": "A", "correct": true, "n_vlm_calls": 5, "chosen_box": [0, 535, 702, 1070], "seed": 42, "mask_hit": true}
+{"id": "VisA/cashew/test/bad/094.JPG#2", "method": "agent_never_b3", "pred": "A", "correct": false, "n_vlm_calls": 3, "chosen_box": [0, 0, 637, 588], "seed": 42, "mask_hit": true}
+{"id": "VisA/capsules/test/bad/027.JPG#2", "method": "agent_never_b3", "pred": "D", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/cashew/test/bad/060.JPG#2", "method": "agent_never_b3", "pred": "D", "correct": false, "n_vlm_calls": 3, "chosen_box": [0, 0, 637, 588], "seed": 42, "mask_hit": true}
+{"id": "VisA/capsules/test/bad/086.JPG#2", "method": "agent_never_b3", "pred": "A", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/cashew/test/bad/084.JPG#2", "method": "agent_never_b3", "pred": "D", "correct": false, "n_vlm_calls": 4, "chosen_box": [637, 0, 1274, 588], "seed": 42, "mask_hit": false}
+{"id": "VisA/capsules/test/bad/025.JPG#2", "method": "agent_never_b3", "pred": "D", "correct": false, "n_vlm_calls": 5, "chosen_box": [0, 500, 750, 1000], "seed": 42, "mask_hit": true}
+{"id": "VisA/pcb1/test/bad/002.JPG#2", "method": "agent_never_b3", "pred": "D", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/cashew/test/bad/007.JPG#2", "method": "agent_never_b3", "pred": "D", "correct": true, "n_vlm_calls": 3, "chosen_box": [0, 0, 637, 588], "seed": 42, "mask_hit": false}
+{"id": "VisA/cashew/test/bad/061.JPG#2", "method": "agent_never_b3", "pred": "A", "correct": true, "n_vlm_calls": 5, "chosen_box": [0, 0, 637, 588], "seed": 42, "mask_hit": false}
+{"id": "VisA/capsules/test/bad/090.JPG#2", "method": "agent_never_b3", "pred": "C", "correct": false, "n_vlm_calls": 5, "chosen_box": [750, 500, 1500, 1000], "seed": 42, "mask_hit": true}
+{"id": "VisA/cashew/test/bad/008.JPG#2", "method": "agent_never_b3", "pred": "B", "correct": false, "n_vlm_calls": 5, "chosen_box": [637, 0, 1274, 588], "seed": 42, "mask_hit": true}
+{"id": "VisA/cashew/test/bad/093.JPG#2", "method": "agent_never_b3", "pred": "D", "correct": false, "n_vlm_calls": 5, "chosen_box": [637, 588, 1274, 1176], "seed": 42, "mask_hit": false}
+{"id": "VisA/capsules/test/bad/048.JPG#2", "method": "agent_never_b3", "pred": "A", "correct": false, "n_vlm_calls": 3, "chosen_box": [0, 0, 750, 500], "seed": 42, "mask_hit": false}
+{"id": "VisA/cashew/test/bad/048.JPG#2", "method": "agent_never_b3", "pred": "B", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/capsules/test/bad/067.JPG#2", "method": "agent_never_b3", "pred": "A", "correct": false, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/pcb1/test/bad/005.JPG#2", "method": "agent_never_b3", "pred": "B", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/pcb1/test/bad/079.JPG#2", "method": "agent_never_b3", "pred": "A", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/capsules/test/bad/034.JPG#2", "method": "agent_never_b3", "pred": "A", "correct": true, "n_vlm_calls": 5, "chosen_box": [0, 500, 750, 1000], "seed": 42, "mask_hit": true}
+{"id": "VisA/pcb1/test/bad/029.JPG#2", "method": "agent_never_b3", "pred": "B", "correct": false, "n_vlm_calls": 5, "chosen_box": [0, 535, 702, 1070], "seed": 42, "mask_hit": true}
+{"id": "VisA/capsules/test/bad/030.JPG#2", "method": "agent_never_b3", "pred": "C", "correct": true, "n_vlm_calls": 5, "chosen_box": [0, 0, 750, 500], "seed": 42, "mask_hit": true}
+{"id": "VisA/pcb1/test/bad/098.JPG#2", "method": "agent_never_b3", "pred": "A", "correct": false, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/pcb1/test/bad/052.JPG#2", "method": "agent_never_b3", "pred": "C", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/capsules/test/bad/010.JPG#2", "method": "agent_never_b3", "pred": "B", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/pcb1/test/bad/061.JPG#2", "method": "agent_never_b3", "pred": "D", "correct": false, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/capsules/test/bad/061.JPG#2", "method": "agent_never_b3", "pred": "D", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/pcb1/test/bad/008.JPG#2", "method": "agent_never_b3", "pred": "C", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/pcb1/test/bad/054.JPG#2", "method": "agent_never_b3", "pred": "A", "correct": false, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/capsules/test/bad/084.JPG#1", "method": "agent_never_b3", "pred": "C", "correct": true, "n_vlm_calls": 5, "chosen_box": [0, 0, 750, 500], "seed": 42, "mask_hit": true}
+{"id": "VisA/capsules/test/bad/065.JPG#2", "method": "agent_never_b3", "pred": "A", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
+{"id": "VisA/capsules/test/bad/064.JPG#2", "method": "agent_never_b3", "pred": "C", "correct": true, "n_vlm_calls": 3, "chosen_box": [0, 0, 750, 500], "seed": 42, "mask_hit": true}
+{"id": "VisA/capsules/test/bad/043.JPG#2", "method": "agent_never_b3", "pred": "D", "correct": true, "n_vlm_calls": 5, "chosen_box": [0, 500, 750, 1000], "seed": 42, "mask_hit": true}
+{"id": "VisA/capsules/test/bad/029.JPG#2", "method": "agent_never_b3", "pred": "A", "correct": true, "n_vlm_calls": 5, "chosen_box": null, "seed": 42, "mask_hit": false}
